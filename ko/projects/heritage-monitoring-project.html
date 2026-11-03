@@ -2,12 +2,12 @@
 layout: default
 lang: ko
 title: "Heritage Damage Detection | 김세원"
-description: "머신러닝 엔지니어 김세원이 국가유산청과 함께 구축한 문화유산 손상 탐지 객체 탐지 시스템."
+description: "김세원의 Flutter·FastAPI 문화유산 조사 앱 및 PyTorch 기반 손상 탐지 기여."
 canonical: https://andimsewon.github.io/ko/heritage-monitoring-project.html
 alternate_ko: https://andimsewon.github.io/ko/heritage-monitoring-project.html
 alternate_en: https://andimsewon.github.io/heritage-monitoring-project.html
 og_title: "Heritage Damage Detection | 김세원"
-og_description: "국가유산청과 함께 구축한 문화유산 손상 탐지 객체 탐지 시스템"
+og_description: "문화유산 조사 앱과 PyTorch 기반 손상 탐지"
 og_image: https://andimsewon.github.io/assets/heritage-monitoring-project/main.jpeg
 og_url: https://andimsewon.github.io/ko/heritage-monitoring-project.html
 skip_id: project
@@ -27,8 +27,8 @@ json_ld: |
           <span class="metric-badge">FastAPI</span>
           <span class="metric-badge">PyTorch</span>
           <span class="metric-badge">Firebase</span>
-          <span class="metric-badge">DETR</span>
-          <span class="metric-badge">CLIP</span>
+
+
         </div>
       </div>
       <div class="content-wrapper">
@@ -37,48 +37,35 @@ json_ld: |
 
             <section class="case-overview" aria-labelledby="overview-title">
               <div>
-                <p class="case-kicker">운영 중인 탐지 시스템 · 2025</p>
+                <p class="case-kicker">현장 조사 애플리케이션 · 2025</p>
                 <h2 id="overview-title">개요</h2>
                 <p>구조화된 유산 기록, 실시간 협업, 이미지 기반 객체 탐지를 결합한 크로스플랫폼 현장 조사 시스템으로, 국가유산청 조사관을 위해 구축했습니다.</p>
               </div>
               <dl class="case-facts">
                 <div><dt>기여</dt><dd>엔드투엔드 시스템 아키텍처 설계 및 구현</dd></div>
-                <div><dt>상태</dt><dd>실제 운영 중 · 특허 출원 · 저작권 등록</dd></div>
-                <div><dt>검증</dt><dd>탐지 모델 기준 4개 손상 유형 전체에서 F1 0.89</dd></div>
+                <div><dt>상태</dt><dd>애플리케이션 코드 · 소프트웨어 저작권 등록</dd></div>
+                <div><dt>검증</dt><dd>공개 서비스 코드의 탐지 클래스 4종</dd></div>
               </dl>
             </section>
 
             <h2 class="section-title">Problem</h2>
-            <div class="project-description">
-              <p>국내 문화유산 현장 조사는 종이 기반으로 이루어져, 지정 현황·소유 관계·손상 심각도 변화를 구조적으로 추적할 방법이 없었고, 여러 조사자가 현장에서 실시간으로 정보를 공유할 수도 없었습니다.</p>
-            </div>
+            <div class="project-description"><p>종이 기반 조사 기록을 구조화하고 여러 조사자의 기록과 사진 기반 탐지 결과를 한 흐름에서 검토하도록 지원하는 프로젝트입니다.</p></div>
 
             <h2 class="section-title">Context and Constraints</h2>
-            <div class="project-description">
-              <p>시스템은 Web·Android·iOS 전반에서 동작해야 했고, XML 기반 공공 유산 API를 통합해야 했으며, 여러 현장 조사관을 지원하고 감사 가능한 편집 이력을 유지해야 했습니다. 모델은 현장 사진에서 4개의 공식 손상 유형을 식별하고, 조사관이 검토할 수 있는 심각도 등급을 반환해야 했습니다.</p>
-            </div>
+            <div class="project-description"><p>Flutter 클라이언트, 공공 유산 API와 연결되는 FastAPI 백엔드, Firebase 동기화 및 PyTorch 탐지를 결합한 현장 조사 애플리케이션입니다.</p></div>
 
             <h2 class="section-title">My Role</h2>
-            <div class="project-description">
-              <p>객체 탐지 시스템을 직접 설계·구현했습니다. PyTorch 파이프라인(DETR, CLIP)은 현장 사진에서 손상 위치를 바운딩 박스로 특정하고, 손상 유형을 분류하며, 신뢰도 점수를 부여합니다. Flutter 현장 앱과 FastAPI 백엔드에서 결과를 검토할 수 있습니다. 이 작업은 Natural Language Learning Lab과 국가유산청의 협업으로 완료되었으며, 기관 차원의 배포와 공동 출원 특허는 팀 차원의 성과입니다.</p>
-            </div>
+            <div class="project-description"><p>Natural Language Learning Lab의 문화유산 공동 프로젝트에서 Flutter 현장 앱, FastAPI 백엔드 및 PyTorch 기반 손상 탐지 파이프라인을 설계·구현했습니다.</p></div>
 
             <h2 class="section-title">System Architecture</h2>
             <div class="architecture-flow" aria-label="시스템 데이터 흐름">
               <div><strong>현장 조사관</strong><span>Flutter · Web / Android / iOS</span></div><span aria-hidden="true">→</span>
               <div><strong>애플리케이션 API</strong><span>FastAPI · XML→JSON 프록시</span></div><span aria-hidden="true">→</span>
-              <div><strong>탐지 &amp; 데이터</strong><span>DETR + CLIP 추론 · Firestore 동기화</span></div>
+              <div><strong>탐지 &amp; 데이터</strong><span>PyTorch 추론 · Firestore 동기화</span></div>
             </div>
 
             <h2 class="section-title">Technical Decisions</h2>
-            <div class="project-description">
-              <ul>
-                <li><strong>단일 현장 클라이언트:</strong> Flutter로 Web·Android·iOS 공통 코드베이스를 구성했습니다.</li>
-                <li><strong>API 정규화:</strong> FastAPI 프록시가 공공 유산 API의 XML을 JSON으로 변환하고 다중 조건 검색을 지원했습니다.</li>
-                <li><strong>검토 가능한 추론:</strong> 탐지 파이프라인(DETR, CLIP)은 불투명한 단일 라벨 대신 바운딩 박스, 클래스 라벨, 신뢰도 점수, A–D 심각도 등급을 반환합니다.</li>
-                <li><strong>감사 가능성:</strong> Firestore 스트림이 실시간으로 기록을 동기화하며 편집 이력을 자동으로 기록합니다.</li>
-              </ul>
-            </div>
+            <div class="project-description"><p>공개 서비스 코드는 클래스별 신뢰도 임계값과 NMS를 적용해 바운딩 박스, 라벨, 신뢰도 점수를 반환합니다. Firestore는 조사 기록의 클라이언트 간 동기화를 지원합니다.</p></div>
 
             <h2 class="section-title">Implementation</h2>
             <div class="project-description">
@@ -86,30 +73,18 @@ json_ld: |
             </div>
 
             <h2 class="section-title">Evaluation and Validation</h2>
-            <div class="project-description">
-              <ul class="sub-list">
-                <li><strong>모델 품질</strong>: 탐지 모델 기준 4개 손상 유형 전체에서 F1 0.89</li>
-                <li><strong>추론 지연</strong>: 이미지당 ~800–1200ms(CPU), ~200–400ms(GPU)</li>
-                <li><strong>API 응답</strong>: 유산 검색 &lt;150ms, AI 탐지 &lt;2s</li>
-                <li><strong>동기화 지연</strong>: Firestore 실시간 업데이트 &lt;500ms</li>
-                <li><strong>모델</strong>: DETR(ResNet‑50), 4 클래스, 클래스별 conf 0.15–0.30, NMS IoU 0.1, ~552MB</li>
-                <li><strong>플랫폼</strong>: 단일 코드베이스로 Web/Android/iOS, 동시 사용자 10+ 테스트</li>
-              </ul>
-              <!-- TODO: confirm training set size before publishing -->
-            </div>
+            <div class="project-description"><p>공개 코드에는 갈램·균열·부후·압괴/터짐의 4개 클래스가 설정되어 있습니다. 연결된 CV는 F1 0.89를 보고하지만, 평가 데이터셋과 산출 방법은 제시하지 않습니다. 지연 및 동시 사용자 시험 조건도 공개 자료에서 확인되지 않아 이 수치를 배포 성능 보장으로 제시하지 않습니다.</p></div>
 
             <h2 class="section-title">Results</h2>
-            <div class="project-description">
-              <p>공동 프로젝트의 팀·기관 성과로, 시스템은 현재 국가유산청에서 실제 운영되고 있습니다. 손상 탐지 방법에 대한 특허는 전북대학교 Natural Language Learning Lab과 국가유산청이 공동으로 출원했으며, 소프트웨어는 저작권 등록을 마쳤습니다.</p>
-            </div>
+            <div class="project-description"><p>애플리케이션 코드와 아래 저작권 등록증을 확인할 수 있습니다. 등록증은 「조사 등록 및 손상 진단 통합 관리 앱」(C-2025-044615)의 등록일을 2025년 10월 28일로, 저작자를 전북대학교산학협력단으로 명시합니다.</p></div>
 
-            <h2 class="section-title">Limitations and Lessons</h2>
-            <div class="project-description"><p>이번 평가는 공식적으로 문서화된 4개 손상 유형을 대상으로 했습니다. 모델 결과가 현장 평가에 반영되는 만큼, 조사관을 검토 과정에 유지하는 것이 핵심입니다.</p></div>
+            <div class="project-description"><p>연결된 CV는 국가유산청의 운영 사용 및 특허 출원(심사 중)을 기술합니다. 배포 범위·버전과 법적 출원인을 확인할 출원 기록은 연결되어 있지 않습니다. 저작권 등록은 이와 별도입니다.</p></div><h2 class="section-title">Limitations and Lessons</h2>
+            <div class="project-description"><p>2026년 11월 3일 확인한 공개 코드의 model.py는 DetaForObjectDetection과 jozhang97/deta-resnet-50 설정을 사용합니다. 기존 DETR·CLIP 설명과의 버전 관계 및 실제 배포 버전은 확인되지 않았습니다. service.py는 가장 높은 탐지 신뢰도를 A–D 등급(C1/C2 포함)에 대응시키는 휴리스틱을 사용합니다. 탐지 신뢰도는 물리적 손상 심각도가 아니며, 이 등급은 검증된 심각도 평가를 뜻하지 않습니다. 조사자의 판단과 구분해야 합니다.</p></div>
 
-            <div class="project-tech">기술 스택: PyTorch · DETR · CLIP · FastAPI · Flutter · Firebase</div>
+            <div class="project-tech">기술 스택: PyTorch · FastAPI · Flutter · Firebase</div>
 
             <h2 class="section-title">Related Links</h2>
-            <div class="project-links"><a href="https://github.com/andimsewon/heritage_services_app" target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="{{ site.cv_path }}?v={{ site.cv_version }}">이력서 (PDF)</a><a href="https://github.com/andimsewon/heritage_services_app" target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a></div>
           </div>
 
           <!-- Copyright Certificate -->

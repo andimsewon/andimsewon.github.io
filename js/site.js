@@ -1,5 +1,9 @@
 // Minimal shared site script: footer year + theme toggle
 (function () {
+  // Allow native skip-link navigation to move keyboard focus into main content.
+  var main = document.querySelector("main");
+  if (main) main.setAttribute("tabindex", "-1");
+
   // Footer year
   var y = document.getElementById('y');
   if (y) y.textContent = new Date().getFullYear();
@@ -73,7 +77,9 @@
     }
 
     // On long home pages, keep the navigation aligned with the section in view.
-    var sectionLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    var sectionLinks = Array.prototype.filter.call(document.querySelectorAll('.nav-links a'), function (a) {
+      return a.hash && a.pathname === location.pathname;
+    });
     if (sectionLinks.length && 'IntersectionObserver' in window) {
       var sectionLinkMap = {};
       var sectionObserver = new IntersectionObserver(function (entries) {
@@ -92,7 +98,7 @@
       }, { rootMargin: '-22% 0px -66% 0px', threshold: 0 });
 
       for (var j = 0; j < sectionLinks.length; j++) {
-        var sectionId = (sectionLinks[j].getAttribute('href') || '').slice(1);
+        var sectionId = sectionLinks[j].hash.slice(1);
         var section = document.getElementById(sectionId);
         if (section) {
           sectionLinkMap[sectionId] = sectionLinks[j];
@@ -186,6 +192,7 @@
         if ((e.key === 'Escape' || e.key === 'Esc') && navContainer && navContainer.classList.contains('is-open')) {
           navContainer.classList.remove('is-open');
           setToggleState(false);
+          toggle.focus();
         }
       });
       // Close on resize/orientation change when leaving mobile layout
@@ -236,7 +243,7 @@
     onScroll();
     if (back) {
       back.addEventListener('click', function () {
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+        try { window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
       });
     }
   } catch (err) {}
@@ -245,7 +252,7 @@
 // PDF lazy loading utility
 (function() {
   'use strict';
-  
+
   function initPdfLazyLoading(containerId) {
     if (!('IntersectionObserver' in window)) {
       // Fallback: load immediately
@@ -259,7 +266,7 @@
       }
       return;
     }
-    
+
     const pdfObserver = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
@@ -272,13 +279,13 @@
         }
       });
     }, { rootMargin: '50px' });
-    
+
     const container = document.getElementById(containerId);
     if (container) {
       pdfObserver.observe(container);
     }
   }
-  
+
   // Initialize lazy loading for common PDF container IDs
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function() {

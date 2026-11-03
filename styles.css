@@ -1407,9 +1407,9 @@ a:focus-visible {
   display: block;
   border-radius: var(--radius);
   background: var(--surface);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: auto;
   height: auto;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* PDF Lightbox */
@@ -1657,12 +1657,13 @@ b, strong { font-weight: 600; }
     order: 2;
   }
 
-  /* Collapsible nav: hidden by default on mobile */
+  /* Collapsible nav: hidden from keyboard navigation when closed. */
   .nav-toggle {
     display: inline-flex !important;
   }
 
   .nav-links {
+    visibility: hidden;
     position: absolute;
     top: 100%;
     left: 0;
@@ -1680,6 +1681,7 @@ b, strong { font-weight: 600; }
   }
 
   .nav-container.is-open .nav-links {
+    visibility: visible;
     max-height: 500px;
     padding: 8px 0;
   }

@@ -2,7 +2,7 @@
 layout: default
 lang: ko
 title: "KG-RAG: 지식그래프 기반 검색 증강 생성 | 김세원"
-description: "머신러닝 엔지니어 김세원의 다중 홉 질의응답을 위한 지식그래프 기반 검색 증강 생성 연구."
+description: "김세원의 다중 홉 질의응답을 위한 지식그래프 기반 검색 증강 생성 연구."
 canonical: https://andimsewon.github.io/ko/kg-rag-project.html
 alternate_ko: https://andimsewon.github.io/ko/kg-rag-project.html
 alternate_en: https://andimsewon.github.io/kg-rag-project.html
@@ -33,9 +33,7 @@ json_ld: |
           <div class="project-main-full">
 
             <h2 class="section-title">Problem</h2>
-            <div class="project-description">
-              <p>일반적인 검색 증강 생성(RAG)은 임베딩 유사도만으로 평평한(flat) 텍스트 조각을 검색하기 때문에, LLM에 구조화된 관계 정보를 거의 제공하지 못합니다. 이는 사실적 정확도와, 여러 개체를 연결해야 답할 수 있는 멀티홉 추론 능력을 제한합니다.</p>
-            </div>
+            <div class="project-description"><p>임베딩 유사도 중심으로 텍스트 조각을 검색하는 방식은 여러 개체의 관계를 연결해야 하는 질문에 충분한 맥락을 제공하지 못할 수 있습니다. 이 연구는 그래프 관계와 신경 임베딩을 함께 활용하는 멀티홉 질의응답 검색을 조사했습니다.</p></div>
 
             <h2 class="section-title">Approach</h2>
             <div class="project-description">
@@ -43,14 +41,14 @@ json_ld: |
               <ul>
                 <li>구조화된 지식과 신경망 임베딩 공간을 통합하는 그래프 기반 검색 파이프라인을 개발했습니다 (PyTorch, LangChain)</li>
                 <li>도메인 특화 복합 질의응답을 위한 지식그래프 기반 멀티홉 추론 메커니즘을 구현했습니다</li>
-                <li>임베딩 통합 기법에 대한 체계적인 어블레이션 연구로 정확도와 연산 효율성 간의 트레이드오프를 평가했습니다</li>
+                <li>임베딩 통합 기법에 대한 체계적인 구성요소 제거·변경 실험(ablation study)로 정확도와 연산 효율성 간의 트레이드오프를 평가했습니다</li>
               </ul>
             </div>
 
+            <h2 class="section-title">평가 범위</h2><div class="project-description"><p>공개 데이터셋 명세, 베이스라인 설정, 수치 결과 또는 재현 가능한 평가 자료는 이 페이지에 연결되어 있지 않습니다. 구현과 구성요소 제거·변경 실험 경험을 기술하며 벤치마크 향상을 주장하지 않습니다.</p></div>
             <h2 class="section-title">연구 산출물</h2>
             <div class="project-description">
-              <p>구현한 파이프라인은 지식그래프의 연결 관계를 검색 결과와 함께 제시해 멀티홉 질의를 분석할 수 있도록 설계했습니다. Natural Language Learning Lab에서 2025년 2월부터 2026년 2월까지 수행한 이 연구를 바탕으로 원고를 준비하고 있습니다.</p>
-              <!-- TODO: add benchmark result once available -->
+              <p>구현한 파이프라인은 지식그래프의 연결 관계를 검색 결과와 함께 제시해 멀티홉 질의를 분석할 수 있도록 설계했습니다. Natural Language Learning Lab에서 2025년 2월부터 2026년 2월까지 수행한 이 연구의 원고는 공개되지 않았으며 준비 단계로 기록되어 있습니다.</p>
             </div>
 
             <h2 class="section-title">My Role</h2>

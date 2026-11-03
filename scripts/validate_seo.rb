@@ -220,7 +220,8 @@ end
   %w[dateCreated dateModified].each do |property|
     errors << "#{page[:file]}: ProfilePage #{property} must be an ISO 8601 DateTime with timezone" unless valid_iso8601_datetime?(schema[property])
   end
-  errors << "#{page[:file]}: current relationships must use affiliation, not alumniOf" if person&.key?("alumniOf") || !person&.key?("affiliation")
+  errors << "#{page[:file]}: current affiliation is missing" unless person&.key?("affiliation")
+  errors << "#{page[:file]}: completed degree institution is missing" unless person&.dig("alumniOf", "name") == "Jeonbuk National University"
   visible = page[:document].at_css("body").text.gsub(/\s+/, " ")
   ["Sewon Kim", "김세원", "andimsewon"].each { |name| errors << "#{page[:file]}: structured identity #{name} is not visible" unless visible.include?(name) }
 end

@@ -6,9 +6,9 @@
 <body>
   {% assign skip_id = page.skip_id | default: 'main' %}
   {% if page.lang == 'ko' %}
-  <a class="skip-link" href="#{{ skip_id }}">본문으로 건너뛰기</a>
+  <a class="skip-link" href="{{ page.url }}#{{ skip_id }}">본문으로 건너뛰기</a>
   {% else %}
-  <a class="skip-link" href="#{{ skip_id }}">Skip to content</a>
+  <a class="skip-link" href="{{ page.url }}#{{ skip_id }}">Skip to content</a>
   {% endif %}
 
   {% include nav.html lang=page.lang %}

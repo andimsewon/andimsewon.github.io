@@ -38,11 +38,12 @@ json_ld: |
           <div class="project-main-full">
             <div class="project-description">
               <p>This university capstone team developed an experimental crop-quality assessment pipeline for disease detection and leaf-health evaluation in smart-farm settings.</p>
-              <p>We first explored unsupervised visual grounding with GroundingDINO and SAM (Segment Anything Model) for leaf segmentation and RGB‑based classification. Under class imbalance, average‑RGB features proved biased and produced false classifications.</p>
+              <p>We first explored text-prompted visual grounding with GroundingDINO and SAM (Segment Anything Model) for leaf segmentation and RGB‑based classification. Under class imbalance, average‑RGB features proved biased and produced false classifications.</p>
               <p>The team then combined Kaggle sources with field photographs, labelled and augmented the data in Roboflow, and replaced the initial pipeline with a supervised YOLOv8 detector.</p>
               <p>The experimental system overlays detections and maps the ratio of healthy to diseased leaves to five project-defined health levels. In the project evaluation, the trained model achieved mAP@0.5 of 0.81 and AP of 0.846 for diseased leaves.</p>
               <p>IoT-based monitoring remains a potential extension; it was not presented as an implemented operational integration.</p>
             </div>
+            <h2 class="section-title">My contribution and evaluation scope</h2><div class="project-description"><p>The team presentation credits me with data preprocessing. The metrics above are team-reported project evaluation results from the slides; they do not establish a separate dataset split or external field validation.</p></div>
             <div class="project-tech">Tech Stack: Python, PyTorch, YOLOv8, GroundingDINO, SAM, RoboFlow, OpenCV, NumPy</div>
             <div class="project-links">
               <a href="https://github.com/andimsewon/Capstone_GuardiansofFarm" target="_blank" rel="noopener noreferrer">🔗 GitHub</a>

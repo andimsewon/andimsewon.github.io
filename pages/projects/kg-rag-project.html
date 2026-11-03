@@ -38,9 +38,7 @@ json_ld: |
             </section>
 
             <h2 class="section-title">Problem</h2>
-            <div class="project-description">
-              <p>Standard retrieval-augmented generation retrieves flat text chunks by embedding similarity alone, which gives large language models little structured relational context. This can limit factual accuracy on multi-hop questions that require facts from several connected entities.</p>
-            </div>
+            <div class="project-description"><p>Text retrieval centered on embedding similarity can leave relationships implicit when a question requires several connected facts. This research investigated combining graph relations with neural embeddings for multi-hop question answering.</p></div>
 
             <h2 class="section-title">Context and Constraints</h2>
             <div class="project-description">
@@ -50,7 +48,7 @@ json_ld: |
             <h2 class="section-title">My Role</h2>
             <div class="project-description"><p>I designed and implemented the knowledge-graph retrieval pipeline and multi-hop reasoning mechanism as an undergraduate researcher. The wider research direction and resulting manuscript are lab work under Prof. Hyun-je Song.</p></div>
 
-            <h2 class="section-title">System Architecture</h2>
+            <h2 class="section-title">Conceptual retrieval flow</h2>
             <div class="architecture-flow" aria-label="Retrieval and generation flow"><div><strong>Question</strong><span>Entity and relation cues</span></div><span aria-hidden="true">→</span><div><strong>Hybrid retrieval</strong><span>Graph context + neural embeddings</span></div><span aria-hidden="true">→</span><div><strong>Grounded response</strong><span>Multi-hop evidence context</span></div></div>
 
             <h2 class="section-title">Technical Decisions</h2>
@@ -72,7 +70,7 @@ json_ld: |
             <div class="project-description"><p>The implemented pipeline supports multi-hop retrieval over a knowledge graph for grounded question-answering research.</p></div>
 
             <h2 class="section-title">Limitations and Lessons</h2>
-            <div class="project-description"><p>Relational coverage and embedding quality need separate evaluation because either can become the retrieval bottleneck. Ablating the integration stages made those trade-offs easier to isolate.</p></div>
+            <div class="project-description"><p>No public dataset specification, baseline configuration, numerical results, or reproducible evaluation artifact is linked here. The case study describes the research implementation and reported ablation work without claiming a benchmark improvement.</p></div>
 
             <h2 class="section-title">Related Links</h2>
             <div class="project-links"><a href="publications.html">Publications &amp; preprints</a><a href="https://sites.google.com/view/nlllab/main" target="_blank" rel="noopener noreferrer">Natural Language Learning Lab <span aria-hidden="true">↗</span></a></div>

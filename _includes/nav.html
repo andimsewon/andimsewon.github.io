@@ -1,37 +1,37 @@
 <nav class="top-nav" aria-label="{% if include.lang == 'ko' %}주요 탐색{% else %}Primary navigation{% endif %}">
   <div class="nav-container">
-    <div class="nav-name"><a href="{% if include.lang == 'ko' %}/ko/index.html{% else %}/index.html{% endif %}">Sewon Kim</a></div>
+    <div class="nav-name"><a href="{% if include.lang == 'ko' %}/ko/{% else %}/{% endif %}">Sewon Kim</a></div>
     <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryLinks" aria-label="{% if include.lang == 'ko' %}메뉴 열기{% else %}Open menu{% endif %}">☰</button>
     <div class="nav-links" id="primaryLinks">
       {% if include.lang == 'ko' %}
         {% if page.home %}
-        <a href="#experience">경력</a>
-        <a href="#capabilities">기술 역량</a>
-        <a href="#selected-work">프로젝트</a>
-        <a href="#research">연구</a>
-        <a href="#contact">연락</a>
+        <a href="{{ page.url }}#experience">경력</a>
+        <a href="{{ page.url }}#capabilities">기술 역량</a>
+        <a href="{{ page.url }}#selected-work">주요 프로젝트</a>
+        <a href="{{ page.url }}#research">연구</a>
+        <a href="{{ page.url }}#contact">연락</a>
         {% else %}
-        <a href="/ko/projects.html">프로젝트</a>
+        <a href="/ko/projects.html">주요 프로젝트</a>
         <a href="/ko/research.html">연구</a>
-        <a href="/ko/writing.html">글</a>
+
         {% endif %}
         <a href="{{ site.cv_path }}?v={{ site.cv_version }}" target="_blank" rel="noopener noreferrer">이력서</a>
-        <a href="/{{ page.name }}" lang="en" hreflang="en" aria-label="영문 페이지로 보기" title="영문 페이지로 보기">EN</a>
+        <a href="{{ page.alternate_en | remove: site.url }}" lang="en" hreflang="en" aria-label="영문 페이지로 보기" title="영문 페이지로 보기">EN</a>
         <button id="themeToggle" class="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환">🌙</button>
       {% else %}
         {% if page.home %}
-        <a href="#experience">Experience</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#selected-work">Work</a>
-        <a href="#research">Research</a>
-        <a href="#contact">Contact</a>
+        <a href="{{ page.url }}#experience">Experience</a>
+        <a href="{{ page.url }}#capabilities">Capabilities</a>
+        <a href="{{ page.url }}#selected-work">Selected Work</a>
+        <a href="{{ page.url }}#research">Research</a>
+        <a href="{{ page.url }}#contact">Contact</a>
         {% else %}
-        <a href="/projects.html">Work</a>
+        <a href="/projects.html">Selected Work</a>
         <a href="/research.html">Research</a>
-        <a href="/writing.html">Writing</a>
+
         {% endif %}
         <a href="{{ site.cv_path }}?v={{ site.cv_version }}" target="_blank" rel="noopener noreferrer">CV</a>
-        <a href="/ko/{{ page.name }}" lang="ko" hreflang="ko" aria-label="View this page in Korean" title="View this page in Korean">한국어</a>
+        <a href="{{ page.alternate_ko | remove: site.url }}" lang="ko" hreflang="ko" aria-label="View this page in Korean" title="View this page in Korean">한국어</a>
         <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
       {% endif %}
     </div>
