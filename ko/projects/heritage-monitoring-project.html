@@ -73,13 +73,13 @@ json_ld: |
             </div>
 
             <h2 class="section-title">Evaluation and Validation</h2>
-            <div class="project-description"><p>공개 코드에는 갈램·균열·부후·압괴/터짐의 4개 클래스가 설정되어 있습니다. 연결된 CV는 F1 0.89를 보고하지만, 평가 데이터셋과 산출 방법은 제시하지 않습니다. 지연 및 동시 사용자 시험 조건도 공개 자료에서 확인되지 않아 이 수치를 배포 성능 보장으로 제시하지 않습니다.</p></div>
+            <div class="project-description"><p>공개 코드에는 갈램·균열·부후·압괴/터짐의 4개 클래스가 설정되어 있습니다. 이전 CV에는 F1 0.89가 기재됐지만 평가 데이터셋과 산출 방법은 제시되지 않았으며, 현재 CV에서는 검증된 벤치마크로 사용하지 않습니다. 지연 및 동시 사용자 시험 조건도 공개 자료에서 확인되지 않아 이 수치를 배포 성능 보장으로 제시하지 않습니다.</p></div>
 
             <h2 class="section-title">Results</h2>
             <div class="project-description"><p>애플리케이션 코드와 아래 저작권 등록증을 확인할 수 있습니다. 등록증은 「조사 등록 및 손상 진단 통합 관리 앱」(C-2025-044615)의 등록일을 2025년 10월 28일로, 저작자를 전북대학교산학협력단으로 명시합니다.</p></div>
 
             <div class="project-description"><p>연결된 CV는 국가유산청의 운영 사용 및 특허 출원(심사 중)을 기술합니다. 배포 범위·버전과 법적 출원인을 확인할 출원 기록은 연결되어 있지 않습니다. 저작권 등록은 이와 별도입니다.</p></div><h2 class="section-title">Limitations and Lessons</h2>
-            <div class="project-description"><p>2026년 11월 3일 확인한 공개 코드의 model.py는 DetaForObjectDetection과 jozhang97/deta-resnet-50 설정을 사용합니다. 기존 DETR·CLIP 설명과의 버전 관계 및 실제 배포 버전은 확인되지 않았습니다. service.py는 가장 높은 탐지 신뢰도를 A–D 등급(C1/C2 포함)에 대응시키는 휴리스틱을 사용합니다. 탐지 신뢰도는 물리적 손상 심각도가 아니며, 이 등급은 검증된 심각도 평가를 뜻하지 않습니다. 조사자의 판단과 구분해야 합니다.</p></div>
+            <div class="project-description"><p>공개 코드의 model.py는 DetaForObjectDetection과 jozhang97/deta-resnet-50 설정을 사용합니다. 정확한 모델은 ResNet-50 백본을 사용하는 DETR 계열의 DETA입니다. 실제 배포 버전은 이 공개 코드만으로 확정할 수 없습니다. service.py는 가장 높은 탐지 신뢰도를 A–D 등급(C1/C2 포함)에 대응시키는 휴리스틱을 사용합니다. 탐지 신뢰도는 물리적 손상 심각도가 아니며, 이 등급은 검증된 심각도 평가를 뜻하지 않습니다. 조사자의 판단과 구분해야 합니다.</p></div>
 
             <div class="project-tech">기술 스택: PyTorch · FastAPI · Flutter · Firebase</div>
 
