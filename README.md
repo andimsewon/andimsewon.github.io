@@ -2,7 +2,7 @@
 
 # Sewon Kim · Research Portfolio
 
-A bilingual research and engineering portfolio covering retrieval, knowledge graphs, computer vision, and field data systems. The site pairs project case studies with contribution statements, implementation details, and links to supporting artifacts.
+Research portfolio in English and Korean. Project pages cover retrieval, knowledge graphs, computer vision, and field systems, with code and publication links.
 
 **[Open the portfolio →](https://andimsewon.github.io)** · [한국어](https://andimsewon.github.io/ko/) · [Publications](https://andimsewon.github.io/publications.html) · [GitHub profile](https://github.com/andimsewon)
 
