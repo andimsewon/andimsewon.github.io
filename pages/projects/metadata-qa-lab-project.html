@@ -29,14 +29,14 @@ json_ld: |
 
             <section class="case-overview" aria-labelledby="overview-title">
               <div>
-                <p class="case-kicker">Public demonstration · December 2026</p>
+                <p class="case-kicker">Independent · Handwritten fixtures · December 2026</p>
                 <h2 id="overview-title">Overview</h2>
                 <p>An independent demonstration of how to check metadata extracted by a language model. It contains two prompt versions, 16 synthetic innovation records, reference labels and a small Python evaluator. I wrote it in December 2026, with an AI assistant, to show the methods behind my FAO work without using any internal prompt, record or result.</p>
               </div>
               <dl class="case-facts">
                 <div><dt>My role</dt><dd>Wrote the repository, with an AI assistant</dd></div>
                 <div><dt>Context</dt><dd>Independent, public. Not an FAO product.</dd></div>
-                <div><dt>Contents</dt><dd>JSON Schemas · Demonstration taxonomy · Evaluator · 49 automated tests</dd></div>
+                <div><dt>Contents</dt><dd>JSON Schemas · Demonstration taxonomy · Evaluator · automated tests</dd></div>
               </dl>
             </section>
 
@@ -45,6 +45,19 @@ json_ld: |
               <p>A model can return clean, valid JSON that is still wrong: a target reported as a result, a funder's country listed as a place of use, or a label that merely sounds close. Counting only the valid outputs hides failures.</p>
             </div>
 
+            <h2 class="section-title">Synthetic example · A cold room in Rwanda</h2>
+            <div class="project-description">
+              <p>Fish traders use a solar-powered cold room in Rwanda. Solar power describes the mechanism. Storage and cold chain describe the use case. Only Rwanda qualifies as a country of use. Adding a neighbouring country would introduce an unsupported fact.</p>
+              <p><strong>Fixture demonstration only.</strong> I directed the AI-assisted development of the code, synthetic records, references and documentation. Both sets of outputs were written by hand to test the evaluator. No model performance was measured.</p>
+            </div>
+            <details class="tech-detail">
+              <summary>Trace a record through the repository</summary>
+              <ul>
+                <li><code>data/synthetic/</code> holds JSON Lines records and references. The two specifications in <code>prompts/</code> change several rules together. Their fixtures live in <code>examples/outputs/</code>.</li>
+                <li>In <code>src/metadata_qa/</code>, validation and scoring use separate modules. Missing or duplicate IDs and mixed fixture/model provenance stop comparison. Failed requests and malformed responses remain in per-record counts.</li>
+                <li>Ambiguous labels are excluded only from classification, with exclusions reported. An empty denominator returns <code>null</code>. Reports include SHA-256 input hashes, counts and run provenance.</li>
+              </ul>
+            </details>
             <figure class="denominator" aria-labelledby="denominator-caption">
               <div class="denominator-fraction" aria-hidden="true">
                 <span class="denominator-top">correct outputs</span>
@@ -70,7 +83,7 @@ json_ld: |
                 <li><strong>Failures stay in the denominator.</strong> Unparseable or invalid outputs count against a run, so a version that fails more often cannot look better.</li>
                 <li><strong>Empty can be correct.</strong> A blank field scores as right when the record says nothing.</li>
                 <li><strong>Each country has a role.</strong> A country of use is judged separately from a funder's or partner's country.</li>
-                <li><strong>Every value needs a quote.</strong> The evaluator checks that the quoted text occurs in the record.</li>
+                <li><strong>Every value needs a quote.</strong> Quote matching checks that the words occur in the record. Whether they support the claim requires a separate judgment.</li>
                 <li><strong>No single score.</strong> Each question is reported on its own, with counts next to every rate.</li>
                 <li><strong>Too much caution is also an error.</strong> The review flag is scored for overconfidence and for needless doubt.</li>
               </ul>
@@ -78,7 +91,7 @@ json_ld: |
 
             <h2 class="section-title">Evidence</h2>
             <div class="project-description">
-              <p>The repository includes JSON Schemas, a demonstration taxonomy of 6 areas and 19 labels, a generated report with file hashes, and 49 automated tests.</p>
+              <p>The repository includes JSON Schemas, a demonstration taxonomy of 6 areas and 19 labels, a generated report with file hashes, and automated tests.</p>
             </div>
 
             <h2 class="section-title">Limits</h2>

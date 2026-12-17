@@ -1,21 +1,23 @@
-/* Evidence dossier palette — graphite ink on cool paper, one signal blue for
-   navigation, one amber reserved exclusively for verified, measured results. */
+/* Navy anchors the site. UN blue and racing blue meet in the navigation stripe. */
 :root {
-  --color-background: #F4F5F3;
+  --color-background: #F6FAFD;
   --color-surface: #FFFFFF;
-  --color-ink: #14181C;
-  --color-navy: #1F3D6B;
-  --color-caption: #2E3A44;
-  --color-primary: #1F3D6B;
-  --color-signal: #3A5D93;
-  --color-muted: #5B6670;
-  --color-soft-blue: #E7EBEF;
-  --color-border: #D7DBDD;
+  --color-ink: #0B2447;
+  --color-navy: #0B2447;
+  --color-caption: #294663;
+  --color-primary: #004987;
+  --midnight: #0B2447;
+  --un-blue: #009EDB;
+  --racing-blue: #0055C8;
+  --color-signal: var(--un-blue);
+  --color-muted: #496480;
+  --color-soft-blue: #E2F1FC;
+  --color-border: #C9DCEC;
   --color-on-primary: #FFFFFF;
   /* Evidence accent — measured results only (F1, PDR, latency, GPA). Never
      used for navigation, decoration, or anything unverified. */
-  --color-evidence: #8A5A22;
-  --color-evidence-soft: #F2E8DB;
+  --color-evidence: var(--racing-blue);
+  --color-evidence-soft: #E3EFFF;
 
   /* Back-compat aliases used by existing components */
   --bg: var(--color-background);
@@ -26,7 +28,7 @@
   --section-rule: var(--color-border);
   --accent: var(--color-primary);
   --accent-hi: var(--color-navy);
-  --focus: var(--color-navy);
+  --focus: var(--racing-blue);
   --code-bg: var(--color-soft-blue);
 
   /* Legacy semantic aliases */
@@ -94,19 +96,20 @@
 
 /* Dark theme — same tokens, attached to the existing [data-theme="dark"] mechanism */
 [data-theme="dark"] {
-  --color-background: #12161B;
-  --color-surface: #181D23;
-  --color-ink: #ECEEF0;
-  --color-navy: #9FBBE0;
-  --color-caption: #C7CED4;
-  --color-primary: #8FB1DE;
-  --color-signal: #7397C9;
-  --color-muted: #98A2AB;
-  --color-soft-blue: #202730;
-  --color-border: #333B43;
-  --color-on-primary: #12161B;
-  --color-evidence: #D9A25C;
-  --color-evidence-soft: #2B2418;
+  --color-background: #05152D;
+  --color-surface: #0B2447;
+  --color-ink: #F1F8FF;
+  --color-navy: #D6EAFF;
+  --color-caption: #C5DCF2;
+  --color-primary: #78CAFF;
+  --racing-blue: #78CAFF;
+  --color-signal: #37C8FF;
+  --color-muted: #A0BAD5;
+  --color-soft-blue: #103459;
+  --color-border: #285075;
+  --color-on-primary: #05152D;
+  --color-evidence: #56DEFF;
+  --color-evidence-soft: #083856;
   --bg: var(--color-background);
   --surface: var(--color-surface);
   --text: var(--color-ink);
@@ -115,7 +118,7 @@
   --section-rule: var(--color-border);
   --accent: var(--color-primary);
   --accent-hi: var(--color-navy);
-  --focus: var(--color-navy);
+  --focus: var(--color-signal);
   --code-bg: var(--color-soft-blue);
 }
 
@@ -271,8 +274,16 @@ p { max-width: 68ch; }
   .ledger { grid-template-columns: 1fr; gap: 8px; }
 }
 
-/* Top Navigation — sits flat on --bg, single hairline bottom border */
+/* Navigation keeps a navy background in both themes */
 .top-nav {
+  --bg: var(--midnight);
+  --surface: #103459;
+  --code-bg: var(--surface);
+  --hairline: #416181;
+  --text: #FFFFFF;
+  --accent: #70D9FF;
+  --focus: var(--accent);
+  --color-signal: var(--accent);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -280,12 +291,16 @@ p { max-width: 68ch; }
   /* Respect iOS safe areas */
   padding-top: calc(12px + env(safe-area-inset-top));
   background: var(--bg);
-  border-bottom: 1px solid var(--hairline);
-  transition: border-color var(--t-med);
+  border-bottom: 1px solid transparent;
   min-height: 50px;
 }
-.top-nav.scrolled {
-  border-bottom-color: var(--color-caption);
+.top-nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: linear-gradient(120deg, var(--un-blue) 67%, white 67% 67.6%, var(--racing-blue) 67.6%);
+  pointer-events: none;
 }
 
 .nav-container {
@@ -2403,8 +2418,9 @@ b, strong { font-weight: 600; }
 }
 
 .action-primary {
+  border-color: var(--racing-blue);
   color: var(--color-on-primary);
-  background: var(--accent);
+  background: var(--racing-blue);
 }
 
 .action-primary:hover {
@@ -2953,6 +2969,7 @@ b, strong { font-weight: 600; }
 
 [data-theme="dark"] .action-primary,
 [data-theme="dark"] .contact-links .action-primary {
+  border-color: var(--racing-blue);
   color: var(--color-on-primary);
   background: var(--accent);
 }
@@ -2965,18 +2982,18 @@ b, strong { font-weight: 600; }
 
 /* ==========================================================================
    Case-study kit (Dec 2026) — workstreams, status words, evidence diagrams.
-   Palette unchanged: everything below reads from the existing tokens. Amber
+   Palette unchanged: everything below reads from the existing tokens. The results color
    (--color-evidence) stays reserved for measured results, so status pills use
    navy, signal blue and muted ink only.
    ========================================================================== */
 
-/* Reading meter: a 2px navy rule that fills as a long case study is read. */
+/* Reading meter: a 2px blue rule that fills as a long case study is read. */
 .reading-progress {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 300;
   height: 2px;
-  background: var(--accent);
+  background: var(--un-blue);
   transform: scaleX(var(--progress, 0));
   transform-origin: 0 50%;
   pointer-events: none;
@@ -3384,7 +3401,7 @@ b, strong { font-weight: 600; }
   text-transform: uppercase;
   color: var(--accent);
 }
-.hero-now-caret { display: inline-block; width: 7px; height: 1em; margin-left: -6px; background: var(--accent); vertical-align: -2px; opacity: 0; }
+.hero-now-caret { display: inline-block; width: 7px; height: 1em; margin-left: -6px; background: var(--color-signal); vertical-align: -2px; opacity: 0; }
 .motion-enabled .hero-now-caret { opacity: 1; animation: caret-blink 1.05s steps(1) infinite; }
 .motion-enabled .hero-identity > :nth-child(7) { animation-delay: 520ms; }
 @keyframes caret-blink { 50% { opacity: 0; } }
@@ -3751,3 +3768,9 @@ b, strong { font-weight: 600; }
 .nmap-legend { gap: 6px 22px; }
 .nmap-legend-item { display: inline-flex; align-items: center; gap: 10px; }
 .nmap-legend-line.is-dashed { margin-left: 0; }
+
+.atio-flow { margin: 0 0 42px; }
+.atio-flow .architecture-flow { margin-bottom: 12px; }
+.atio-flow figcaption { max-width: 76ch; font-size: .9rem; color: var(--muted); }
+.case-study .tech-detail code { overflow-wrap: anywhere; }
+.workstream + .section-title { margin-top: 64px; }

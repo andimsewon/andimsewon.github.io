@@ -56,14 +56,14 @@ nodes:
     url_ko: /ko/atio-knowledge-base-project.html
     en:
       label: "ATIO Knowledge Base"
-      summary: "FAO's public catalogue of more than 6,200 agrifood innovations. AI writes much of each record. I check that output, revise the prompts behind it, and measure how people use the result."
-      role: "Lead for user analytics, enrichment-prompt review and QA planning"
-      evidence: "Prompt revisions tested on staging · Tracking fix live"
+      summary: "I lead ATIO Bot improvement planning at FAO, review metadata against source records and design tests for taxonomy-aware retrieval."
+      role: "ATIO Bot improvement workstream lead"
+      evidence: "Small staging checks · Evaluation protocols · GA4 audit"
     ko:
       label: "ATIO Knowledge Base"
-      summary: "6,200건이 넘는 농식품 혁신을 공개하는 FAO의 카탈로그입니다. 기록의 상당 부분을 AI가 씁니다. 저는 그 출력을 점검하고, 그 뒤의 프롬프트를 고치며, 사람들이 결과를 어떻게 이용하는지 측정합니다."
-      role: "사용자 분석, 보강 프롬프트 검토, QA 계획 주도"
-      evidence: "프롬프트 개선은 스테이징 환경에서 시험 · 추적 수정 운영 중"
+      summary: "FAO에서 ATIO Bot 개선을 주도하며 원문과 메타데이터를 대조하고 분류체계를 활용한 검색 평가를 설계합니다."
+      role: "ATIO Bot 개선 업무 주도"
+      evidence: "소규모 스테이징 점검 · 평가 설계 · GA4 분석"
   - id: qalab
     layer: project
     years: "2026"
@@ -75,12 +75,12 @@ nodes:
       label: "Metadata QA Lab"
       summary: "A small public demonstration of how to grade metadata extracted by AI without letting failed outputs drop out of the count."
       role: "Wrote the repository, with an AI assistant"
-      evidence: "Public code · 49 automated tests · Synthetic data only"
+      evidence: "Public code · Handwritten fixtures · Synthetic data only"
     ko:
       label: "Metadata QA Lab"
       summary: "AI가 추출한 메타데이터를, 실패한 출력을 빼지 않고 채점하는 방법을 보여 주는 작은 공개 데모입니다."
       role: "저장소 작성 (AI 어시스턴트 활용)"
-      evidence: "공개 코드 · 자동화 테스트 49개 · 합성 데이터만 사용"
+      evidence: "공개 코드 · 수기 출력 예시 · 합성 데이터만 사용"
   - id: kgrag
     layer: project
     years: "2025–26"
@@ -213,5 +213,5 @@ nodes:
     years: "2024–25"
     url_en: /projects.html
     url_ko: /ko/projects.html
-    en: { label: "Jeonbuk National Univ. · team projects", summary: "Team capstones and a startup camp during my B.S. in Computer Science and Engineering (completed August 2026).", role: "Student, B.S. Computer Science and Engineering" }
+    en: { label: "Jeonbuk National Univ. · team projects", summary: "Team capstones and a startup camp during my B.Eng. in Computer Science and Engineering (completed August 2026).", role: "Student, B.Eng. Computer Science and Engineering" }
     ko: { label: "전북대학교 · 팀 프로젝트", summary: "컴퓨터공학 학사 과정(2026년 8월 졸업) 중 참여한 팀 캡스톤과 스타트업 캠프입니다.", role: "컴퓨터공학과 학부생" }

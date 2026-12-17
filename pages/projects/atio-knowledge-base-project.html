@@ -2,18 +2,18 @@
 layout: default
 lang: en
 title: "ATIO Knowledge Base at FAO | Sewon Kim"
-description: "Sewon Kim's work on FAO's ATIO Knowledge Base: AI-enrichment quality, prompt revision, GA4 analytics, classification testing and field-data forms."
+description: "Sewon Kim leads ATIO Bot improvement planning at FAO and works on metadata QA, taxonomy evaluation and GA4 measurement."
 canonical: https://andimsewon.github.io/atio-knowledge-base-project.html
 alternate_en: https://andimsewon.github.io/atio-knowledge-base-project.html
 alternate_ko: https://andimsewon.github.io/ko/atio-knowledge-base-project.html
 og_title: "ATIO Knowledge Base at FAO | Sewon Kim"
-og_description: "How Sewon Kim checks and revises AI-written metadata and leads user analytics for FAO's ATIO Knowledge Base."
+og_description: "Sewon Kim leads ATIO Bot improvement planning at FAO and works on metadata QA, taxonomy evaluation and GA4 measurement."
 og_image_default: true
 og_url: https://andimsewon.github.io/atio-knowledge-base-project.html
 skip_id: project
 permalink: /atio-knowledge-base-project.html
 json_ld: |
-  {"@context":"https://schema.org","@type":"WebPage","name":"ATIO Knowledge Base at FAO | Sewon Kim","url":"https://andimsewon.github.io/atio-knowledge-base-project.html","description":"Sewon Kim's work on FAO's ATIO Knowledge Base: AI-enrichment quality, prompt revision, GA4 analytics, classification testing and field-data forms.","inLanguage":"en","author":{"@id":"https://andimsewon.github.io/#sewon-kim"},"about":["Large Language Model Evaluation","Metadata Quality","Web Analytics","Taxonomy"]}
+  {"@context":"https://schema.org","@type":"WebPage","name":"ATIO Knowledge Base at FAO | Sewon Kim","url":"https://andimsewon.github.io/atio-knowledge-base-project.html","description":"Sewon Kim leads ATIO Bot improvement planning at FAO and works on metadata QA, taxonomy evaluation and GA4 measurement.","inLanguage":"en","author":{"@id":"https://andimsewon.github.io/#sewon-kim"},"about":["Large Language Model Evaluation","Metadata Quality","Web Analytics","Taxonomy"]}
 ---
 
   <main id="project" class="page-section case-study">
@@ -27,67 +27,43 @@ json_ld: |
         <div class="project-item">
           <div class="project-main-full">
 
-            <section class="case-overview" aria-labelledby="overview-title">
+            <section class="case-overview">
               <div>
-                <p class="case-kicker">Applied AI and knowledge systems · 2026–present</p>
-                <h2 id="overview-title">Overview</h2>
-                <p>FAO's ATIO Knowledge Base is a public catalogue of more than 6,200 agrifood innovation records. AI writes or tags much of each record, so its quality decides what people find. I work on that quality from two sides: checking and revising the AI enrichment, and measuring how people actually reach and use the records.</p>
+                <p class="case-kicker">FAO · Office of Innovation</p>
+                <h2>From source records to reliable answers</h2>
+                <p>The Agrifood Systems Technologies and Innovations Outlook (ATIO) Knowledge Base brings together records from many providers. A misplaced country tag can hide a relevant innovation. Even when search finds the right record, an assistant can misstate what it says. I investigate both kinds of failure.</p>
               </div>
               <dl class="case-facts">
-                <div><dt>My role</dt><dd>Lead for user analytics, enrichment-prompt review and QA planning</dd></div>
-                <div><dt>Context</dt><dd>Innovation Accelerator Intern, FAO Office of Innovation, Rome, June 2026 to present</dd></div>
-                <div><dt>Focus</dt><dd>LLM output quality · Metadata · Web analytics · Classification testing</dd></div>
-                <div><dt>Scale</dt><dd>More than 6,200 innovation records (public count, late 2026)</dd></div>
+                <div><dt>Appointment</dt><dd>Innovation Accelerator Intern · Rome, Italy<br>June 2026–Present</dd></div>
+                <div><dt>My role</dt><dd>I lead the ATIO Bot improvement workstream and contribute to metadata QA, classification evaluation and analytics.</dd></div>
+                <div><dt>As of 15 December 2026</dt><dd>Prompt revisions checked in staging · Bot design underway</dd></div>
               </dl>
             </section>
-
-            <nav class="case-toc" aria-label="Workstreams on this page">
-              <p class="case-toc-label">Five workstreams</p>
-              <ol>
-                <li><a href="{{ page.url }}#w1"><span class="case-toc-index">W1</span> AI-enrichment quality</a></li>
-                <li><a href="{{ page.url }}#w2"><span class="case-toc-index">W2</span> User analytics</a></li>
-                <li><a href="{{ page.url }}#w3"><span class="case-toc-index">W3</span> Classification testing</a></li>
-                <li><a href="{{ page.url }}#w4"><span class="case-toc-index">W4</span> Field-data forms</a></li>
-                <li><a href="{{ page.url }}#w5"><span class="case-toc-index">W5</span> ATIO web app</a></li>
-              </ol>
-            </nav>
-
-            <h2 class="section-title">Problem</h2>
-            <div class="project-description">
-              <p>The knowledge base collects records from many partner databases, each with its own fields and vocabulary. An AI pipeline turns them into comparable profiles by writing descriptions and choosing tags such as innovation type, use case and country. Those tags drive the filters, the groupings and the chat assistant, so one wrong tag shows up in several places. The usage data needed work too: several features were not measured, and some counts were distorted.</p>
-            </div>
-
-            <figure class="quality-figure" aria-labelledby="quality-figure-caption">
-              <ol class="quality-flow" aria-describedby="quality-figure-alt">
-                <li style="--i:0"><strong>Partner record</strong><span>Source data</span></li>
-                <li style="--i:1" class="is-focus"><strong>AI description</strong><span>Input to tagging</span><em class="focus-mark">Focus · input</em></li>
-                <li style="--i:2" class="is-focus"><strong>AI tags</strong><span>Type, use case, country</span><em class="focus-mark">Focus · tagging</em></li>
-                <li style="--i:3" class="is-focus is-focus-after"><strong>Curator review</strong><span>Saved record</span><em class="focus-mark">Focus · after saving</em></li>
-                <li style="--i:4"><strong>Public profile</strong><span>What users see</span></li>
-              </ol>
-              <p id="quality-figure-alt" class="sr-only">Flow from partner record to AI description, AI tags, curator review and public profile. My focus points are the input to tagging, the tagging step, and the record after it is saved.</p>
-              <figcaption id="quality-figure-caption">Simplified. My work focused on checking the AI steps before records reach users.</figcaption>
+            <figure class="atio-flow">
+              <div class="architecture-flow architecture-flow--steps">
+                <div style="--i:0"><strong>Provider records</strong><span>Preserve original sources</span></div>
+                <span aria-hidden="true">→</span>
+                <div style="--i:1"><strong>Enrichment</strong><span>Apply taxonomy terms to records</span></div>
+                <span aria-hidden="true">→</span>
+                <div style="--i:2"><strong>Retrieval</strong><span>Match queries to records and facets</span></div>
+                <span aria-hidden="true">→</span>
+                <div style="--i:3"><strong>Presentation</strong><span>Link profiles to sources and separate AI synthesis</span></div>
+              </div>
+              <figcaption>Conceptual flow · Taxonomies guide tagging and search. QA feeds findings back into enrichment, retrieval and answer design. Checks include sampling and provider feedback.</figcaption>
             </figure>
-
-            <h2 class="section-title">What I worked on</h2>
-            <div class="case-table-wrap">
-              <table class="case-table case-table--stack">
-                <thead><tr><th scope="col">Workstream</th><th scope="col">My role</th><th scope="col">Status</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row" data-label="Workstream"><a href="{{ page.url }}#w1">AI-enrichment quality and prompt revision</a></th><td data-label="My role">Lead</td><td data-label="Status"><span class="status-pill" data-status="staging">Revised prompts tested on staging</span></td></tr>
-                  <tr><th scope="row" data-label="Workstream"><a href="{{ page.url }}#w2">User analytics and UX evidence</a></th><td data-label="My role">Lead</td><td data-label="Status"><span class="status-pill" data-status="live">Reports delivered; tracking fix live</span></td></tr>
-                  <tr><th scope="row" data-label="Workstream"><a href="{{ page.url }}#w3">Classification testing for innovation families</a></th><td data-label="My role">Lead for AI validation</td><td data-label="Status"><span class="status-pill" data-status="progress">Evaluation in progress</span></td></tr>
-                  <tr><th scope="row" data-label="Workstream"><a href="{{ page.url }}#w4">Data-collection forms for grassroots innovations</a></th><td data-label="My role">Technical owner</td><td data-label="Status"><span class="status-pill" data-status="draft">Draft forms, no live data</span></td></tr>
-                  <tr><th scope="row" data-label="Workstream"><a href="{{ page.url }}#w5">ATIO web app</a></th><td data-label="My role">Support</td><td data-label="Status"><span class="status-pill" data-status="live">App live, shown at World Food Forum 2026</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-
+            <nav class="case-toc" aria-label="Case study sections"><ol>
+              <li><a href="{{ page.url }}#w1">Metadata QA</a></li>
+              <li><a href="{{ page.url }}#bot">ATIO Bot</a></li>
+              <li><a href="{{ page.url }}#w3">Innovation Families</a></li>
+              <li><a href="{{ page.url }}#w2">Analytics</a></li>
+              <li><a href="{{ page.url }}#w4">Field data</a></li>
+              <li><a href="{{ page.url }}#w5">Platform team</a></li>
+            </ol></nav>
             <section class="workstream" id="w1" aria-labelledby="w1-title">
-              <p class="workstream-index" aria-hidden="true">W1</p>
-              <h2 id="w1-title" class="workstream-title">AI-enrichment quality and prompt revision</h2>
+              <p class="workstream-index">Small staging runs · November 2026</p>
+              <h2 id="w1-title" class="workstream-title">Which errors can a prompt fix?</h2>
               <div class="project-description">
-                <p>The design lead and lead developer asked me to review the prompts that fill and tag each record. I read logged model calls next to the prompts that produced them and sorted the errors by cause.</p>
+                <p>I compared logged model calls with their prompts and source text. With developers, I selected revisions in stages, checking output settings first, then field boundaries and label specificity. These small checks exposed failure modes without establishing an accuracy gain.</p>
               </div>
               <div class="case-table-wrap">
                 <table class="case-table case-table--stack case-table--pairs">
@@ -102,159 +78,85 @@ json_ld: |
                   </tbody>
                 </table>
               </div>
-
-              <figure class="tag-diet" aria-labelledby="tag-diet-caption">
-                <div class="tag-diet-row" aria-hidden="true">
-                  <span class="tag-chip is-broad">Agriculture</span>
-                  <span class="tag-chip is-broad">Technology</span>
-                  <span class="tag-chip is-broad">Innovation</span>
-                  <span class="tag-chip is-broad">Water management</span>
-                  <span class="tag-chip is-narrow">Drip irrigation</span>
-                </div>
-                <figcaption id="tag-diet-caption">Illustration only, not a real record: the model picks the narrow term, and the platform adds the broader parents itself.</figcaption>
-              </figure>
-
-              <div class="project-description">
-                <p>I changed the prompts in stages on a staging site, exported the old configuration first, and ran small tests after each stage. The tests also exposed problems that prompts cannot fix: a failed model call silently skipped the later steps, and saving a record could store the same parent term twice. I reported both to the developers with evidence.</p>
-                <p>I then wrote a concept note that adds a quality check to each step of the new tagging workflow, from importing the vocabularies to publishing the result.</p>
-              </div>
-
               <details class="tech-detail">
-                <summary>Technical detail: decisions and reasons</summary>
+                <summary>How I separated prompt and pipeline errors</summary>
                 <ul>
-                  <li><strong>Read the logs before rewriting prompts.</strong> The empty field looked like a prompt problem. The logs showed a token-budget problem: thinking tokens count toward the output limit, so the answer was cut off before it began. Rewording would not have fixed it.</li>
-                  <li><strong>One shared prompt structure.</strong> Question, source text, allowed terms, rules. Each field adds only its own scope and limit, so the prompts can be compared and maintained together.</li>
-                  <li><strong>Hard and soft limits.</strong> Most fields have a fixed maximum. Countries and Sustainable Development Goals use a soft limit, because a record can legitimately name several.</li>
-                  <li><strong>Narrow terms, parents added by the system.</strong> The model saw a flat term list without hierarchy, so asking it to reason about parents was unreliable. It picks specific terms and the platform adds the broader ones.</li>
-                  <li><strong>Empty is a correct answer.</strong> Without this rule the model fills a gap with a plausible guess.</li>
-                  <li><strong>Single-value fields get single-value prompts.</strong> Some prompts asked for several values while the field stored only the first.</li>
-                  <li><strong>Staged versions.</strong> Settings first, then limits and scope, then narrow terms and the area map. I tested and documented each stage.</li>
-                  <li><strong>Input matters.</strong> Tags are chosen from an AI-written description, not the partner's original text, so errors can build up. I recorded this as a pipeline risk.</li>
+                  <li>A missing value can be correct when the source is silent. I checked for truncation before changing the wording.</li>
+                  <li>I asked for narrow labels because the platform adds ancestors. I reported repeated parents after saving and skipped steps after failed calls to developers.</li>
+                  <li>A generated description can pass an unsupported fact into tagging. I proposed checks against the original record at each handoff.</li>
                 </ul>
               </details>
-
-              <dl class="workstream-meta">
-                <div><dt>Tools</dt><dd>Gemini · Drupal AI automators · Prompt design · Log analysis · Python</dd></div>
-                <div><dt>Status</dt><dd><span class="status-pill" data-status="staging">Tested on staging</span> <span class="status-pill" data-status="proposed">Quality checks proposed for 2027</span></dd></div>
-              </dl>
             </section>
-
-            <section class="workstream" id="w2" aria-labelledby="w2-title">
-              <p class="workstream-index" aria-hidden="true">W2</p>
-              <h2 id="w2-title" class="workstream-title">User analytics and UX evidence</h2>
+            <section class="workstream" id="bot" aria-labelledby="bot-title">
+              <p class="workstream-index">Workstream lead · Design in progress</p>
+              <h2 id="bot-title" class="workstream-title">ATIO Bot and taxonomy-aware retrieval</h2>
               <div class="project-description">
-                <p>I lead the team's analysis of how people find and use the knowledge base. The site shares one analytics property with a larger portal, so I first defined which pages count as ATIO, including translated pages, and wrote the rules down.</p>
-                <p>While checking the data I found that a tracking snippet was counting most ATIO page views twice. I replaced it and confirmed the fix. I also found automated traffic that inflated visitor counts. I rebuilt the year's report on measures that neither problem distorts: foreground reading time, and visitors arriving through search, links, AI assistants and social media.</p>
-                <p>Every figure in the report comes from a stored API extract, and independent scripts recompute it from the raw files.</p>
-                <p>What the analysis showed:</p>
-                <ul>
-                  <li>Most readers arrived from a search engine, directly on a single innovation profile, so the profile page is the real front door.</li>
-                  <li>Few visitors reach the search page, so a route from profiles into search matters more than redesigning search itself.</li>
-                  <li>Page views were a poor guide to interest. Ranking by reading time gave a different list.</li>
-                </ul>
-                <p>The work fed a baseline study, UX and discoverability notes, a site-and-tracking issue log with suggested fixes, figures for donor reporting, and a regional analysis for Pacific Island countries.</p>
+                <p>In December 2026 I took responsibility for improving ATIO Bot. I’m defining requirements and preparing tests for the next implementation phase planned for January 2027.</p>
+                <p>My design connects hierarchical taxonomy terms to retrieval-augmented generation (RAG) through knowledge-graph relationships. Query constraints select relevant facets. Stable record IDs help identify duplicates before results reach the reader.</p>
+                <p>I want result lists to preserve original descriptions and source links. The assistant can explain or compare the evidence separately and should acknowledge a missing match. Exact inventory counts require a structured query.</p>
               </div>
-
               <details class="tech-detail">
-                <summary>Technical detail: method and judgement calls</summary>
-                <ol>
-                  <li><strong>Scope.</strong> Production host only. A page-path rule set separates ATIO-only, portal-only and shared pages. Language versions are merged into one profile.</li>
-                  <li><strong>Extract.</strong> Google Analytics Data API requests saved as raw request and response files with SHA-256 checksums. Raw files are never edited.</li>
-                  <li><strong>Transform.</strong> Python scripts turn raw files into clean tables, with a KPI dictionary and a source register.</li>
-                  <li><strong>Analyse.</strong> Each result is written to a log with its extract ID.</li>
-                  <li><strong>Verify.</strong> A second, independent script recomputes figures from the raw files. Another check confirms that every number in the document exists in a log.</li>
-                  <li><strong>Report.</strong> Word and HTML reports, with a separate list of figures that must not be used and why.</li>
-                </ol>
+                <summary>Proposed diagnostics for a missing answer</summary>
                 <ul>
-                  <li>Users cannot be added across months, pages or countries, so regional totals come from their own query.</li>
-                  <li>Very small groups are flagged and not interpreted.</li>
-                  <li>Observation and explanation are written separately. Analytics can show that traffic changed, not why.</li>
-                  <li>When an earlier report conflicted with the raw data, I cross-checked every figure and documented the differences.</li>
+                  <li>Check corpus membership and index coverage first. Match dataset, index and configuration versions across runs.</li>
+                  <li>Trace facet exclusions, ranking and repeated IDs separately. Inspect near-duplicates across providers.</li>
+                  <li>For each generated claim, check the cited record and compare the wording with the source.</li>
                 </ul>
               </details>
-
-              <dl class="workstream-meta">
-                <div><dt>Tools</dt><dd>Google Analytics 4 · GA4 Data API · Python · Drupal (read-only checks) · HTML and SVG charts</dd></div>
-                <div><dt>Status</dt><dd><span class="status-pill" data-status="live">Reports delivered; tracking fix live since November 2026</span></dd></div>
-              </dl>
             </section>
-
             <section class="workstream" id="w3" aria-labelledby="w3-title">
-              <p class="workstream-index" aria-hidden="true">W3</p>
-              <h2 id="w3-title" class="workstream-title">Classification testing for innovation families</h2>
+              <p class="workstream-index">Evaluation preparation · Draft protocol</p>
+              <h2 id="w3-title" class="workstream-title">Do Innovation Families help people find evidence?</h2>
               <div class="project-description">
-                <p>The team is moving from groups made by a model, which changed from run to run, to innovation families built from defined facets and fixed rules. AI proposes the facet values; rules decide the structure. I contribute to the facet work and lead the AI-validation part of the internal technical report. A colleague leads the report and the framework.</p>
-                <p>My job is to establish whether the facet values can be trusted. I reviewed the first pilot, recomputed its results, and wrote a test plan that keeps completed tests apart from planned ones. In the next round, people will label records independently before they see any model output.</p>
+                <p>The team’s framework separates what an innovation is (Form-Type), how it works (Method) and what it does (Use case). A registry can pass structural tests while a record carries the wrong label.</p>
+                <p>I reconciled counts of families, memberships and distinct records and reanalysed the team’s historical pilot. The pilot favoured difficult examples and lacked independent double annotation. Accuracy and macro-F1 favoured different methods, so I could not establish a winner or validate a later registry release.</p>
               </div>
-              <dl class="workstream-meta">
-                <div><dt>Methods</dt><dd>Evaluation design · Annotation protocol · Python statistics · Faceted classification</dd></div>
-                <div><dt>Status</dt><dd><span class="status-pill" data-status="progress">Pilot reviewed</span> <span class="status-pill" data-status="planned">Larger evaluation planned for early 2027</span></dd></div>
-              </dl>
+              <details class="tech-detail">
+                <summary>Two comparisons I proposed</summary>
+                <ul>
+                  <li>Classification. Freeze vocabulary and inputs, keep duplicates together and reserve unseen cases. Two reviewers independently mark source spans before seeing predictions. Record agreement and adjudicate disagreements. Compare pattern rules with a definition-based model using per-class support, macro-F1 and confusion counts. Report abstentions and malformed outputs.</li>
+                  <li>Retrieval. Compare semantic and taxonomy-assisted search on the same snapshot with matched filters. Pool results for blind relevance judgments, then compare nDCG@10, Precision@10 and relevant records missed by either method.</li>
+                </ul>
+              </details>
             </section>
-
+            <section class="workstream" id="w2" aria-labelledby="w2-title">
+              <p class="workstream-index">Analysis delivered · Measurement requirements</p>
+              <h2 id="w2-title" class="workstream-title">What did GA4 actually measure?</h2>
+              <div class="project-description">
+                <p>I used GA4 exports and Data API requests to isolate ATIO routes from the wider portal, including translated profiles. I investigated duplicate views and anomalous traffic and revised how I interpreted the headline figures. I queried distinct users for each group because the same person can visit several pages.</p>
+                <p>Profiles were a major entry point. I recommended measuring the next steps separately, from opening search to following the original source. An outbound click alone cannot establish adoption.</p>
+              </div>
+              <details class="tech-detail">
+                <summary>From analysis to product questions</summary>
+                <ul>
+                  <li>I documented search terms missing from standard reports and investigated inconsistent coffee and tea discovery results.</li>
+                  <li>I drafted a regional analysis joining profile visits to classifications. Extracts and record IDs still need reconciliation before comparing demand with catalogue coverage.</li>
+                </ul>
+              </details>
+            </section>
             <section class="workstream" id="w4" aria-labelledby="w4-title">
-              <p class="workstream-index" aria-hidden="true">W4</p>
-              <h2 id="w4-title" class="workstream-title">Data-collection forms for grassroots innovations</h2>
+              <p class="workstream-index">Draft forms · Integration scoping</p>
+              <h2 id="w4-title" class="workstream-title">Preserving evidence and consent</h2>
               <div class="project-description">
-                <p>Innovations developed by farmers and communities rarely appear in databases. A programme team wrote a methodology for documenting them in stages, with consent at each stage. I turned it into a set of linked KoboToolbox forms that follow one case from discovery to publication and later correction.</p>
-                <p>The rules live in the forms. Consent is asked separately at each stage and never pre-selected. Material a person did not agree to share cannot be entered. The forms show what is missing but give no automatic score; a person makes each decision. I also listed the questions the methodology left open, so the team could settle them before any real data is collected.</p>
+                <p>I supported Python harvesting with data colleagues. We traced missing source links, author and licence gaps and cross-provider duplicates back to parsing, schema differences or the original records.</p>
+                <p>I drafted KoboToolbox T1/T2 materials linking discovery, documentation, quality review and publication preview by case ID. The design separates reported claims from observations, carries consent through each stage and allows corrections or withdrawal.</p>
+                <p>As the ATIO data and IT contact for Farmer Field Schools, I’m mapping tools, data ownership and export options. Both field workflows remain in planning.</p>
               </div>
-              <dl class="workstream-meta">
-                <div><dt>Tools</dt><dd>KoboToolbox · XLSForm · ODK Validate · Python form generation · Consent and data-protection design</dd></div>
-                <div><dt>Status</dt><dd><span class="status-pill" data-status="draft">Draft forms that pass validation; no live submissions</span></dd></div>
-              </dl>
             </section>
-
             <section class="workstream" id="w5" aria-labelledby="w5-title">
-              <p class="workstream-index" aria-hidden="true">W5</p>
-              <h2 id="w5-title" class="workstream-title">ATIO web app</h2>
+              <p class="workstream-index">Prototype support · Architecture briefing</p>
+              <h2 id="w5-title" class="workstream-title">Mobile discovery and platform handover</h2>
               <div class="project-description">
-                <p>A student team that won the ATIO hackathon turned its prototype into a web app that reads live knowledge-base data. It was shown to visitors at the World Food Forum in Rome on 15 October 2026. I supported the project: I wrote the first development work plan with clear release gates, tracked sprints and open decisions in a shared workspace, and brought analytics evidence into feature decisions. I also proposed the core events the app should record, and helped prepare the booth materials and visitor feedback.</p>
+                <p>Team Chi and the developers implemented the World Food Forum web prototype. It used API-backed records and AI-assisted search without a chatbot. I helped collect feedback, documented source access and comparison needs, and reviewed what a progressive web app could cache offline. Later release decisions remained separate.</p>
+                <p>On 14 December I explained ingestion, enrichment, classification and retrieval to programme and engineering colleagues during the JoinUp transition. I reviewed taxonomy dashboard options and clarified how classifications could inform the bot. Platform developers own implementation.</p>
               </div>
-              <dl class="workstream-meta">
-                <div><dt>My part</dt><dd>Work plan · Sprint tracking · Analytics requirements · Feedback preparation</dd></div>
-                <div><dt>Status</dt><dd><span class="status-pill" data-status="live">App live; built by the student team</span></dd></div>
-              </dl>
             </section>
-
-            <h2 class="section-title">How I work</h2>
-            <div class="how-i-work">
-              <ul class="principle-list">
-                <li><strong>Trace every number.</strong> Each figure in a report links to a stored raw extract, and a separate script recomputes it.</li>
-                <li><strong>Say what was tested.</strong> Small staging runs are reported as small staging runs. Format checks are not presented as accuracy.</li>
-                <li><strong>Keep a way back.</strong> Configurations are exported before a change, and earlier versions are kept.</li>
-                <li><strong>Write for two readers.</strong> Developers get the technical detail. Non-technical colleagues get a diagram and a short explanation.</li>
-              </ul>
-              <figure class="verify-figure" aria-labelledby="verify-figure-caption">
-                <div class="verify-flow" role="img" aria-label="A raw API extract feeds two separate paths. Path one: clean tables, then analysis log, then report. Path two: independent recalculation, then report. Both paths must give the same number.">
-                  <div class="verify-node verify-node--source" style="--i:0">Raw API extract</div>
-                  <div class="verify-paths">
-                    <div class="verify-path">
-                      <span class="verify-node" style="--i:1">Clean tables</span>
-                      <span class="verify-arrow" aria-hidden="true"></span>
-                      <span class="verify-node" style="--i:2">Analysis log</span>
-                    </div>
-                    <div class="verify-path">
-                      <span class="verify-node verify-node--check" style="--i:1">Independent recalculation</span>
-                    </div>
-                  </div>
-                  <div class="verify-node verify-node--report" style="--i:3">Report <span class="verify-equal" aria-hidden="true">=</span></div>
-                </div>
-                <figcaption id="verify-figure-caption">Two separate paths must give the same number.</figcaption>
-              </figure>
-            </div>
-
-            <h2 class="section-title">Scope and limits</h2>
-            <div class="project-description">
-              <p>The knowledge base, its pipeline, search and chat assistant were built by FAO's developers, and colleagues lead the taxonomies. My prompt revisions were tested on a staging site with small samples. Those tests checked the number and format of tags, not yet whether each tag is correct; that is the next step. I used AI assistants to draft prompt wording and analysis scripts, and I decided what to change, reviewed the results and agreed changes with the team.</p>
-              <p>System context: Drupal 10, Solr for structured and faceted search, Milvus for vector similarity, and Gemini via Vertex AI for enrichment. I work within this system; I did not build it.</p>
-              <p class="confidential-note">Internal systems, non-public data, and restricted implementation details are intentionally omitted.</p>
-            </div>
-
+            <h2 class="section-title">Public resources</h2>
+            <p>I also built Metadata QA Lab independently with AI assistance. It uses synthetic records and handwritten fixtures to demonstrate the checks.</p>
             <div class="project-links">
-              <a href="https://sti-portal.fao.org/pages/atio-knowledge-base" target="_blank" rel="noopener noreferrer">Official ATIO Knowledge Base <span aria-hidden="true">↗</span></a>
-              <a href="https://sti-portal.fao.org/atiokb-webapp/" target="_blank" rel="noopener noreferrer">ATIO web app <span aria-hidden="true">↗</span></a>
-              <a href="/metadata-qa-lab-project.html">Related public demonstration: Metadata QA Lab <span aria-hidden="true">→</span></a>
+              <a href="https://sti-portal.fao.org/pages/atio-knowledge-base">FAO · ATIO Knowledge Base ↗</a>
+              <a href="/metadata-qa-lab-project.html">Metadata QA Lab →</a>
+              <a href="https://github.com/andimsewon/metadata-qa-lab">GitHub ↗</a>
             </div>
           </div>
         </div>

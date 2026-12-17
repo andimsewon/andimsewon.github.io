@@ -23,16 +23,16 @@ for name, filename in [("CVSans", "Vera.ttf"), ("CVSans-Bold", "VeraBd.ttf"),
 pdfmetrics.registerFontFamily("CVSans", normal="CVSans", bold="CVSans-Bold",
                               italic="CVSans-Italic", boldItalic="CVSans-BoldItalic")
 
-INK = colors.HexColor("#182B35")
-JADE = colors.HexColor("#38766D")
+INK = colors.HexColor("#0B2447")
+BLUE = colors.HexColor("#004987")
 BODY = ParagraphStyle("body", fontName="CVSans", fontSize=9.4,
-                      leading=13, textColor=INK, spaceAfter=5)
+                      leading=12.5, textColor=INK, spaceAfter=5)
 SMALL = ParagraphStyle("small", parent=BODY, fontSize=9, leading=12)
 TITLE = ParagraphStyle("title", parent=BODY, fontName="CVSans-Bold",
                        fontSize=25, leading=30, spaceAfter=7)
 SECTION = ParagraphStyle("section", parent=BODY, fontName="CVSans-Bold",
-                         fontSize=12, leading=17, textColor=JADE,
-                         spaceBefore=13, spaceAfter=7)
+                         fontSize=12, leading=17, textColor=BLUE,
+                         spaceBefore=9, spaceAfter=5)
 ROLE = ParagraphStyle("role", parent=BODY, fontName="CVSans-Bold",
                       spaceBefore=7, spaceAfter=2)
 BULLET = ParagraphStyle("bullet", parent=BODY, leftIndent=11,
@@ -61,21 +61,18 @@ def build(output):
       '<link href="https://github.com/andimsewon">github.com/andimsewon</link> | '
       '<link href="https://www.linkedin.com/in/sewon-kim-742a492a6/">LinkedIn</link>', SMALL)
     section("Research profile")
-    p("Computer Science and Engineering graduate working on knowledge-grounded retrieval "
-      "and applied AI systems. At the FAO Office of Innovation, I evaluate and improve AI-generated "
-      "metadata, lead user analytics, and design classification tests for the ATIO Knowledge Base. My experience "
-      "includes KG-RAG research, a heritage-inspection application, and field evaluation "
-      "of a beehive-monitoring system.")
+    p("AI engineer working on reliable knowledge systems at the FAO Office of Innovation. I lead the ATIO Bot improvement workstream and study how metadata quality and classification affect retrieval and generated answers.")
     section("Education")
-    role("B.S. in Computer Science and Engineering", "Jeonbuk National University, Jeonju, South Korea", "Mar 2022 - Aug 2026")
+    role("Bachelor of Engineering in Computer Science and Engineering", "Jeonbuk National University, Jeonju, South Korea", "Mar 2022 - Aug 2026")
     p("GPA: 4.09/4.5 (3.64/4.0). Degree conferred August 2026.")
     p("Full-tuition Undergraduate Merit Fellowship; admitted with Highest Distinction as the top-ranked entrant in the College of Engineering.")
     p("Exchange student, Computer Science, Universiti Malaya, Kuala Lumpur | Feb - Aug 2023", SMALL)
     section("Research and professional experience")
     role("Innovation Accelerator Intern", "FAO Office of Innovation, Rome, Italy", "Jun 2026 - Present")
-    bullet("Lead the review of AI-enrichment prompts for a public catalogue of 6,200+ agrifood innovation records: diagnosed error types from model logs, revised prompts in stages on a staging site, and documented pipeline faults for the developers.")
-    bullet("Lead user analytics with GA4 and Python: found and fixed a tracking snippet that double-counted page views, and rebuilt reporting so that every figure is recomputed from stored raw extracts.")
-    bullet("Lead the AI-validation part of an internal report on faceted classification; designed draft KoboToolbox forms with staged consent for grassroots innovations.")
+    bullet("Define ATIO Bot requirements for source fidelity and duplicate results. Design taxonomy-aware retrieval and prepare evaluation cases.")
+    bullet("Reviewed enrichment logs, revised field and country-role rules, checked small staging runs and reported pipeline failures.")
+    bullet("Reanalysed the team’s Innovation Families pilot and drafted independent classification and retrieval protocols.")
+    bullet("Audited GA4 routes and duplicate tracking, documented measurement requirements and drafted KoboToolbox forms with staged consent.")
     role("Undergraduate Researcher", "Natural Language Learning Lab, Jeonbuk National University", "Feb 2025 - Feb 2026")
     bullet("Developed knowledge-graph-enhanced RAG pipelines with PyTorch and LangChain for multi-hop question answering; examined retrieval and computational-efficiency trade-offs through ablation studies.")
     bullet("Designed and implemented the Flutter heritage-survey application, FastAPI backend, and PyTorch inference integration in the lab's collaborative heritage project. The public implementation uses DETA, a DETR-family detector with a ResNet-50 backbone, for four damage classes.")
@@ -93,6 +90,7 @@ def build(output):
       "Korea Copyright Commission, C-2025-044615, registered 28 October 2025. "
       "The certificate identifies Jeonbuk National University Industry-Academic Cooperation Foundation as author.")
     section("Selected engineering work")
+    bullet('<b>Metadata QA Lab:</b> independent Python evaluator built with AI assistance. Handwritten fixtures exercise failure accounting on synthetic records. <link href="https://github.com/andimsewon/metadata-qa-lab">Code and methods</link>.')
     bullet('<b>SAP retrieval workbench:</b> custom inverted index, BM25 and TF-IDF, neural retrieval with SPLADE/dense embeddings, optional cross-encoder reranking, and TREC-format evaluation. '
            '<link href="https://github.com/andimsewon/ir_project">Code and evaluation notes</link>.')
     bullet('<b>Long dialogue augmentation:</b> persona-aware Korean multi-session dialogue synthesis through a vLLM-compatible LLaMA endpoint, with bounded recent context, batch processing, and run metadata. '
@@ -119,7 +117,7 @@ def build(output):
 
     def footer(canvas, doc):
         # A restrained rule and page number keep printed copies easy to identify.
-        canvas.setStrokeColor(JADE)
+        canvas.setStrokeColor(BLUE)
         canvas.line(48, 37, A4[0] - 48, 37)
         canvas.setFont("CVSans", 8)
         canvas.setFillColor(INK)
