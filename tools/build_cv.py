@@ -62,8 +62,8 @@ def build(output):
       '<link href="https://www.linkedin.com/in/sewon-kim-742a492a6/">LinkedIn</link>', SMALL)
     section("Research profile")
     p("Computer Science and Engineering graduate working on knowledge-grounded retrieval "
-      "and applied AI systems. At the FAO Office of Innovation, I support knowledge discovery, "
-      "analytics, and AI-enrichment evaluation for the ATIO Knowledge Base. My experience "
+      "and applied AI systems. At the FAO Office of Innovation, I evaluate and improve AI-generated "
+      "metadata, lead user analytics, and design classification tests for the ATIO Knowledge Base. My experience "
       "includes KG-RAG research, a heritage-inspection application, and field evaluation "
       "of a beehive-monitoring system.")
     section("Education")
@@ -73,8 +73,9 @@ def build(output):
     p("Exchange student, Computer Science, Universiti Malaya, Kuala Lumpur | Feb - Aug 2023", SMALL)
     section("Research and professional experience")
     role("Innovation Accelerator Intern", "FAO Office of Innovation, Rome, Italy", "Jun 2026 - Present")
-    bullet("Conduct user-engagement and knowledge-discovery analysis for the ATIO Knowledge Base, supporting UX and data-visualisation recommendations.")
-    bullet("Evaluate and refine AI-enrichment prompts for record classification, metadata quality, and consistency; collaborate with UX, taxonomy, Drupal, and data-harvesting workstreams.")
+    bullet("Lead the review of AI-enrichment prompts for a public catalogue of 6,200+ agrifood innovation records: diagnosed error types from model logs, revised prompts in stages on a staging site, and documented pipeline faults for the developers.")
+    bullet("Lead user analytics with GA4 and Python: found and fixed a tracking snippet that double-counted page views, and rebuilt reporting so that every figure is recomputed from stored raw extracts.")
+    bullet("Lead the AI-validation part of an internal report on faceted classification; designed draft KoboToolbox forms with staged consent for grassroots innovations.")
     role("Undergraduate Researcher", "Natural Language Learning Lab, Jeonbuk National University", "Feb 2025 - Feb 2026")
     bullet("Developed knowledge-graph-enhanced RAG pipelines with PyTorch and LangChain for multi-hop question answering; examined retrieval and computational-efficiency trade-offs through ablation studies.")
     bullet("Designed and implemented the Flutter heritage-survey application, FastAPI backend, and PyTorch inference integration in the lab's collaborative heritage project. The public implementation uses DETA, a DETR-family detector with a ResNet-50 backbone, for four damage classes.")
@@ -104,6 +105,7 @@ def build(output):
     section("Technical skills")
     p("<b>Programming:</b> Python, C/C++, SQL, Dart, Java")
     p("<b>AI and data:</b> PyTorch, scikit-learn, Hugging Face, LangChain, OpenCV; retrieval, knowledge graphs, NLP, computer vision, and time-series modelling")
+    p("<b>Evaluation and analytics:</b> LLM evaluation, prompt design, metadata QA, GA4 Data API, KoboToolbox/XLSForm")
     p("<b>Systems:</b> FastAPI, Flask, Firebase, Docker, AWS, GCP, Git, Linux, MQTT, Flutter")
     section("Selected honours")
     bullet("President's Award for Excellence in Core Competencies, Jeonbuk National University (2025).")

@@ -39,6 +39,10 @@
           <h1 id="hero-title" class="hero-name">{% if is_ko %}김세원{% else %}Sewon Kim{% endif %}</h1>
           <p class="hero-identity-line">{% if is_ko %}FAO Office of Innovation의 Innovation Accelerator Intern으로 일하고 있습니다.{% else %}I am an Innovation Accelerator Intern at the FAO Office of Innovation.{% endif %}</p>
           <p class="hero-tagline">{% if is_ko %}농업 지식 탐색과 공공 분야 응용을 위한 AI·지식 시스템을 다룹니다. 지식그래프 검색, 머신러닝 및 현장 IoT 연구 경험이 있습니다.{% else %}My work connects applied AI and knowledge systems with agricultural knowledge discovery and public-sector applications, drawing on research in retrieval, machine learning, and field IoT.{% endif %}</p>
+          <p class="hero-now">
+            <span class="hero-now-label">{% if is_ko %}지금{% else %}Now{% endif %}</span>
+            <span class="hero-now-text" data-ticker="{% if is_ko %}모델 로그부터 읽고 프롬프트 고치기|빈 필드도 정답으로 채점하기|모든 수치를 원본 추출본에서 다시 계산하기|실패한 출력도 분모에 남기기{% else %}reading model logs before rewriting prompts|scoring an empty field as a valid answer|recomputing every figure from raw extracts|keeping failed outputs in the denominator{% endif %}">{% if is_ko %}모델 로그부터 읽고 프롬프트 고치기{% else %}reading model logs before rewriting prompts{% endif %}</span><span class="hero-now-caret" aria-hidden="true"></span>
+          </p>
           <div class="hero-actions" aria-label="{% if is_ko %}주요 링크{% else %}Primary actions{% endif %}">
             <a class="action-primary" href="{{ page.url }}#selected-work">{% if is_ko %}주요 프로젝트 보기{% else %}View Selected Work{% endif %}</a>
             <a class="action-secondary" href="{{ site.cv_path }}?v={{ site.cv_version }}" target="_blank" rel="noopener noreferrer">{% if is_ko %}이력서 다운로드 <span class="sr-only">(PDF, 새 창)</span>{% else %}Download CV <span class="sr-only">(PDF, opens in a new tab)</span>{% endif %}</a>
@@ -118,20 +122,20 @@
                 <span aria-hidden="true">↗</span>
               </a>
               <ul class="atio-project-tags" aria-label="{% if is_ko %}ATIO 업무 영역{% else %}ATIO work areas{% endif %}">
+                <li>LLM Evaluation</li>
+                <li>Metadata QA</li>
                 <li>GA4 Analytics</li>
-                <li>Search UX</li>
-                <li>AI Enrichment</li>
-                <li>Knowledge Discovery</li>
-                <li>Data Visualization</li>
+                <li>Taxonomy</li>
+                <li>KoboToolbox</li>
               </ul>
             </section>
 
-            <p class="role-summary">{% if is_ko %}<strong>ATIO Knowledge Base</strong>, 즉 Agrifood Systems Technologies and Innovations Outlook 지식 플랫폼에서 사용자 참여, 행동 분석, 검색 및 UX 평가, AI enrichment 품질, 지식 탐색 흐름을 중심으로 업무를 수행합니다.{% else %}At FAO, I work on the <strong>ATIO Knowledge Base</strong>, the Agrifood Systems Technologies and Innovations Outlook knowledge platform. My responsibilities cover <strong>user engagement, behavioral analytics, search and UX evaluation, AI-enrichment quality, and knowledge-discovery workflows</strong>.{% endif %}</p>
+            <p class="role-summary">{% if is_ko %}FAO에서 농식품 혁신을 공개하는 카탈로그인 <strong>ATIO Knowledge Base</strong> 업무를 맡고 있습니다. AI가 기록을 설명하고 태그하는 방식을 점검·개선하고, 사람들이 기록을 어떻게 찾고 이용하는지 측정합니다.{% else %}At FAO, I work on the <strong>ATIO Knowledge Base</strong>, a public catalogue of agrifood innovations. I check and improve how AI describes and tags the records, and measure how people find and use them.{% endif %}</p>
             <ul>
-              <li>{% if is_ko %}<strong>ATIO Knowledge Base의 사용자 참여 분석에 기여하고 행동을 분석하며</strong>, GA4를 활용해 사용자가 농식품 혁신 콘텐츠를 발견하고 탐색하는 방식을 파악합니다.{% else %}<strong>Contributes user-engagement and behavioral analysis</strong> for the ATIO Knowledge Base, using GA4 to study how users discover and navigate agrifood innovation content.{% endif %}</li>
-              <li>{% if is_ko %}<strong>검색, 기기, 진입점 및 프로필에서 탐색으로 이어지는 행동을 분석해</strong> UX 마찰을 파악하고 결과를 제품 요구사항으로 전환합니다.{% else %}<strong>Analyzes search, device, entry-point, and profile-to-discovery behavior</strong> to identify UX friction and translate findings into product requirements.{% endif %}</li>
-              <li>{% if is_ko %}<strong>AI enrichment 품질을 평가하고</strong> prompt, metadata 및 지식 탐색 개선을 위한 근거를 제공합니다.{% else %}<strong>Evaluates AI-enrichment quality</strong> and contributes evidence for prompt, metadata, and knowledge-discovery improvements.{% endif %}</li>
-              <li>{% if is_ko %}<strong>검색, 시각화 및 taxonomy 기반 탐색 업무를 지원하며</strong> UX, Drupal, taxonomy, data harvesting 및 AI 업무 담당자와 협업합니다.{% else %}<strong>Supports search, visualization, and taxonomy-aware discovery work</strong>, collaborating across UX, Drupal, taxonomy, data-harvesting, and AI workstreams.{% endif %}</li>
+              <li>{% if is_ko %}<strong>AI 보강 프롬프트 검토·개선을 주도합니다</strong>. 모델 로그에서 오류 원인을 진단하고, 스테이징 사이트에서 프롬프트를 단계적으로 개선했으며, 파이프라인 결함을 개발자에게 보고했습니다.{% else %}<strong>Lead the review and revision of AI-enrichment prompts</strong>: diagnosed errors from model logs, revised prompts in stages on a staging site, and reported pipeline faults to the developers.{% endif %}</li>
+              <li>{% if is_ko %}<strong>사용자 분석을 주도합니다</strong>. 측정 범위를 정의하고, 조회수를 두 번 세던 추적 스니펫을 찾아 고쳤으며, 중복 집계와 자동화 트래픽에 왜곡되지 않는 지표로 보고 체계를 다시 만들었습니다.{% else %}<strong>Lead user analytics</strong>: defined the measurement scope, found and fixed a tracking snippet that double-counted page views, and rebuilt reporting on measures that duplicates and automated traffic do not distort.{% endif %}</li>
+              <li>{% if is_ko %}패싯 기반 혁신 분류에 관한 내부 보고서의 <strong>AI 검증 부분을 주도</strong>하고, 2027년 태그 작업 흐름의 품질 점검을 계획합니다.{% else %}<strong>Lead the AI-validation part</strong> of an internal report on classifying innovations by facets, and plan quality checks for the 2027 tagging workflow.{% endif %}</li>
+              <li>{% if is_ko %}단계별 동의 절차를 담은 풀뿌리 혁신 기록용 <strong>KoboToolbox 연결 양식 세트(초안)</strong>를 만들었고, World Food Forum 2026에서 소개된 ATIO 웹 앱을 지원했습니다.{% else %}<strong>Built a linked set of KoboToolbox forms</strong> (draft) for documenting grassroots innovations with staged consent, and supported the ATIO web app shown at the World Food Forum 2026.{% endif %}</li>
             </ul>
             <p class="confidential-note">{% if is_ko %}내부 시스템, 비공개 데이터 및 제한된 구현 세부사항은 의도적으로 제외했습니다.{% else %}Internal systems, non-public data, and restricted implementation details are intentionally omitted.{% endif %}</p>
           </div>
@@ -156,7 +160,7 @@
         <article><h3>{% if is_ko %}머신러닝 및 컴퓨터 비전{% else %}Machine Learning &amp; Computer Vision{% endif %}</h3><p>{% if is_ko %}객체 탐지, 이미지 파이프라인, 모델 추론 API, 손상 분류{% else %}Object detection, image pipelines, model inference APIs, damage classification{% endif %}</p><a href="{% if is_ko %}/ko/heritage-monitoring-project.html{% else %}/heritage-monitoring-project.html{% endif %}">Heritage Damage Detection <span aria-hidden="true">→</span></a></article>
         <article><h3>{% if is_ko %}데이터 및 IoT 파이프라인{% else %}Data &amp; IoT Pipelines{% endif %}</h3><p>{% if is_ko %}센서 수집, LoRa 전송, MQTT pub/sub, 시계열 저장 및 모바일 시각화{% else %}Sensor collection, LoRa transport, MQTT pub/sub, time-series storage, mobile visualization{% endif %}</p><a href="{% if is_ko %}/ko/waggle-net-project.html{% else %}/waggle-net-project.html{% endif %}">WaggleNet <span aria-hidden="true">→</span></a></article>
         <article><h3>{% if is_ko %}소프트웨어 엔지니어링{% else %}Software Engineering{% endif %}</h3><p>{% if is_ko %}Python API, Flutter 크로스플랫폼 앱, 실시간 데이터 동기화, REST 통합{% else %}Python APIs, cross-platform Flutter apps, real-time data sync, REST integration{% endif %}</p><a href="{% if is_ko %}/ko/projects.html{% else %}/projects.html{% endif %}">{% if is_ko %}프로젝트 증거{% else %}Project evidence{% endif %} <span aria-hidden="true">→</span></a></article>
-        <article><h3>{% if is_ko %}연구 및 평가{% else %}Research &amp; Evaluation{% endif %}</h3><p>{% if is_ko %}현장 시험, 구성요소 제거·변경 실험(ablation study), F1·전송률·지연 평가, 기술 문서화{% else %}Field trials, ablation studies, F1/PDR/latency evaluation, technical documentation{% endif %}</p><a href="{% if is_ko %}/ko/research.html{% else %}/research.html{% endif %}">{% if is_ko %}연구 활동{% else %}Research record{% endif %} <span aria-hidden="true">→</span></a></article>
+        <article><h3>{% if is_ko %}연구 및 평가{% else %}Research &amp; Evaluation{% endif %}</h3><p>{% if is_ko %}LLM 출력 평가, 라벨링 설계, 메타데이터 품질 검증(QA), 구성요소 제거·변경 실험(ablation study), 현장 시험, 기술 문서화{% else %}LLM output evaluation, annotation design, metadata QA, ablation studies, field trials, technical documentation{% endif %}</p><a href="{% if is_ko %}/ko/research.html{% else %}/research.html{% endif %}">{% if is_ko %}연구 활동{% else %}Research record{% endif %} <span aria-hidden="true">→</span></a></article>
         <article><h3>{% if is_ko %}인프라 및 배포{% else %}Infrastructure &amp; Deployment{% endif %}</h3><p>{% if is_ko %}FastAPI 모델 서빙, Firebase 실시간 동기화, 다중 클라이언트 애플리케이션 흐름{% else %}FastAPI model serving, Firebase real-time synchronization, multi-client application workflows{% endif %}</p><a href="{% if is_ko %}/ko/heritage-monitoring-project.html{% else %}/heritage-monitoring-project.html{% endif %}">{% if is_ko %}개발 사례{% else %}Application case{% endif %} <span aria-hidden="true">→</span></a></article>
       </div>
     </div>
@@ -177,6 +181,27 @@
           <div class="featured-work-body">
             <div class="featured-work-heading">
               <div>
+                <p class="work-status">{% if is_ko %}AI 품질 · 메타데이터 · 분석{% else %}AI quality · Metadata · Analytics{% endif %}</p>
+                <h3>ATIO Knowledge Base</h3>
+              </div>
+              <time class="work-date" datetime="2026">{% if is_ko %}2026–현재{% else %}2026–present{% endif %}</time>
+            </div>
+            <p class="work-problem">{% if is_ko %}농식품 혁신 공개 카탈로그의 상당 부분을 AI가 쓰고 태그합니다. 저는 그 출력을 점검하고, 그 뒤의 프롬프트를 고치며, 사람들이 결과를 어떻게 이용하는지 측정합니다.{% else %}AI writes and tags much of a public catalogue of agrifood innovations. I check that output, revise the prompts behind it, and measure how people use the result.{% endif %}</p>
+            <dl class="work-evidence">
+              <div><dt>{% if is_ko %}나의 역할{% else %}My role{% endif %}</dt><dd>{% if is_ko %}사용자 분석, 보강 프롬프트 검토, QA 계획 주도{% else %}Lead for user analytics, enrichment-prompt review and QA planning{% endif %}</dd></div>
+              <div><dt>{% if is_ko %}시스템{% else %}System{% endif %}</dt><dd>Gemini · Drupal · GA4 Data API · Python · KoboToolbox</dd></div>
+              <div><dt>{% if is_ko %}엔지니어링 증거{% else %}Engineering evidence{% endif %}</dt><dd>{% if is_ko %}오류 유형별 프롬프트 규칙 · 되돌릴 수 있는 단계별 개선 · 원본 추출본에서 다시 계산한 보고서 · 공개 데모 저장소{% else %}Error types mapped to prompt rules · Staged revisions with rollback · Reports recomputed from raw extracts · Public demonstration repository{% endif %}</dd></div>
+              <div><dt>{% if is_ko %}맥락 및 산출물{% else %}Context &amp; output{% endif %}</dt><dd>{% if is_ko %}FAO Office of Innovation 업무 · 프롬프트 개선은 스테이징 환경에서 시험 · 추적 수정 운영 중{% else %}Work at the FAO Office of Innovation · Prompt revisions tested on staging · Tracking fix live{% endif %}</dd></div>
+            </dl>
+            <div class="work-links"><a href="{% if is_ko %}/ko/atio-knowledge-base-project.html{% else %}/atio-knowledge-base-project.html{% endif %}">{% if is_ko %}케이스 스터디 보기{% else %}Read case study{% endif %} <span aria-hidden="true">→</span></a><a href="https://github.com/andimsewon/metadata-qa-lab" target="_blank" rel="noopener noreferrer">Metadata QA Lab <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+
+        <article class="featured-work">
+          <div class="featured-work-index" aria-hidden="true">02</div>
+          <div class="featured-work-body">
+            <div class="featured-work-heading">
+              <div>
                 <p class="work-status">{% if is_ko %}검색 · 지식그래프 · 연구{% else %}Retrieval · Knowledge Graphs · Research{% endif %}</p>
                 <h3>KG-RAG</h3>
               </div>
@@ -194,7 +219,7 @@
         </article>
 
         <article class="featured-work">
-          <div class="featured-work-index" aria-hidden="true">02</div>
+          <div class="featured-work-index" aria-hidden="true">03</div>
           <div class="featured-work-body">
             <div class="featured-work-heading">
               <div>
@@ -215,7 +240,7 @@
         </article>
 
         <article class="featured-work">
-          <div class="featured-work-index" aria-hidden="true">03</div>
+          <div class="featured-work-index" aria-hidden="true">04</div>
           <div class="featured-work-body">
             <div class="featured-work-heading">
               <div>

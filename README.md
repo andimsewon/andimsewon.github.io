@@ -11,6 +11,7 @@ Research portfolio in English and Korean. Project pages cover retrieval, knowled
 | Area | Case studies |
 | :--- | :--- |
 | Retrieval & knowledge | [KG-RAG](https://andimsewon.github.io/kg-rag-project.html) · [ATIO Knowledge Base](https://andimsewon.github.io/atio-knowledge-base-project.html) |
+| LLM evaluation | [Metadata QA Lab](https://andimsewon.github.io/metadata-qa-lab-project.html) · [code](https://github.com/andimsewon/metadata-qa-lab) |
 | Computer vision | [Heritage inspection](https://andimsewon.github.io/heritage-monitoring-project.html) · [Guardians of Farm](https://andimsewon.github.io/guardians-of-farm-project.html) |
 | Field systems | [WaggleNet](https://andimsewon.github.io/waggle-net-project.html) |
 | Research outputs | [Publications & preprints](https://andimsewon.github.io/publications.html) |

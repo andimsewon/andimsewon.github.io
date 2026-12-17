@@ -130,7 +130,15 @@
     '.project-main-full > .project-description',
     '.content-wrapper > .section-title',
     '.content-wrapper > .info-list',
-    '.gallery-item'
+    '.gallery-item',
+    '.quality-figure',
+    '.case-table-wrap',
+    '.workstream',
+    '.tag-diet',
+    '.verify-figure',
+    '.architecture-flow',
+    '.denominator',
+    '.principle-list li'
   ];
   var items = document.querySelectorAll(revealSelectors.join(','));
 
@@ -301,5 +309,111 @@
         initPdfLazyLoading(id);
       }
     });
+  }
+})();
+
+// Case-study helpers: reading meter, active workstream in the in-page index,
+// and the home "now" ticker. All three are decorative; content and links work
+// without them.
+(function () {
+  'use strict';
+  var reduce = !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reading meter on long case studies
+  var study = document.querySelector('.case-study');
+  if (study && !reduce) {
+    var bar = document.createElement('div');
+    bar.className = 'reading-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.setProperty('--progress', p.toFixed(4));
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // Highlight the workstream currently in view
+  var tocLinks = document.querySelectorAll('.case-toc a');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    for (var i = 0; i < tocLinks.length; i++) {
+      var id = (tocLinks[i].hash || '').slice(1);
+      if (id) byId[id] = tocLinks[i];
+    }
+    var setActive = function (id) {
+      for (var k in byId) {
+        if (!Object.prototype.hasOwnProperty.call(byId, k)) continue;
+        var on = k === id;
+        byId[k].classList.toggle('is-active', on);
+        if (on) byId[k].setAttribute('aria-current', 'location'); else byId[k].removeAttribute('aria-current');
+      }
+      var active = byId[id];
+      if (active && active.parentNode && active.parentNode.parentNode) {
+        var list = active.parentNode.parentNode;
+        var left = active.offsetLeft - 16;
+        if (left < list.scrollLeft || left + active.offsetWidth > list.scrollLeft + list.clientWidth) {
+          list.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      }
+    };
+    var tocObserver = new IntersectionObserver(function (entries) {
+      for (var j = 0; j < entries.length; j++) {
+        if (entries[j].isIntersecting) setActive(entries[j].target.id);
+      }
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    for (var key in byId) {
+      var section = document.getElementById(key);
+      if (section) tocObserver.observe(section);
+    }
+  }
+
+  // Home "now" ticker: types out short, true statements about how I work.
+  var ticker = document.querySelector('.hero-now-text[data-ticker]');
+  if (ticker && !reduce) {
+    var phrases = ticker.getAttribute('data-ticker').split('|');
+    if (phrases.length > 1) {
+      // Screen readers get the full list once instead of a live-typing stream.
+      var full = document.createElement('span');
+      full.className = 'sr-only';
+      full.textContent = phrases.join('; ');
+      ticker.parentNode.insertBefore(full, ticker);
+      ticker.setAttribute('aria-hidden', 'true');
+
+      var index = 0;
+      var text = phrases[0];
+      var chars = Array.from ? Array.from(text) : text.split('');
+      var pos = chars.length;
+      var deleting = true;
+      var hold = 2600;
+      var step = function () {
+        if (document.hidden) { setTimeout(step, 600); return; }
+        if (deleting) {
+          pos -= 1;
+          ticker.textContent = chars.slice(0, pos).join('');
+          if (pos <= 0) {
+            deleting = false;
+            index = (index + 1) % phrases.length;
+            chars = Array.from ? Array.from(phrases[index]) : phrases[index].split('');
+            setTimeout(step, 260);
+            return;
+          }
+          setTimeout(step, 22);
+        } else {
+          pos += 1;
+          ticker.textContent = chars.slice(0, pos).join('');
+          if (pos >= chars.length) { deleting = true; setTimeout(step, hold); return; }
+          setTimeout(step, 38 + Math.random() * 40);
+        }
+      };
+      setTimeout(step, hold + 1200);
+    }
   }
 })();

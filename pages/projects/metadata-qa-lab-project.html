@@ -1,0 +1,98 @@
+---
+layout: default
+lang: en
+title: "Metadata QA Lab | Sewon Kim"
+description: "A public demonstration of metadata QA for LLM extraction: two prompt versions, 16 synthetic records and an evaluator that counts every failed output."
+canonical: https://andimsewon.github.io/metadata-qa-lab-project.html
+alternate_en: https://andimsewon.github.io/metadata-qa-lab-project.html
+alternate_ko: https://andimsewon.github.io/ko/metadata-qa-lab-project.html
+og_title: "Metadata QA Lab | Sewon Kim"
+og_description: "How to check metadata a language model extracts, without letting failed outputs drop out of the count."
+og_image_default: true
+og_url: https://andimsewon.github.io/metadata-qa-lab-project.html
+skip_id: project
+permalink: /metadata-qa-lab-project.html
+json_ld: |
+  {"@context":"https://schema.org","@type":"WebPage","name":"Metadata QA Lab | Sewon Kim","url":"https://andimsewon.github.io/metadata-qa-lab-project.html","inLanguage":"en","author":{"@id":"https://andimsewon.github.io/#sewon-kim"},"about":{"@type":"SoftwareSourceCode","name":"Metadata QA Lab","codeRepository":"https://github.com/andimsewon/metadata-qa-lab","programmingLanguage":"Python"}}
+---
+
+  <main id="project" class="page-section case-study">
+    <div class="container">
+      <p class="back-link"><a href="projects.html" aria-label="Back to all projects">← Back to Projects</a></p>
+      <div class="section-header">
+        <h1 class="page-title">Metadata QA Lab</h1>
+        <div class="project-card-metrics" aria-label="Technologies"><span class="metric-badge">Python</span><span class="metric-badge">JSON Schema</span><span class="metric-badge">LLM Evaluation</span></div>
+      </div>
+      <div class="content-wrapper">
+        <div class="project-item">
+          <div class="project-main-full">
+
+            <section class="case-overview" aria-labelledby="overview-title">
+              <div>
+                <p class="case-kicker">Public demonstration · December 2026</p>
+                <h2 id="overview-title">Overview</h2>
+                <p>An independent demonstration of how to check metadata extracted by a language model. It contains two prompt versions, 16 synthetic innovation records, reference labels and a small Python evaluator. I wrote it in December 2026, with an AI assistant, to show the methods behind my FAO work without using any internal prompt, record or result.</p>
+              </div>
+              <dl class="case-facts">
+                <div><dt>My role</dt><dd>Wrote the repository, with an AI assistant</dd></div>
+                <div><dt>Context</dt><dd>Independent, public. Not an FAO product.</dd></div>
+                <div><dt>Contents</dt><dd>JSON Schemas · Demonstration taxonomy · Evaluator · 49 automated tests</dd></div>
+              </dl>
+            </section>
+
+            <h2 class="section-title">Problem</h2>
+            <div class="project-description">
+              <p>A model can return clean, valid JSON that is still wrong: a target reported as a result, a funder's country listed as a place of use, or a label that merely sounds close. Counting only the valid outputs hides failures.</p>
+            </div>
+
+            <figure class="denominator" aria-labelledby="denominator-caption">
+              <div class="denominator-fraction" aria-hidden="true">
+                <span class="denominator-top">correct outputs</span>
+                <span class="denominator-bar"></span>
+                <span class="denominator-bottom"><span>valid</span> <span class="denominator-plus">+</span> <span class="denominator-fail">unparseable</span> <span class="denominator-plus">+</span> <span class="denominator-fail">invalid</span></span>
+              </div>
+              <figcaption id="denominator-caption">Failed outputs stay in the denominator, so a version that breaks more often cannot look better.</figcaption>
+            </figure>
+
+            <h2 class="section-title">How it works</h2>
+            <div class="architecture-flow architecture-flow--steps" aria-label="Evaluation flow: synthetic record, prompt version, structured output, schema and label checks, comparison with reference, report with counts">
+              <div style="--i:0"><strong>Synthetic record</strong></div><span aria-hidden="true">→</span>
+              <div style="--i:1"><strong>Prompt version</strong></div><span aria-hidden="true">→</span>
+              <div style="--i:2"><strong>Structured output</strong></div><span aria-hidden="true">→</span>
+              <div style="--i:3"><strong>Schema and label checks</strong></div><span aria-hidden="true">→</span>
+              <div style="--i:4"><strong>Comparison with reference</strong></div><span aria-hidden="true">→</span>
+              <div style="--i:5"><strong>Report with counts</strong></div>
+            </div>
+
+            <h2 class="section-title">Technical decisions</h2>
+            <div class="project-description">
+              <ul>
+                <li><strong>Failures stay in the denominator.</strong> Unparseable or invalid outputs count against a run, so a version that fails more often cannot look better.</li>
+                <li><strong>Empty can be correct.</strong> A blank field scores as right when the record says nothing.</li>
+                <li><strong>Each country has a role.</strong> A country of use is judged separately from a funder's or partner's country.</li>
+                <li><strong>Every value needs a quote.</strong> The evaluator checks that the quoted text occurs in the record.</li>
+                <li><strong>No single score.</strong> Each question is reported on its own, with counts next to every rate.</li>
+                <li><strong>Too much caution is also an error.</strong> The review flag is scored for overconfidence and for needless doubt.</li>
+              </ul>
+            </div>
+
+            <h2 class="section-title">Evidence</h2>
+            <div class="project-description">
+              <p>The repository includes JSON Schemas, a demonstration taxonomy of 6 areas and 19 labels, a generated report with file hashes, and 49 automated tests.</p>
+            </div>
+
+            <h2 class="section-title">Limits</h2>
+            <div class="project-description">
+              <p>The outputs being scored were written by hand to exercise the evaluator. They are not model responses, so the report shows what the evaluator detects, not that one prompt is better. The reference labels have not been reviewed by a second person.</p>
+              <p class="confidential-note">All records, labels and prompts in this repository are synthetic. No FAO data, prompt or result is included.</p>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/andimsewon/metadata-qa-lab" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>
+              <a href="/atio-knowledge-base-project.html">ATIO Knowledge Base case study <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
