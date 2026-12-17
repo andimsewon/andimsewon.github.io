@@ -100,6 +100,19 @@
     </div>
   </section>
 
+  <section id="map" class="home-section nmap-section" aria-labelledby="map-title">
+    <div class="home-shell">
+      <div class="section-intro">
+        <p class="section-kicker"><span class="section-kicker-index">[00]</span> {% if is_ko %}한눈에{% else %}At a glance{% endif %}</p>
+        <div>
+          <h2 id="map-title" class="home-section-title">{% if is_ko %}모든 것은 연결되어 있습니다.{% else %}How it all connects.{% endif %}</h2>
+          <p>{% if is_ko %}역량, 프로젝트, 경력을 아무 데서나 눌러 보세요. 무엇과 이어지는지 바로 보이고, 자세한 기술 문서는 한 번 더 누르면 나옵니다.{% else %}Tap any skill, project or place to see what it connects to. The technical detail is one more click away.{% endif %}</p>
+        </div>
+      </div>
+      {% include neural-map.html lang=include.lang id="home-map" %}
+    </div>
+  </section>
+
   <section id="experience" class="home-section" aria-labelledby="experience-title">
     <div class="home-shell">
       <div class="section-intro">

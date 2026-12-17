@@ -1,0 +1,62 @@
+{%- comment -%}
+  Interactive career map. Content lives in _data/neural_map.yml.
+  Without JavaScript the cards below render as a plain, readable list;
+  js/neural-map.js turns them into the connected node view.
+  Params: lang ('en' | 'ko'), id (unique per page, default 'nmap').
+{%- endcomment -%}
+{%- assign L = include.lang | default: 'en' -%}
+{%- assign map_id = include.id | default: 'nmap' -%}
+{%- assign map = site.data.neural_map -%}
+<div class="nmap" id="{{ map_id }}" data-nmap data-default="atio" data-lang="{{ L }}">
+  <div class="nmap-stage">
+    <svg class="nmap-edges" aria-hidden="true" focusable="false"></svg>
+    <div class="nmap-cols">
+      {%- for layer in map.layers %}
+      <div class="nmap-col" data-layer="{{ layer.id }}">
+        <p class="nmap-col-title"><span class="nmap-col-index" aria-hidden="true">{{ forloop.index }}</span>{{ layer[L] }}</p>
+        <ul class="nmap-nodes" aria-label="{{ layer[L] }}">
+          {%- for n in map.nodes %}{% if n.layer == layer.id %}{% assign t = n[L] %}
+          <li><button type="button" class="nmap-node{% if n.main %} is-main{% endif %}" data-node="{{ n.id }}" data-layer="{{ n.layer }}" data-links="{{ n.links | join: ' ' }}" data-related="{{ n.related | join: ' ' }}" aria-pressed="false" aria-controls="{{ map_id }}-panel"><span class="nmap-dot" aria-hidden="true"></span><span class="nmap-label">{{ t.label }}</span></button></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <div class="nmap-panel" id="{{ map_id }}-panel" aria-live="polite">
+    {%- for n in map.nodes %}{% assign t = n[L] %}
+    {%- assign layer_name = '' -%}{%- for layer in map.layers -%}{%- if layer.id == n.layer -%}{%- assign layer_name = layer[L] -%}{%- endif -%}{%- endfor %}
+    {%- if L == 'ko' %}{% assign url = n.url_ko %}{% else %}{% assign url = n.url_en %}{% endif %}
+    <article class="nmap-card" data-card="{{ n.id }}" data-layer="{{ n.layer }}">
+      <p class="nmap-card-kicker">{{ layer_name }}{% if n.years %} · {{ n.years }}{% endif %}</p>
+      <h3 class="nmap-card-title" tabindex="-1">{{ t.label }}</h3>
+      <p class="nmap-card-summary">{{ t.summary }}</p>
+      {%- if t.role or t.evidence %}
+      <dl class="nmap-card-facts">
+        {%- if t.role %}<div><dt>{% if L == 'ko' %}나의 역할{% else %}My part{% endif %}</dt><dd>{{ t.role }}</dd></div>{% endif %}
+        {%- if t.evidence %}<div><dt>{% if L == 'ko' %}근거{% else %}Evidence{% endif %}</dt><dd>{{ t.evidence }}</dd></div>{% endif %}
+      </dl>
+      {%- endif %}
+      <div class="nmap-card-links" data-card-links></div>
+      {%- if url %}
+      {%- assign external = false %}{% if url contains 'https://' %}{% assign external = true %}{% endif %}
+      <a class="nmap-card-cta" href="{{ url }}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        {%- if n.layer == 'project' -%}
+          {%- if L == 'ko' %}기술 문서 읽기{% else %}Read the case study{% endif -%}
+        {%- elsif external -%}
+          {%- if L == 'ko' %}GitHub 보기{% else %}View on GitHub{% endif -%}
+        {%- else -%}
+          {%- if L == 'ko' %}자세히 보기{% else %}Learn more{% endif -%}
+        {%- endif %} <span aria-hidden="true">{% if external %}↗{% else %}→{% endif %}</span>{% if external %}<span class="sr-only">{% if L == 'ko' %} (새 창){% else %} (opens in a new tab){% endif %}</span>{% endif %}</a>
+      {%- endif %}
+    </article>
+    {%- endfor %}
+  </div>
+
+  <p class="nmap-legend">
+    <span class="nmap-legend-item"><span class="nmap-legend-line" aria-hidden="true"></span>{% if L == 'ko' %}선은 팀이 쓴 기술이 아니라 제가 직접 맡은 일을 잇습니다.{% else %}A line means I did that work myself, not just that the team used it.{% endif %}</span>
+    <span class="nmap-legend-item"><span class="nmap-legend-line is-dashed" aria-hidden="true"></span>{% if L == 'ko' %}관련 공개 데모{% else %}Related public demo{% endif %}</span>
+  </p>
+</div>
+<script src="/js/neural-map.js" defer></script>

@@ -5,6 +5,7 @@
     <div class="nav-links" id="primaryLinks">
       {% if include.lang == 'ko' %}
         {% if page.home %}
+        <a href="{{ page.url }}#map">한눈에</a>
         <a href="{{ page.url }}#experience">경력</a>
         <a href="{{ page.url }}#capabilities">기술 역량</a>
         <a href="{{ page.url }}#selected-work">주요 프로젝트</a>
@@ -20,6 +21,7 @@
         <button id="themeToggle" class="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환">🌙</button>
       {% else %}
         {% if page.home %}
+        <a href="{{ page.url }}#map">Map</a>
         <a href="{{ page.url }}#experience">Experience</a>
         <a href="{{ page.url }}#capabilities">Capabilities</a>
         <a href="{{ page.url }}#selected-work">Selected Work</a>

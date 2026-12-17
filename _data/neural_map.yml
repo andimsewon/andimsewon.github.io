@@ -1,0 +1,217 @@
+# Interactive career map (home and projects pages).
+# Every node and line must be supported by a case study on this site.
+# A line from a skill to a project means I did that work myself in the
+# project, not that the team used it. Keep claims identical to the case
+# studies; this file adds no new facts.
+
+layers:
+  - id: skill
+    en: "What I do"
+    ko: "할 줄 아는 것"
+  - id: project
+    en: "What I worked on"
+    ko: "한 일"
+  - id: context
+    en: "Where"
+    ko: "어디서"
+
+nodes:
+  # ---------- Skills (input layer) ----------
+  - id: llm
+    layer: skill
+    en: { label: "LLM evaluation", summary: "Checking whether what a language model writes is complete, supported by its source, and in the right format." }
+    ko: { label: "LLM 평가", summary: "언어 모델이 쓴 내용이 빠짐없는지, 원문에 근거가 있는지, 형식이 맞는지 확인하는 일입니다." }
+  - id: meta
+    layer: skill
+    en: { label: "Metadata & taxonomy", summary: "Making records comparable: the right tags, from an agreed vocabulary, with a clear scope for each field." }
+    ko: { label: "메타데이터·분류 체계", summary: "기록끼리 비교할 수 있게 만드는 일입니다. 합의된 용어에서, 필드마다 범위를 분명히 해서 알맞은 태그를 붙입니다." }
+  - id: retrieval
+    layer: skill
+    en: { label: "Retrieval & knowledge graphs", summary: "Finding the facts a question needs, including facts that are only linked through relationships." }
+    ko: { label: "검색·지식그래프", summary: "질문에 필요한 사실을 찾는 일입니다. 관계를 따라가야만 이어지는 사실까지 포함합니다." }
+  - id: ml
+    layer: skill
+    en: { label: "Machine learning & vision", summary: "Building and integrating models, including detectors that find damage in photos." }
+    ko: { label: "머신러닝·비전", summary: "모델을 만들고 시스템에 연결하는 일입니다. 사진에서 손상을 찾아내는 탐지 모델도 포함합니다." }
+  - id: data
+    layer: skill
+    en: { label: "Data & analytics", summary: "Collecting, cleaning and measuring data so that every number can be traced back to its source." }
+    ko: { label: "데이터·분석", summary: "데이터를 모으고 다듬고 측정하는 일입니다. 모든 숫자를 출처까지 거슬러 갈 수 있게 합니다." }
+  - id: systems
+    layer: skill
+    en: { label: "Apps & field systems", summary: "Building and testing software and sensors that have to work outside the lab." }
+    ko: { label: "앱·현장 시스템", summary: "연구실 밖에서도 돌아가야 하는 소프트웨어와 센서를 만들고 시험하는 일입니다." }
+  - id: comm
+    layer: skill
+    en: { label: "Writing & presenting", summary: "Explaining technical work to developers and to people outside the field." }
+    ko: { label: "글쓰기·발표", summary: "기술적인 작업을 개발자에게도, 비전공자에게도 설명하는 일입니다." }
+
+  # ---------- Projects (hidden layer) ----------
+  - id: atio
+    layer: project
+    main: true
+    years: "2026–"
+    links: [llm, meta, data, comm, fao]
+    url_en: /atio-knowledge-base-project.html
+    url_ko: /ko/atio-knowledge-base-project.html
+    en:
+      label: "ATIO Knowledge Base"
+      summary: "FAO's public catalogue of more than 6,200 agrifood innovations. AI writes much of each record. I check that output, revise the prompts behind it, and measure how people use the result."
+      role: "Lead for user analytics, enrichment-prompt review and QA planning"
+      evidence: "Prompt revisions tested on staging · Tracking fix live"
+    ko:
+      label: "ATIO Knowledge Base"
+      summary: "6,200건이 넘는 농식품 혁신을 공개하는 FAO의 카탈로그입니다. 기록의 상당 부분을 AI가 씁니다. 저는 그 출력을 점검하고, 그 뒤의 프롬프트를 고치며, 사람들이 결과를 어떻게 이용하는지 측정합니다."
+      role: "사용자 분석, 보강 프롬프트 검토, QA 계획 주도"
+      evidence: "프롬프트 개선은 스테이징 환경에서 시험 · 추적 수정 운영 중"
+  - id: qalab
+    layer: project
+    years: "2026"
+    links: [llm, meta, indep]
+    related: [atio]
+    url_en: /metadata-qa-lab-project.html
+    url_ko: /ko/metadata-qa-lab-project.html
+    en:
+      label: "Metadata QA Lab"
+      summary: "A small public demonstration of how to grade metadata extracted by AI without letting failed outputs drop out of the count."
+      role: "Wrote the repository, with an AI assistant"
+      evidence: "Public code · 49 automated tests · Synthetic data only"
+    ko:
+      label: "Metadata QA Lab"
+      summary: "AI가 추출한 메타데이터를, 실패한 출력을 빼지 않고 채점하는 방법을 보여 주는 작은 공개 데모입니다."
+      role: "저장소 작성 (AI 어시스턴트 활용)"
+      evidence: "공개 코드 · 자동화 테스트 49개 · 합성 데이터만 사용"
+  - id: kgrag
+    layer: project
+    years: "2025–26"
+    links: [retrieval, ml, nll]
+    url_en: /kg-rag-project.html
+    url_ko: /ko/kg-rag-project.html
+    en:
+      label: "KG-RAG"
+      summary: "Research on giving language models connected facts from a knowledge graph, so they can answer questions that take several steps."
+      role: "Designed and implemented the retrieval pipeline and multi-hop reasoning"
+      evidence: "Ablation studies · Unpublished lab manuscript"
+    ko:
+      label: "KG-RAG"
+      summary: "지식그래프에서 서로 이어진 사실을 언어 모델에 건네, 여러 단계를 거쳐야 하는 질문에 답하게 하는 연구입니다."
+      role: "지식그래프 검색 파이프라인과 멀티홉 추론 설계·구현"
+      evidence: "구성요소 제거·변경 실험 · 미공개 연구실 원고"
+  - id: heritage
+    layer: project
+    years: "2025"
+    links: [ml, systems, nll]
+    url_en: /heritage-monitoring-project.html
+    url_ko: /ko/heritage-monitoring-project.html
+    en:
+      label: "Heritage Damage Detection"
+      summary: "A field app that replaces paper surveys of cultural heritage with structured records and automatic damage detection."
+      role: "Designed and implemented the Flutter app, FastAPI backend and PyTorch detection pipeline"
+      evidence: "Public code · Registered software copyright"
+    ko:
+      label: "Heritage Damage Detection"
+      summary: "종이로 하던 문화유산 현장 조사를 구조화된 기록과 자동 손상 탐지로 바꾸는 현장 앱입니다."
+      role: "Flutter 앱, FastAPI 백엔드, PyTorch 탐지 파이프라인 설계·구현"
+      evidence: "공개 코드 · 소프트웨어 저작권 등록"
+  - id: waggle
+    layer: project
+    years: "2025"
+    links: [systems, data, comm, purdue]
+    url_en: /waggle-net-project.html
+    url_ko: /ko/waggle-net-project.html
+    en:
+      label: "WaggleNet"
+      summary: "Low-cost sensors that watch conditions inside and outside beehives and report them over long-range radio."
+      role: "Field testing and data collection; third author of the preprint"
+      evidence: "arXiv:2512.07408"
+    ko:
+      label: "WaggleNet"
+      summary: "벌통 안팎의 환경을 저비용 센서로 관측하고 장거리 무선으로 보내는 시스템입니다."
+      role: "현장 시험과 데이터 수집, 프리프린트 제3저자"
+      evidence: "arXiv:2512.07408"
+  - id: gaia
+    layer: project
+    years: "2025"
+    links: [ml, jbnu]
+    url_en: /gaia-project.html
+    url_ko: /ko/gaia-project.html
+    en:
+      label: "GAIA"
+      summary: "A university capstone that combined an air-dispersion model with a Transformer to study how industrial emissions affect city air."
+      role: "Team leader: project coordination and AI-model integration"
+      evidence: "University capstone"
+    ko:
+      label: "GAIA"
+      summary: "대기 확산 모델과 Transformer를 결합해 산업 배출이 도시 대기에 미치는 영향을 분석한 대학 캡스톤입니다."
+      role: "팀장: 프로젝트 조율과 AI 모델 통합"
+      evidence: "대학 캡스톤"
+  - id: guardians
+    layer: project
+    years: "2024"
+    links: [data, jbnu]
+    url_en: /guardians-of-farm-project.html
+    url_ko: /ko/guardians-of-farm-project.html
+    en:
+      label: "Guardians of Farm"
+      summary: "A university capstone that compared two ways for AI to spot crop disease in leaf photos."
+      role: "Data preprocessing"
+      evidence: "University capstone · Team-reported results"
+    ko:
+      label: "Guardians of Farm"
+      summary: "잎 사진에서 작물 질병을 찾는 두 가지 AI 방식을 비교한 대학 캡스톤입니다."
+      role: "데이터 전처리"
+      evidence: "대학 캡스톤 · 팀 보고 결과"
+  - id: storyplay
+    layer: project
+    years: "2025"
+    links: [comm, jbnu]
+    url_en: /sangsang-storyplay-project.html
+    url_ko: /ko/sangsang-storyplay-project.html
+    en:
+      label: "Sangsang StoryPlay"
+      summary: "A concept in which children tell a story out loud, AI turns it into an interactive tale, and parents get a short summary."
+      role: "Presenter of the team's concept"
+      evidence: "TBM Startup Camp, Grand Prize"
+    ko:
+      label: "Sangsang StoryPlay"
+      summary: "아이가 소리 내어 이야기하면 AI가 상호작용하는 동화로 바꾸고, 부모에게는 짧은 요약을 주는 서비스 콘셉트입니다."
+      role: "팀 콘셉트 발표"
+      evidence: "TBM 창업캠프 대상"
+
+  # ---------- Contexts (output layer) ----------
+  - id: fao
+    layer: context
+    main: true
+    years: "2026–"
+    url_en: /atio-knowledge-base-project.html
+    url_ko: /ko/atio-knowledge-base-project.html
+    en: { label: "FAO · Office of Innovation", summary: "Innovation Accelerator Intern at the Food and Agriculture Organization of the United Nations, Rome.", role: "Innovation Accelerator Intern" }
+    ko: { label: "FAO · Office of Innovation", summary: "로마의 유엔식량농업기구(FAO)에서 Innovation Accelerator 인턴으로 일하고 있습니다.", role: "Innovation Accelerator 인턴" }
+  - id: indep
+    layer: context
+    years: "2026"
+    url_en: https://github.com/andimsewon
+    url_ko: https://github.com/andimsewon
+    en: { label: "Independent · open code", summary: "Public repositories I write to show my methods without using anyone's internal data.", role: "Author" }
+    ko: { label: "개인 · 공개 코드", summary: "누구의 내부 데이터도 쓰지 않고 제 방법을 보여 주려고 작성하는 공개 저장소입니다.", role: "작성자" }
+  - id: nll
+    layer: context
+    years: "2025–26"
+    url_en: /research.html
+    url_ko: /ko/research.html
+    en: { label: "NLL Lab · Jeonbuk National Univ.", summary: "Undergraduate researcher at the Natural Language Learning Lab, advised by Prof. Hyun-je Song.", role: "Undergraduate Researcher" }
+    ko: { label: "NLL 연구실 · 전북대학교", summary: "송현제 교수님 지도로 Natural Language Learning Lab에서 학부연구생으로 연구했습니다.", role: "학부연구생" }
+  - id: purdue
+    layer: context
+    years: "2025"
+    url_en: /waggle-net-project.html
+    url_ko: /ko/waggle-net-project.html
+    en: { label: "Purdue · Korean Software Square", summary: "International Scholar in the IITP Korean AI Square Summer 2025 Program, hosted at Purdue University.", role: "International Scholar" }
+    ko: { label: "퍼듀 · Korean Software Square", summary: "퍼듀대학교에서 열린 IITP Korean AI Square Summer 2025 프로그램에 International Scholar로 참여했습니다.", role: "International Scholar" }
+  - id: jbnu
+    layer: context
+    years: "2024–25"
+    url_en: /projects.html
+    url_ko: /ko/projects.html
+    en: { label: "Jeonbuk National Univ. · team projects", summary: "Team capstones and a startup camp during my B.S. in Computer Science and Engineering (completed August 2026).", role: "Student, B.S. Computer Science and Engineering" }
+    ko: { label: "전북대학교 · 팀 프로젝트", summary: "컴퓨터공학 학사 과정(2026년 8월 졸업) 중 참여한 팀 캡스톤과 스타트업 캠프입니다.", role: "컴퓨터공학과 학부생" }
