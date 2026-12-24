@@ -3774,3 +3774,597 @@ b, strong { font-weight: 600; }
 .atio-flow figcaption { max-width: 76ch; font-size: .9rem; color: var(--muted); }
 .case-study .tech-detail code { overflow-wrap: anywhere; }
 .workstream + .section-title { margin-top: 64px; }
+
+/* ==========================================================================
+   Heritage case study: find a split, then find the same place again.
+   Scoped to .heritage-case. Existing tokens only; screenshots stay untouched.
+   ========================================================================== */
+.heritage-case {
+  --hc-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10'%3E%3Cpath d='M0 5h28M24 1.5 28 5l-4 3.5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+  --hc-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10'%3E%3Cpath d='M30 5H2M6 1.5 2 5l4 3.5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+  --hc-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 22'%3E%3Cpath d='M5 0v20M1.5 16.5 5 20l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+/* Hero: words on the left, the saved record on the right. */
+.heritage-case .heritage-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  grid-template-areas:
+    "head figure"
+    "role figure";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+  margin: 0 0 clamp(36px, 5vw, 56px);
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 2px solid var(--text);
+}
+.heritage-case .heritage-hero-head { grid-area: head; min-width: 0; }
+.heritage-case .heritage-hero-figure { grid-area: figure; }
+.heritage-case .heritage-hero-role { grid-area: role; min-width: 0; }
+.heritage-case .heritage-hero .page-title {
+  margin: 0 0 20px;
+  padding: 0;
+  font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+  text-wrap: balance;
+}
+.heritage-case .heritage-lede {
+  margin: 0 0 28px;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--color-caption);
+}
+.heritage-case .heritage-role {
+  margin: 0 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.heritage-case .heritage-role strong { font-weight: 600; color: var(--color-navy); }
+.heritage-case .heritage-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+.heritage-case .heritage-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.heritage-case .heritage-cta a:first-child { border-color: var(--accent); background: var(--accent); color: var(--color-on-primary); }
+.heritage-case .heritage-cta a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.heritage-case .heritage-cta a:first-child:hover { border-color: var(--accent-hi); background: var(--accent-hi); color: var(--color-on-primary); }
+.heritage-case .heritage-cta a:active { transform: translateY(0) scale(0.98); }
+.heritage-case .heritage-cta .heritage-cta-jump { padding-inline: 4px; border-color: transparent; background: transparent; }
+.heritage-case .heritage-cta .heritage-cta-jump:hover { border-color: transparent; transform: none; text-decoration: underline; text-underline-offset: 4px; }
+.heritage-case .heritage-cta-jump span { transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+.heritage-case .heritage-cta-jump:hover span { transform: translateY(2px); }
+html[lang="ko"] .heritage-case .case-kicker,
+html[lang="ko"] .heritage-case .heritage-path-name,
+html[lang="ko"] .heritage-case .heritage-open { letter-spacing: 0.02em; }
+
+/* Figures: the original screenshot, a plain link to it, and a short caption. */
+.heritage-case .heritage-figure { margin: 0; min-width: 0; }
+.heritage-case .heritage-figure::after { content: ''; display: block; clear: both; }
+.heritage-case .heritage-figure > a { display: block; border-radius: var(--radius); color: var(--accent); text-decoration: none; }
+.heritage-case .heritage-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 240ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.heritage-case .heritage-figure > a:hover img { border-color: var(--accent); transform: translateY(-2px); }
+.heritage-case .heritage-open {
+  float: right;
+  margin: 9px 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.heritage-case .heritage-figure > a:hover .heritage-open,
+.heritage-case .heritage-figure > a:focus-visible .heritage-open { background-size: 100% 1px; }
+.heritage-case .heritage-figure figcaption { margin-top: 8px; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+.heritage-case .heritage-cap-label { display: block; margin-bottom: 2px; font-weight: 600; color: var(--color-navy); }
+.heritage-case .heritage-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+  margin: 10px 0 44px;
+}
+.heritage-case .heritage-pair:last-child { margin-bottom: 0; }
+/* A single wide screenshot is shown at its own pixel width (869px + the 1px border on each side), so UI text stays sharp. */
+.heritage-case .heritage-figure--wide { max-width: 871px; margin: 10px 0 44px; }
+.heritage-case .heritage-figure--wide:last-child { margin-bottom: 0; }
+
+/* Public model configuration */
+.heritage-case .heritage-config { margin-top: 8px; }
+.heritage-case .heritage-config-note { margin: 2px 0 16px; font-size: 0.93rem; line-height: 1.65; color: var(--color-caption); }
+.heritage-case .heritage-table-wrap { overflow-x: auto; margin: 0 0 20px; }
+.heritage-case .heritage-table caption { caption-side: top; padding: 0 0 10px; text-align: left; font-size: 0.84rem; color: var(--muted); }
+.heritage-case .heritage-table td:first-child { width: 3.5em; font-family: var(--font-mono); color: var(--muted); }
+.heritage-case .heritage-table .is-num { padding-right: 0; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Three paths that start from the app. Storage is not drawn behind FastAPI. */
+.heritage-case .heritage-paths { max-width: 980px; margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--hairline); }
+.heritage-case .heritage-path {
+  --row: 0ms;
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
+  grid-template-areas:
+    "name steps"
+    ".    back";
+  column-gap: 28px;
+  row-gap: 10px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.heritage-case .heritage-path:nth-child(2) { --row: 240ms; }
+.heritage-case .heritage-path:nth-child(3) { --row: 480ms; }
+.heritage-case .heritage-path-name {
+  grid-area: name;
+  margin: 9px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.heritage-case .heritage-path-steps { grid-area: steps; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; margin: 0; padding: 0; list-style: none; }
+.heritage-case .heritage-path-steps > li { display: flex; align-items: center; }
+.heritage-case .heritage-path-steps > li:nth-child(1) { --d: calc(var(--row) + 120ms); }
+.heritage-case .heritage-path-steps > li:nth-child(2) { --d: calc(var(--row) + 380ms); }
+.heritage-case .heritage-path-steps > li:nth-child(3) { --d: calc(var(--row) + 640ms); }
+.heritage-case .heritage-path-steps > li + li::before {
+  content: '';
+  flex: none;
+  width: 30px;
+  height: 10px;
+  margin: 0 8px;
+  background: var(--muted);
+  -webkit-mask: var(--hc-arrow-right) center / 100% 100% no-repeat;
+          mask: var(--hc-arrow-right) center / 100% 100% no-repeat;
+}
+.heritage-case .heritage-node {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+.heritage-case .heritage-path-steps > li:first-child .heritage-node { border-color: var(--accent); font-weight: 600; color: var(--color-navy); }
+.heritage-case .heritage-fork-nodes { display: flex; flex-direction: column; gap: 8px; padding-left: 12px; border-left: 1px solid var(--muted); }
+.heritage-case .heritage-fork .heritage-node + .heritage-node { --d: calc(var(--row) + 520ms); }
+.heritage-case .heritage-path-back {
+  --d: calc(var(--row) + 900ms);
+  grid-area: back;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.heritage-case .heritage-path-back::before {
+  content: '';
+  flex: none;
+  width: 30px;
+  height: 10px;
+  background: currentColor;
+  -webkit-mask: var(--hc-arrow-left) center / 100% 100% no-repeat;
+          mask: var(--hc-arrow-left) center / 100% 100% no-repeat;
+}
+
+/* Code, model card and registration */
+.heritage-case .heritage-registration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.heritage-case .heritage-registration .project-links { margin-top: 0; }
+
+/* Motion: a pair arrives one figure after the other; each path lights up hop by hop. */
+.motion-enabled .heritage-pair.motion-reveal,
+.motion-enabled .heritage-paths.motion-reveal { opacity: 1; transform: none; }
+.motion-enabled .heritage-pair.motion-reveal > .heritage-figure {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 640ms ease, transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.motion-enabled .heritage-pair.motion-reveal > .heritage-figure + .heritage-figure { transition-delay: 140ms; }
+.motion-enabled .heritage-pair.is-revealed > .heritage-figure { opacity: 1; transform: none; }
+.motion-enabled .heritage-paths.motion-reveal .heritage-node,
+.motion-enabled .heritage-paths.motion-reveal .heritage-path-back {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 420ms ease calc(var(--d, 0ms) + 140ms), transform 520ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0ms) + 140ms);
+}
+.motion-enabled .heritage-paths.motion-reveal .heritage-path-steps > li + li::before {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+.motion-enabled .heritage-paths.is-revealed .heritage-node,
+.motion-enabled .heritage-paths.is-revealed .heritage-path-back { opacity: 1; transform: none; }
+.motion-enabled .heritage-paths.is-revealed .heritage-path-steps > li + li::before { transform: none; }
+
+@media (max-width: 900px) {
+  .heritage-case .heritage-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "figure" "role";
+    grid-template-rows: auto;
+  }
+  .heritage-case .heritage-hero-figure { max-width: 680px; margin-bottom: 28px; }
+}
+@media (max-width: 760px) {
+  .heritage-case .heritage-pair,
+  .heritage-case .heritage-registration-grid { grid-template-columns: minmax(0, 1fr); }
+  .heritage-case .heritage-certificate { max-width: 300px; }
+}
+@media (max-width: 640px) {
+  .heritage-case .heritage-path { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "steps" "back"; row-gap: 12px; }
+  .heritage-case .heritage-path-name { margin: 0; }
+  .heritage-case .heritage-path-steps { flex-direction: column; align-items: flex-start; gap: 0; }
+  .heritage-case .heritage-path-steps > li { flex-direction: column; align-items: flex-start; }
+  .heritage-case .heritage-path-steps > li + li::before {
+    width: 10px;
+    height: 22px;
+    margin: 6px 0 6px 16px;
+    -webkit-mask-image: var(--hc-arrow-down);
+            mask-image: var(--hc-arrow-down);
+  }
+  .motion-enabled .heritage-paths.motion-reveal .heritage-path-steps > li + li::before { transform: scaleY(0); transform-origin: 50% 0; }
+  .motion-enabled .heritage-paths.is-revealed .heritage-path-steps > li + li::before { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heritage-case .heritage-figure > a:hover img,
+  .heritage-case .heritage-cta a:hover,
+  .heritage-case .heritage-cta a:active,
+  .heritage-case .heritage-cta-jump:hover span { transform: none; }
+}
+
+/* ==========================================================================
+   Heritage case study: interactive layer (js/heritage-case.js).
+   A five-step detection schematic, in-place image zoom and path tracing.
+   Scoped to .heritage-case and .heritage-lightbox; palette colours only.
+   ========================================================================== */
+.heritage-case .hp { max-width: 871px; margin: 30px 0 36px; }
+.heritage-case .hp-label {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+html[lang="ko"] .heritage-case .hp-label { letter-spacing: 0.02em; }
+.heritage-case .hp-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--muted) 24%, transparent) 1px, transparent 1.5px);
+  background-position: 9px 9px;
+  background-size: 18px 18px;
+}
+.heritage-case .hp-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.heritage-case .hp-svg { display: block; width: 100%; height: auto; }
+
+/* Step 1: the timber block draws itself, then the damage appears. */
+.heritage-case .hp-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1100ms var(--ease) calc(var(--i, 0) * 70ms);
+}
+.heritage-case .hp-grain { stroke: var(--muted); stroke-width: 1; opacity: 0.6; }
+.heritage-case .hp-face { fill: var(--color-soft-blue); opacity: 0; transition: opacity 600ms ease 500ms; }
+.heritage-case .hp-face--end { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.heritage-case .hp-defect { opacity: 0; transition: opacity 600ms ease 800ms; }
+.heritage-case .hp-split,
+.heritage-case .hp-crack { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+.heritage-case .hp-split { stroke-width: 2.4; }
+.heritage-case .hp-split-branch { stroke-width: 1.2; }
+.heritage-case .hp-crack { stroke-width: 1.7; }
+.heritage-case .hp-decay-blob { fill: color-mix(in srgb, var(--muted) 20%, transparent); }
+.heritage-case .hp-decay circle { fill: var(--muted); }
+.heritage-case .hp-s1 .hp-line { stroke-dashoffset: 0; }
+.heritage-case .hp-s1 .hp-face,
+.heritage-case .hp-s1 .hp-defect { opacity: 1; }
+
+/* Step 2: a scan line crosses the beam and boxes appear as it passes. */
+.heritage-case .hp-sweep { color: var(--color-signal); opacity: 0; transform: translateX(-90px); }
+/* A gradient resolves colour where it is defined, so its stops are coloured directly. */
+.heritage-case .hp-sweep-grad stop { stop-color: var(--color-signal); }
+.heritage-case .hp-s2:not(.hp-s3) .hp-sweep { animation: hp-sweep 1300ms linear 60ms both; }
+@keyframes hp-sweep {
+  0% { opacity: 0; transform: translateX(-90px); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(650px); }
+}
+.heritage-case .hp-box {
+  fill: color-mix(in srgb, var(--accent) 8%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  opacity: 0;
+  transform: scale(0.8);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 240ms ease, transform 460ms var(--ease), stroke-width 320ms ease, fill 320ms ease;
+}
+.heritage-case .hp-box--low { stroke-dasharray: 4 3; }
+.heritage-case .hp-s2 .hp-box { opacity: 1; transform: none; transition-delay: calc(var(--x) * 1100ms + 120ms); }
+.heritage-case .hp-s2 .hp-box--low { opacity: 0.55; }
+/* Step 3: faint boxes below their class minimum drop out. */
+.heritage-case .hp-s3 .hp-box--low { opacity: 0; transform: scale(0.88); transition-delay: calc(var(--x) * 280ms); }
+/* Step 4: overlapping boxes of one class fold into the strongest. */
+.heritage-case .hp-s4 .hp-box--dup {
+  opacity: 0;
+  transform: translate(var(--mx), var(--my));
+  transition: opacity 480ms ease 160ms, transform 640ms var(--ease);
+}
+.heritage-case .hp-s4 .hp-box--keep { stroke-width: 2.3; fill: color-mix(in srgb, var(--accent) 13%, transparent); transition-delay: 420ms; }
+/* Step 5: the remaining candidates get their class names. */
+.heritage-case .hp-tag {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--color-on-primary);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(calc(-100% + 2px));
+  transition: opacity 320ms ease, transform 460ms var(--ease);
+}
+html[lang="ko"] .heritage-case .hp-tag { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.02em; }
+.heritage-case .hp-s5 .hp-tag { opacity: 1; transform: translateY(calc(-100% - 3px)); transition-delay: calc(var(--j, 0) * 110ms + 80ms); }
+.heritage-case .hp-instant,
+.heritage-case .hp-instant * { transition: none !important; animation: none !important; }
+
+/* Step control: each segment fills while its step plays. */
+.heritage-case .hp-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.heritage-case .hp-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 6px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.heritage-case .hp-bar { position: relative; display: block; width: 100%; height: 3px; overflow: hidden; border-radius: 2px; background: var(--hairline); }
+.heritage-case .hp-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 320ms var(--ease);
+}
+.heritage-case .hp-step.is-done .hp-bar::after,
+.heritage-case .hp-step.is-current .hp-bar::after { transform: scaleX(1); }
+.heritage-case .hp.is-playing .hp-step.is-current .hp-bar::after { transform: scaleX(0); animation: hp-fill var(--hp-dur, 1500ms) linear forwards; }
+.heritage-case .hp.is-paused .hp-step.is-current .hp-bar::after { animation-play-state: paused; }
+@keyframes hp-fill { to { transform: scaleX(1); } }
+.heritage-case .hp-step-n { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; }
+.heritage-case .hp-step-t { font-size: 0.82rem; line-height: 1.35; }
+.heritage-case .hp-step:hover,
+.heritage-case .hp-step.is-done { color: var(--text); }
+.heritage-case .hp-step.is-current { color: var(--color-navy); }
+.heritage-case .hp-step.is-current .hp-step-t { font-weight: 600; }
+.heritage-case .hp-step:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.heritage-case .hp-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-top: 12px; }
+.heritage-case .hp-caption { min-height: 3.2em; max-width: 62ch; margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--text); }
+.heritage-case .hp-toggle {
+  --hp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.2 3.3A4 4 0 1 1 2 6.4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M1.3 1.2 1.6 5.2 5.4 3.8z'/%3E%3C/svg%3E");
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 200ms ease, transform 280ms var(--ease);
+}
+.heritage-case .hp-toggle::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  -webkit-mask: var(--hp-icon) center / contain no-repeat;
+          mask: var(--hp-icon) center / contain no-repeat;
+}
+.heritage-case .hp-toggle[data-state="play"] { --hp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1.6 10.4 6 3 10.4z'/%3E%3C/svg%3E"); }
+.heritage-case .hp-toggle[data-state="pause"] { --hp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 1.6h2.6v8.8H2.5zM6.9 1.6h2.6v8.8H6.9z'/%3E%3C/svg%3E"); }
+.heritage-case .hp-toggle:hover { border-color: var(--accent); }
+.heritage-case .hp-toggle:active { transform: scale(0.97); }
+.heritage-case .hp-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.heritage-case .hp.is-reduced .hp-toggle { display: none; }
+.heritage-case .hp-fallback { margin: 14px 0 0; padding-left: 1.3em; font-size: 0.92rem; line-height: 1.65; color: var(--color-caption); }
+.heritage-case .hp-fallback strong { color: var(--text); }
+.heritage-case .hp-note { margin-top: 12px; font-size: 0.84rem; line-height: 1.55; color: var(--muted); }
+
+/* Under the hood: a traced path lights up hop by hop. */
+.heritage-case .heritage-path-steps > li:nth-child(2) { --p: 280ms; }
+.heritage-case .heritage-path-steps > li:nth-child(3) { --p: 560ms; }
+.heritage-case .heritage-fork .heritage-node + .heritage-node { --p: 420ms; }
+@keyframes hc-trace-node {
+  40% {
+    border-color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 9%, var(--surface));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+}
+@keyframes hc-trace-arrow { 40% { background-color: var(--accent); } }
+@keyframes hc-trace-back { 40% { color: var(--accent); } }
+.heritage-case .heritage-path { cursor: default; }
+.heritage-case .heritage-path.is-tracing .heritage-node { animation: hc-trace-node 720ms ease var(--p, 0ms) both; }
+.heritage-case .heritage-path.is-tracing .heritage-path-steps > li + li::before { animation: hc-trace-arrow 620ms ease calc(var(--p, 0ms) - 140ms) both; }
+.heritage-case .heritage-path.is-tracing .heritage-path-back { animation: hc-trace-back 820ms ease 840ms both; }
+
+/* In-place image zoom (wide screens with a mouse). */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .heritage-case.hl-on .heritage-figure > a { cursor: zoom-in; }
+}
+.heritage-lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+.heritage-lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.heritage-lightbox::backdrop {
+  background: rgba(11, 36, 71, 0.86); /* --midnight */
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+  transition: opacity 320ms ease;
+}
+.heritage-lightbox.is-entering::backdrop,
+.heritage-lightbox.is-closing::backdrop { opacity: 0; }
+.heritage-lightbox .hl-figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(92vw, 1180px); margin: 0; }
+.heritage-lightbox .hl-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+  transform-origin: 0 0;
+  cursor: zoom-out;
+}
+.heritage-lightbox .hl-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 16px;
+  max-width: 78ch;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.88);
+  transition: opacity 260ms ease 180ms;
+}
+.heritage-lightbox .hl-caption a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.heritage-lightbox .hl-close {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms ease, opacity 260ms ease 180ms;
+}
+.heritage-lightbox .hl-close:hover { background: rgba(255, 255, 255, 0.18); }
+.heritage-lightbox .hl-close:focus-visible,
+.heritage-lightbox .hl-caption a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.heritage-lightbox.is-entering .hl-caption,
+.heritage-lightbox.is-closing .hl-caption,
+.heritage-lightbox.is-entering .hl-close,
+.heritage-lightbox.is-closing .hl-close { opacity: 0; transition-delay: 0ms; }
+
+@media (max-width: 640px) {
+  .heritage-case .hp { margin: 24px 0 30px; }
+  .heritage-case .hp-badge { right: 7px; bottom: 4px; font-size: 0.54rem; }
+  .heritage-case .hp-tag { padding: 1px 4px; font-size: 0.56rem; }
+  html[lang="ko"] .heritage-case .hp-tag { font-size: 0.62rem; }
+  .heritage-case .hp-steps { gap: 5px; }
+  .heritage-case .hp-step-t { font-size: 0.72rem; }
+  .heritage-case .hp-foot { flex-direction: column; gap: 10px; }
+  .heritage-case .hp-caption { min-height: 4.8em; font-size: 0.93rem; }
+}

@@ -138,7 +138,10 @@
     '.verify-figure',
     '.architecture-flow',
     '.denominator',
-    '.principle-list li'
+    '.principle-list li',
+    '.heritage-pair',
+    '.heritage-figure--wide',
+    '.heritage-paths'
   ];
   var items = document.querySelectorAll(revealSelectors.join(','));
 

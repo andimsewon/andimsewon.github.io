@@ -2,106 +2,202 @@
 layout: default
 lang: en
 title: "Heritage Damage Detection | Sewon Kim"
-description: "Sewon Kim’s contribution to a Flutter and FastAPI heritage inspection application with PyTorch-based damage detection."
+description: "Sewon Kim built a Flutter and FastAPI inspection system that connects PyTorch damage detections with field photographs and inspector notes for wooden heritage structures."
 canonical: https://andimsewon.github.io/heritage-monitoring-project.html
 alternate_en: https://andimsewon.github.io/heritage-monitoring-project.html
 alternate_ko: https://andimsewon.github.io/ko/heritage-monitoring-project.html
 og_title: "Heritage Damage Detection | Sewon Kim"
-og_description: "Heritage inspection application and PyTorch-based damage detection"
+og_description: "Sewon Kim built a Flutter and FastAPI inspection system that connects PyTorch damage detections with field photographs and inspector notes for wooden heritage structures."
 og_image: https://andimsewon.github.io/assets/heritage-monitoring-project/main.jpeg
 og_url: https://andimsewon.github.io/heritage-monitoring-project.html
 skip_id: project
 permalink: /heritage-monitoring-project.html
+scripts:
+  - /js/heritage-case.js
 json_ld: |
-  {"@context":"https://schema.org","@type":"WebPage","name":"Heritage Damage Detection | Sewon Kim","url":"https://andimsewon.github.io/heritage-monitoring-project.html"}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Heritage Damage Detection | Sewon Kim","url":"https://andimsewon.github.io/heritage-monitoring-project.html","description":"Sewon Kim built a Flutter and FastAPI inspection system that connects PyTorch damage detections with field photographs and inspector notes for wooden heritage structures.","inLanguage":"en","author":{"@id":"https://andimsewon.github.io/#sewon-kim"},"about":["Computer Vision","Object Detection","Heritage Inspection"]}
 ---
-
-  <!-- Project Detail Section -->
-  <main id="project" class="page-section">
+{% assign shots = '/assets/heritage-monitoring-project/survey/' | relative_url %}
+  <main id="project" class="page-section case-study heritage-case">
     <div class="container">
       <p class="back-link"><a href="projects.html" aria-label="Back to all projects">← Back to Projects</a></p>
-      <div class="section-header">
-        <h1 class="page-title">Heritage Damage Detection</h1>
-        <div class="project-card-metrics" aria-label="Technologies">
-          <span class="metric-badge">Flutter</span>
-          <span class="metric-badge">FastAPI</span>
-          <span class="metric-badge">PyTorch</span>
-          <span class="metric-badge">Firebase</span>
-
-
-        </div>
-      </div>
       <div class="content-wrapper">
+
+        <div class="heritage-hero">
+          <div class="heritage-hero-head">
+            <p class="case-kicker">Applied computer vision · NLL Lab, Jeonbuk National University · 2025</p>
+            <h1 class="page-title">Heritage Damage Detection</h1>
+            <p class="heritage-lede">A photograph can show a split in a timber beam. A field record also needs to tell the next inspector where to look. I built a Flutter application and a FastAPI backend that connect image-based damage detection to the timber component, its orientation and the inspector’s observations.</p>
+          </div>
+          <figure class="heritage-figure heritage-hero-figure">
+            <a href="{{ shots }}results.jpg">
+              <img src="{{ shots }}results.jpg" width="869" height="860" loading="eager" fetchpriority="high" decoding="async" alt="Fifteen scored regions, an empty inspector note and annotated timber photographs">
+              <span class="heritage-open">View full image</span>
+            </a>
+            <figcaption>The saved record for the upper section of east-facing member 1 contains 15 candidates. Each score belongs to a proposed region. The inspector’s comment field is still empty.</figcaption>
+          </figure>
+          <div class="heritage-hero-role">
+            <p class="heritage-role"><strong>My role</strong> — I designed the application architecture and implemented the field survey interface, the heritage data proxy, the PyTorch detection pipeline and the Firebase record workflow within NLL Lab’s collaborative project.</p>
+            <div class="project-card-metrics" aria-label="Technologies"><span class="metric-badge">DETA / PyTorch</span><span class="metric-badge">Flutter</span><span class="metric-badge">FastAPI</span><span class="metric-badge">Firebase</span></div>
+            <p class="heritage-cta">
+              <a href="https://github.com/andimsewon/heritage_services_app" target="_blank" rel="noopener noreferrer">Explore the code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              <a href="https://github.com/andimsewon/heritage_services_app/blob/main/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">Read the model card <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="heritage-cta-jump" href="{{ page.url }}#registration">View registration <span aria-hidden="true">↓</span></a>
+            </p>
+          </div>
+        </div>
+
         <div class="project-item">
           <div class="project-main-full">
 
-            <section class="case-overview" aria-labelledby="overview-title">
-              <div>
-                <p class="case-kicker">Inspection application · 2025</p>
-                <h2 id="overview-title">Overview</h2>
-                <p>A cross-platform field-survey system that combines structured heritage records, real-time collaboration, and image-based object detection for Korea Heritage Service inspectors.</p>
+            <nav class="case-toc" aria-label="Case study sections"><ol>
+              <li><a href="{{ page.url }}#detector">Detector</a></li>
+              <li><a href="{{ page.url }}#revisit">Same place</a></li>
+              <li><a href="{{ page.url }}#records">Records</a></li>
+              <li><a href="{{ page.url }}#system">Under the hood</a></li>
+              <li><a href="{{ page.url }}#limits">Limits</a></li>
+              <li><a href="{{ page.url }}#registration">Registration</a></li>
+            </ol></nav>
+
+            <section class="workstream" id="detector" aria-labelledby="detector-title">
+              <h2 id="detector-title" class="workstream-title">What the detector returns</h2>
+              <div class="project-description">
+                <p>A single timber member can contain several visible defects. I used object detection so the inspector could review a location and a proposed type for each finding. The public implementation uses DETA, a DETR-family detector with a ResNet-50 backbone. The service maps predicted boxes back to the original photograph, filters candidates by class and suppresses overlapping boxes within each class. It returns coordinates, a label and a score for every retained region.</p>
+                <p>In the saved example, the highest split score is 91.5%. That score says how confident the model was about one region. It does not measure the depth of a split, the strength of the beam or the urgency of a repair.</p>
               </div>
-              <dl class="case-facts">
-                <div><dt>My contribution</dt><dd>System architecture and implementation</dd></div>
-                <div><dt>Status</dt><dd>Application code · Registered software copyright</dd></div>
-                <div><dt>Validation</dt><dd>Four detection classes in public service code</dd></div>
-              </dl>
+              {% include heritage-pipeline.html lang="en" %}
+              <details class="tech-detail heritage-config">
+                <summary>Public model configuration</summary>
+                <p class="heritage-config-note">The demo lists six target labels. The public implementation below defines four. The checkpoint behind the saved photograph has not been identified.</p>
+                <div class="heritage-table-wrap">
+                  <table class="case-table heritage-table">
+                    <caption>Detection classes and minimum scores in the public code</caption>
+                    <thead><tr><th scope="col">ID</th><th scope="col">Class</th><th scope="col" class="is-num">Minimum score</th></tr></thead>
+                    <tbody>
+                      <tr><td>0</td><th scope="row">Splitting</th><td class="is-num">0.30</td></tr>
+                      <tr><td>1</td><th scope="row">Cracking</th><td class="is-num">0.25</td></tr>
+                      <tr><td>2</td><th scope="row">Decay</th><td class="is-num">0.15</td></tr>
+                      <tr><td>3</td><th scope="row">Crushing / burst damage</th><td class="is-num">0.25</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </section>
 
-            <h2 class="section-title">Problem</h2>
-            <div class="project-description"><p>The project addresses the need to organize paper-based inspection records and review survey information, inspector notes, and image-based detections in a shared workflow.</p></div>
-
-            <h2 class="section-title">Context and Constraints</h2>
-            <div class="project-description"><p>The application combines a Flutter client, a FastAPI backend connected to a public heritage API, Firebase synchronization, and PyTorch-based detection.</p></div>
-
-            <h2 class="section-title">My Role</h2>
-            <div class="project-description"><p>I designed and implemented the Flutter field application, FastAPI backend, and PyTorch-based damage-detection pipeline within the Natural Language Learning Lab’s collaborative heritage project.</p></div>
-
-            <h2 class="section-title">System Architecture</h2>
-            <div class="architecture-flow" aria-label="System data flow">
-              <div><strong>Field inspector</strong><span>Flutter · Web / Android / iOS</span></div><span aria-hidden="true">→</span>
-              <div><strong>Application API</strong><span>FastAPI · XML-to-JSON proxy</span></div><span aria-hidden="true">→</span>
-              <div><strong>Detection &amp; data</strong><span>PyTorch inference · Firestore sync</span></div>
-            </div>
-
-            <h2 class="section-title">Technical Decisions</h2>
-            <div class="project-description"><p>The public service code applies class-specific confidence thresholds and non-maximum suppression before returning boxes, labels, and confidence scores. Firestore supports synchronization of survey records across clients.</p></div>
-
-            <h2 class="section-title">Implementation</h2>
-            <div class="project-description">
-              <p>The inspector workflow is organized into Field Survey, Inspector Notes, and Comprehensive Assessment. The pipeline checks on-site photographs for four deterioration classes: cracks, splits, biological decay, and crushing or burst damage. Survey metadata and edits synchronize across clients.</p>
-            </div>
-
-            <h2 class="section-title">Evaluation and Validation</h2>
-            <div class="project-description"><p>The public service configures four classes: splits, cracks, decay, and crushing/burst damage. Earlier CV versions reported F1 0.89 without a dataset specification or calculation method; the current CV does not use this as a verified benchmark. Latency and concurrent-user test conditions are also undocumented in the available materials, so these figures are not presented as deployment guarantees.</p></div>
-
-            <h2 class="section-title">Results</h2>
-            <div class="project-description"><p>The application code and software copyright certificate are available below. The certificate for “조사 등록 및 손상 진단 통합 관리 앱” (C-2025-044615) records registration on 28 October 2025 and names 전북대학교산학협력단 as the author.</p></div>
-
-            <div class="project-description"><p>Earlier project materials describe operational use by Korea Heritage Service and a pending patent application. Deployment scope/version and a filing record establishing the legal applicants are not linked here. Copyright registration is a separate record.</p></div><h2 class="section-title">Limitations and Lessons</h2>
-            <div class="project-description"><p>The public model.py uses DetaForObjectDetection with the jozhang97/deta-resnet-50 configuration: DETA, a DETR-family detector with a ResNet-50 backbone. The deployed version is not established by this public code snapshot. In service.py, a heuristic maps the highest detection confidence to A–D grades, including C1/C2. Detection confidence is not physical damage severity; these grades are not a validated severity assessment and must remain separate from inspector judgment.</p></div>
-
-            <div class="project-tech">Tech Stack: PyTorch · FastAPI · Flutter · Firebase</div>
-
-            <h2 class="section-title">Related Links</h2>
-            <div class="project-links"><a href="{{ site.cv_path }}?v={{ site.cv_version }}">CV (PDF)</a><a href="https://github.com/andimsewon/heritage_services_app" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a><a href="https://github.com/andimsewon/heritage_services_app/blob/main/MODEL_CARD.md">Model card</a></div>
-          </div>
-
-          <!-- Copyright Certificate -->
-          <div class="project-media-section">
-            <div class="project-certificate-wrapper">
-              <h2 class="section-title">Copyright Registration Certificate</h2>
-              <div class="project-certificate">
-                <img src="/assets/heritage-monitoring-project/copyright-certificate.jpeg" alt="Copyright registration certificate for the heritage damage detection software" loading="lazy" decoding="async" class="full-bleed-image" width="1230" height="1734">
+            <section class="workstream" id="revisit" aria-labelledby="revisit-title">
+              <h2 id="revisit-title" class="workstream-title">Finding the same place twice</h2>
+              <div class="project-description">
+                <p>The survey starts with a heritage record. Inspectors can search by name, category and region, then add the survey date, organisation and inspector.</p>
               </div>
-            </div>
+              <figure class="heritage-figure heritage-figure--wide">
+                <a href="{{ shots }}search.jpg">
+                  <img src="{{ shots }}search.jpg" width="869" height="408" loading="lazy" decoding="async" alt="Heritage search with category, region and keyword filters above a total of 17,995 results">
+                  <span class="heritage-open">View full image</span>
+                </a>
+                <figcaption><span class="heritage-cap-label">Catalogue lookup</span> The count is as shown at the time of capture.</figcaption>
+              </figure>
+              <div class="project-description">
+                <p>For the experimental hanok in this demo, a section, front elevation and floor plan establish the building’s geometry. Overhead and ground-level photographs show how the structure looks on site.</p>
+                <p>For a close-up, the inspector selects a component, its orientation and a position on that component. Selecting the centre of an east-facing beam opens two photo slots for the preceding year and the current survey. This lets the inspector compare views of the same location.</p>
+              </div>
+              <div class="heritage-pair">
+                <figure class="heritage-figure">
+                  <a href="{{ shots }}component.jpg">
+                    <img src="{{ shots }}component.jpg" width="548" height="711" loading="lazy" decoding="async" alt="Survey form set to the centre of an east-facing beam">
+                    <span class="heritage-open">View full image</span>
+                  </a>
+                  <figcaption><span class="heritage-cap-label">Step 1 · Survey registration</span> A separate demonstration, not the saved record above.</figcaption>
+                </figure>
+                <figure class="heritage-figure">
+                  <a href="{{ shots }}capture.jpg">
+                    <img src="{{ shots }}capture.jpg" width="548" height="711" loading="lazy" decoding="async" alt="Model status and empty slots for previous and current survey photographs">
+                    <span class="heritage-open">View full image</span>
+                  </a>
+                  <figcaption><span class="heritage-cap-label">Step 2 · Damage survey</span> Not saved. The status panel lists six target labels; the public code defines four.</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="workstream" id="records" aria-labelledby="records-title">
+              <h2 id="records-title" class="workstream-title">From candidates to inspection notes</h2>
+              <div class="project-description">
+                <p>The damage register separates survey entries from individual detections. In this example, 10 entries contain 45 candidates. An inspector can filter the list by grade, search by location or open a record to review the photograph and scores. A separate form collects observations about the foundation, walls and roof. The assessment table organises findings by component and damage category.</p>
+              </div>
+              <figure class="heritage-figure heritage-figure--wide">
+                <a href="{{ shots }}records.jpg">
+                  <img src="{{ shots }}records.jpg" width="869" height="668" loading="lazy" decoding="async" alt="Damage register table with photo thumbnails, locations, grades and survey times">
+                  <span class="heritage-open">View full image</span>
+                </a>
+                <figcaption><span class="heritage-cap-label">Saved entries</span> Counts for one model building at the time of capture.</figcaption>
+              </figure>
+            </section>
+
+            <section class="workstream" id="system" aria-labelledby="system-title">
+              <h2 id="system-title" class="workstream-title">Under the hood</h2>
+              <div class="project-description">
+                <p>I separated catalogue lookup, image inference and record storage. FastAPI translates heritage catalogue responses into data the Flutter client can use. A separate endpoint accepts a photograph and returns regions for review. Firebase Storage holds the image files. Firestore keeps the image references and detections under each heritage record, so the client can subscribe to changes in the survey list.</p>
+              </div>
+              <ol class="heritage-paths" aria-label="Three paths from the survey app">
+                <li class="heritage-path">
+                  <h3 class="heritage-path-name">Catalogue lookup</h3>
+                  <ol class="heritage-path-steps">
+                    <li><span class="heritage-node">Flutter survey app</span></li>
+                    <li><span class="heritage-node">FastAPI proxy</span></li>
+                    <li><span class="heritage-node">Heritage catalogue OpenAPI</span></li>
+                  </ol>
+                  <p class="heritage-path-back">Lists and details come back as JSON</p>
+                </li>
+                <li class="heritage-path">
+                  <h3 class="heritage-path-name">Image inference</h3>
+                  <ol class="heritage-path-steps">
+                    <li><span class="heritage-node">Flutter survey app</span></li>
+                    <li><span class="heritage-node">FastAPI inference</span></li>
+                    <li><span class="heritage-node">PyTorch DETA</span></li>
+                  </ol>
+                  <p class="heritage-path-back">Regions and scores come back as a candidate list</p>
+                </li>
+                <li class="heritage-path">
+                  <h3 class="heritage-path-name">Record storage</h3>
+                  <ol class="heritage-path-steps">
+                    <li><span class="heritage-node">Flutter survey app</span></li>
+                    <li class="heritage-fork"><span class="heritage-fork-nodes"><span class="heritage-node">Firebase Storage · photo files</span><span class="heritage-node">Cloud Firestore · photo references and survey records</span></span></li>
+                  </ol>
+                  <p class="heritage-path-back">Firestore sends list changes back to the app</p>
+                </li>
+              </ol>
+            </section>
+
+            <section class="workstream" id="limits" aria-labelledby="limits-title">
+              <h2 id="limits-title" class="workstream-title">Evidence and limits</h2>
+              <div class="project-description">
+                <p>The screenshots show a saved survey and an unsaved example of the photo comparison form. The public service derives a provisional grade from the highest detection score. A qualified inspector must assess condition, including cases where the detector finds nothing. The repository documents the implementation. A held-out evaluation with a documented test set is needed to quantify detection performance.</p>
+              </div>
+            </section>
+
+            <section class="workstream heritage-registration" id="registration" aria-labelledby="registration-title">
+              <h2 id="registration-title" class="workstream-title">Code, model card and registration</h2>
+              <div class="heritage-registration-grid">
+                <div>
+                  <div class="project-description">
+                    <p>The software “<span lang="ko">조사 등록 및 손상 진단 통합 관리 앱</span>” was registered on 28 October 2025 (C-2025-044615). The certificate lists <span lang="ko">전북대학교산학협력단</span> as the author.</p>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://github.com/andimsewon/heritage_services_app" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                    <a href="https://github.com/andimsewon/heritage_services_app/blob/main/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">Model card <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                    <a href="{{ site.cv_path }}?v={{ site.cv_version }}">CV (PDF)</a>
+                  </div>
+                </div>
+                <figure class="heritage-figure heritage-certificate">
+                  <a href="{{ '/assets/heritage-monitoring-project/copyright-certificate.jpeg' | relative_url }}">
+                    <img src="{{ '/assets/heritage-monitoring-project/copyright-certificate.jpeg' | relative_url }}" width="1230" height="1734" loading="lazy" decoding="async" alt="Copyright registration certificate for the heritage damage detection software">
+                    <span class="heritage-open">View full image</span>
+                  </a>
+                </figure>
+              </div>
+            </section>
+
           </div>
         </div>
       </div>
     </div>
   </main>
-  <!-- moved -->
-
-  <script>
-    // Theme toggle is handled by js/site.js
-  </script>
