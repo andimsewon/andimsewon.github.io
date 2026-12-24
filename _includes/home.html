@@ -38,7 +38,7 @@
           <p class="hero-eyebrow">{% if is_ko %}응용 AI · 지식 시스템{% else %}APPLIED AI · KNOWLEDGE SYSTEMS{% endif %}</p>
           <h1 id="hero-title" class="hero-name">{% if is_ko %}김세원{% else %}Sewon Kim{% endif %}</h1>
           <p class="hero-identity-line">{% if is_ko %}신뢰할 수 있는 지식 시스템을 만드는 AI 엔지니어입니다.{% else %}AI engineer working on reliable knowledge systems.{% endif %}</p>
-          <p class="hero-tagline">{% if is_ko %}FAO 혁신실에서 ATIO Bot 개선을 이끌고 있습니다. 원문에서 메타데이터와 검색 결과를 거쳐 답변까지 오류가 어떻게 이어지는지 살핍니다.{% else %}At FAO’s Office of Innovation, I lead the ATIO Bot improvement workstream. I trace how errors in agrifood records affect search results and AI answers.{% endif %}</p>
+          <p class="hero-tagline">{% if is_ko %}국가유산 조사부터 농업 현장, 지식 검색까지 연구실 밖에서 쓰일 AI를 설계하고 구현합니다. 가장 중요하게 여기는 것은 AI의 답이 어디에서 왔는지 사람이 직접 확인할 수 있느냐입니다.{% else %}I build AI that has to work outside the lab, from heritage surveys to farm fields and knowledge search. What I care about most is whether people can see where an answer came from.{% endif %}</p>
           <p class="hero-now">
             <span class="hero-now-label">{% if is_ko %}지금{% else %}Now{% endif %}</span>
             <span class="hero-now-text" data-ticker="{% if is_ko %}모델 로그부터 읽고 프롬프트 고치기|빈 필드도 정답으로 채점하기|분류체계 기반 검색 설계하기|실패한 출력도 분모에 남기기{% else %}reading model logs before rewriting prompts|scoring an empty field as a valid answer|planning taxonomy-aware retrieval|keeping failed outputs in the denominator{% endif %}">{% if is_ko %}모델 로그부터 읽고 프롬프트 고치기{% else %}reading model logs before rewriting prompts{% endif %}</span><span class="hero-now-caret" aria-hidden="true"></span>
@@ -144,7 +144,7 @@
             </section>
 
             <ul>
-              <li>{% if is_ko %}ATIO Bot 개선을 주도하며 누락·중복 결과와 답변의 출처 일치 여부를 점검할 기준을 설계합니다.{% else %}Lead ATIO Bot improvement planning, defining checks for missing records, duplicates and unsupported answers.{% endif %}</li>
+              <li>{% if is_ko %}ATIO Bot 개선 계획을 맡아 누락·중복 결과와 답변의 출처 일치 여부를 점검할 기준을 설계합니다.{% else %}Lead ATIO Bot improvement planning, defining checks for missing records, duplicates and unsupported answers.{% endif %}</li>
               <li>{% if is_ko %}모델 로그를 검토하고 국가와 분류 태그의 근거 규칙을 수정해 소규모 스테이징 테스트를 진행했습니다.{% else %}Reviewed model logs, revised tagging rules and checked country roles and label scope in small staging runs.{% endif %}</li>
               <li>{% if is_ko %}팀의 기존 분류 실험을 재분석하고 독립 주석 및 검색 비교 절차를 작성했습니다.{% else %}Reanalysed the team’s Innovation Families pilot and drafted independent annotation and retrieval protocols.{% endif %}</li>
               <li>{% if is_ko %}GA4 수집 범위와 중복 집계를 조사하고 검색 및 원문 접근 측정 요건을 정리했습니다.{% else %}Audited GA4 tracking and defined how to measure searches and visits to original sources.{% endif %}</li>
@@ -199,7 +199,7 @@
               </div>
               <time class="work-date" datetime="2026">{% if is_ko %}2026–현재{% else %}2026–present{% endif %}</time>
             </div>
-            <p class="work-problem">{% if is_ko %}FAO에서 ATIO Bot 개선을 주도하며 원문과 메타데이터를 대조하고 분류체계를 활용한 검색 평가를 설계합니다.{% else %}I lead ATIO Bot improvement planning at FAO, review metadata against source records and design tests for taxonomy-aware retrieval.{% endif %}</p>
+            <p class="work-problem">{% if is_ko %}FAO에서 ATIO Bot 개선 계획을 맡아 원문과 메타데이터를 대조하고 분류체계를 활용한 검색 평가를 설계합니다.{% else %}I lead ATIO Bot improvement planning at FAO, review metadata against source records and design tests for taxonomy-aware retrieval.{% endif %}</p>
             <dl class="work-evidence">
               <div><dt>Metadata QA</dt><dd>{% if is_ko %}스테이징에서 필드별 규칙 점검{% else %}Field rules checked in small staging runs{% endif %}</dd></div>
               <div><dt>ATIO Bot</dt><dd>{% if is_ko %}검색 설계 및 평가 준비{% else %}Retrieval design and evaluation planning{% endif %}</dd></div>
