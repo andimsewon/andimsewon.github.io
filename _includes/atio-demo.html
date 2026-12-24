@@ -1,0 +1,148 @@
+{%- comment -%}
+  ATIO case study: "One wrong tag, one wrong answer".
+  The public synthetic record from Metadata QA Lab (a solar cold room in Rwanda)
+  moves through the four stages of the conceptual flow in two states:
+  as first tagged, and after QA. No ATIO records, prompts or field names are used.
+  Without JavaScript both states are listed, labelled, and the switch stays hidden;
+  js/atio-case.js turns the figure into a switch and plays the fix once in view.
+  Param: lang ('en' | 'ko').
+{%- endcomment -%}
+{%- if include.lang == 'ko' -%}
+  {%- assign t_kicker = '직접 해 보기 · 합성 기록' -%}
+  {%- assign t_title = '태그 하나가 틀리면 답도 틀립니다' -%}
+  {%- assign t_lede = '합성 기록으로 태그 오류 하나가 검색에서 혁신을 숨기고 AI 답변까지 틀리게 만드는 과정을 보여 줍니다.' -%}
+  {%- assign t_switch = '기록 상태' -%}
+  {%- assign t_before = '처음 태그' -%}{%- assign t_after = 'QA 후' -%}
+  {%- assign s1 = '제공 기관 기록' -%}{%- assign s1_sub = '원문 보존' -%}
+  {%- assign s2 = '메타데이터 보강' -%}{%- assign s2_sub = '분류 용어 적용' -%}
+  {%- assign s3 = '검색' -%}{%- assign s3_sub = '질의와 분류 조건에 맞는 기록 선택' -%}
+  {%- assign s4 = '결과 표시' -%}{%- assign s4_sub = '출처가 있는 프로필과 AI 요약 구분' -%}
+  {%- capture record -%}<span class="atd-cited"><mark class="atd-ev" data-after="right">르완다</mark>의 생선 상인들은 <mark class="atd-ev" data-before="wrong" data-after="right">태양광</mark> <mark class="atd-ev" data-after="right">냉장실</mark>에 어획물을 신선하게 보관합니다.</span> 장비 유지보수는 <mark class="atd-ev" data-before="wrong">케냐의 협력 기관</mark> 기술자들이 맡습니다.{%- endcapture -%}
+  {%- assign k1 = '활용 국가' -%}{%- assign k1_0 = '케냐' -%}{%- assign k1_0w = '협력 기관 주소에서 가져옴' -%}{%- assign k1_1 = '르완다' -%}{%- assign k1_1w = '원문이 활용 장소로 명시' -%}
+  {%- assign k2 = '용도' -%}{%- assign k2_0 = '태양광 에너지' -%}{%- assign k2_0w = '작동 방식이지 용도가 아님' -%}{%- assign k2_1 = '냉장 보관' -%}{%- assign k2_1w = '하는 일' -%}
+  {%- assign k3 = '작동 방식' -%}{%- assign k3_0w = '태그 없음' -%}{%- assign k3_1 = '태양광' -%}{%- assign k3_1w = '작동하는 방법' -%}
+  {%- assign t_query = '냉장 보관 · 르완다' -%}
+  {%- assign t_count0 = '결과 0건' -%}{%- assign t_count1 = '결과 1건' -%}
+  {%- assign t_empty = '기록이 케냐·태양광 에너지로 태그되어 두 필터 모두 이 기록을 건너뜁니다.' -%}
+  {%- assign t_card = '생선 상인을 위한 태양광 냉장실' -%}{%- assign t_card_meta = '르완다 · 냉장 보관 · 태양광' -%}
+  {%- assign t_who = 'AI 어시스턴트' -%}
+  {%- assign t_ans0 = '르완다에서 쓰이는 냉장 보관 혁신은 찾지 못했습니다.' -%}
+  {%- assign t_ver0 = '틀린 답입니다. 기록은 있지만 태그가 다른 곳을 가리킵니다.' -%}
+  {%- assign t_ans1 = '1건이 있습니다. 르완다의 생선 상인들이 태양광 냉장실에 어획물을 신선하게 보관합니다.' -%}
+  {%- assign t_cite = '출처: 제공 기관 기록' -%}
+  {%- assign t_ver1 = '모든 내용이 원문과 일치합니다.' -%}
+  {%- assign t_say0 = '처음 태그. 태그가 케냐와 태양광 에너지라 검색 결과가 0건이고 AI 답변이 틀립니다.' -%}
+  {%- assign t_say1 = 'QA 후. 태그가 르완다, 냉장 보관, 태양광으로 바뀌어 검색 결과가 1건이고 답변이 원문을 인용합니다.' -%}
+  {%- assign t_caption = '합성 기록으로 그린 개념도이며 ATIO 데이터가 아닙니다. 분류체계는 태깅과 검색에 쓰입니다. 표본 점검과 제공 기관 피드백을 토대로 보강, 검색, 답변 단계를 각각 검토합니다.' -%}
+{%- else -%}
+  {%- assign t_kicker = 'Try it · Synthetic record' -%}
+  {%- assign t_title = 'One wrong tag, one wrong answer' -%}
+  {%- assign t_lede = 'A synthetic record shows how one tagging error hides an innovation from search and turns an AI answer wrong.' -%}
+  {%- assign t_switch = 'Record state' -%}
+  {%- assign t_before = 'As first tagged' -%}{%- assign t_after = 'After QA' -%}
+  {%- assign s1 = 'Provider record' -%}{%- assign s1_sub = 'Preserve original sources' -%}
+  {%- assign s2 = 'Enrichment' -%}{%- assign s2_sub = 'Apply taxonomy terms to records' -%}
+  {%- assign s3 = 'Retrieval' -%}{%- assign s3_sub = 'Match queries to records and facets' -%}
+  {%- assign s4 = 'Presentation' -%}{%- assign s4_sub = 'Link profiles to sources and separate AI synthesis' -%}
+  {%- capture record -%}<span class="atd-cited">Fish traders <mark class="atd-ev" data-after="right">in Rwanda</mark> keep their catch fresh in a <mark class="atd-ev" data-before="wrong" data-after="right">solar-powered</mark> <mark class="atd-ev" data-after="right">cold room</mark>.</span> Technicians from <mark class="atd-ev" data-before="wrong">a partner organisation in Kenya</mark> maintain the equipment.{%- endcapture -%}
+  {%- assign k1 = 'Country of use' -%}{%- assign k1_0 = 'Kenya' -%}{%- assign k1_0w = 'From the partner’s address' -%}{%- assign k1_1 = 'Rwanda' -%}{%- assign k1_1w = 'Named as the place of use' -%}
+  {%- assign k2 = 'Use case' -%}{%- assign k2_0 = 'Solar energy' -%}{%- assign k2_0w = 'How it works, not what it does' -%}{%- assign k2_1 = 'Cold storage' -%}{%- assign k2_1w = 'What it does' -%}
+  {%- assign k3 = 'Method' -%}{%- assign k3_0w = 'Not tagged' -%}{%- assign k3_1 = 'Solar power' -%}{%- assign k3_1w = 'How it works' -%}
+  {%- assign t_query = 'Cold storage · Rwanda' -%}
+  {%- assign t_count0 = '0 results' -%}{%- assign t_count1 = '1 result' -%}
+  {%- assign t_empty = 'Both filters skip the record, because it is tagged Kenya and solar energy.' -%}
+  {%- assign t_card = 'Solar cold room for fish traders' -%}{%- assign t_card_meta = 'Rwanda · Cold storage · Solar power' -%}
+  {%- assign t_who = 'AI assistant' -%}
+  {%- assign t_ans0 = 'I couldn’t find any cold-storage innovations used in Rwanda.' -%}
+  {%- assign t_ver0 = 'Wrong. The record exists, but its tags point elsewhere.' -%}
+  {%- assign t_ans1 = 'One innovation matches. Fish traders in Rwanda keep their catch fresh in a solar-powered cold room.' -%}
+  {%- assign t_cite = 'Source: the provider record' -%}
+  {%- assign t_ver1 = 'Each claim matches the source record.' -%}
+  {%- assign t_say0 = 'As first tagged. The tags say Kenya and solar energy, so search returns 0 results and the AI answer is wrong.' -%}
+  {%- assign t_say1 = 'After QA. The tags say Rwanda, cold storage and solar power, so search returns 1 result and the answer cites the source.' -%}
+  {%- assign t_caption = 'Conceptual flow with a synthetic record, not ATIO data. Taxonomies guide tagging and search. QA feeds findings back into enrichment, retrieval and answer design. Checks include sampling and provider feedback.' -%}
+{%- endif -%}
+<figure class="atio-demo" data-atio-demo data-state="after" aria-labelledby="atd-title">
+  <div class="atd-head">
+    <div class="atd-intro">
+      <p class="atd-kicker">{{ t_kicker }}</p>
+      <p class="atd-title" id="atd-title">{{ t_title }}</p>
+      <p class="atd-lede">{{ t_lede }}</p>
+    </div>
+    <div class="atd-switch" role="group" aria-label="{{ t_switch }}" hidden>
+      <button type="button" class="atd-opt" data-set="before" aria-pressed="false">{{ t_before }}</button>
+      <button type="button" class="atd-opt" data-set="after" aria-pressed="true">{{ t_after }}</button>
+    </div>
+  </div>
+  <ol class="atd-flow">
+    <li class="atd-panel" style="--k:0">
+      <p class="atd-stage"><span class="atd-n">01</span><span>{{ s1 }}</span><span class="atd-mark" aria-hidden="true"></span></p>
+      <p class="atd-sub">{{ s1_sub }}</p>
+      <p class="atd-record" id="atd-record">{{ record }}</p>
+    </li>
+    <li class="atd-panel" data-fault style="--k:1">
+      <p class="atd-stage"><span class="atd-n">02</span><span>{{ s2 }}</span><span class="atd-mark" aria-hidden="true"></span></p>
+      <p class="atd-sub">{{ s2_sub }}</p>
+      <dl class="atd-tags">
+        <div class="atd-tag" style="--j:0">
+          <dt>{{ k1 }}</dt>
+          <dd class="atd-swap">
+            <span data-show="before"><span class="atd-when">{{ t_before }}</span><span class="atd-chip atd-chip--bad">{{ k1_0 }}</span><span class="atd-why">{{ k1_0w }}</span></span>
+            <span data-show="after"><span class="atd-when">{{ t_after }}</span><span class="atd-chip atd-chip--good">{{ k1_1 }}</span><span class="atd-why">{{ k1_1w }}</span></span>
+          </dd>
+        </div>
+        <div class="atd-tag" style="--j:1">
+          <dt>{{ k2 }}</dt>
+          <dd class="atd-swap">
+            <span data-show="before"><span class="atd-when">{{ t_before }}</span><span class="atd-chip atd-chip--bad">{{ k2_0 }}</span><span class="atd-why">{{ k2_0w }}</span></span>
+            <span data-show="after"><span class="atd-when">{{ t_after }}</span><span class="atd-chip atd-chip--good">{{ k2_1 }}</span><span class="atd-why">{{ k2_1w }}</span></span>
+          </dd>
+        </div>
+        <div class="atd-tag" style="--j:2">
+          <dt>{{ k3 }}</dt>
+          <dd class="atd-swap">
+            <span data-show="before"><span class="atd-when">{{ t_before }}</span><span class="atd-chip atd-chip--none">—</span><span class="atd-why">{{ k3_0w }}</span></span>
+            <span data-show="after"><span class="atd-when">{{ t_after }}</span><span class="atd-chip atd-chip--good">{{ k3_1 }}</span><span class="atd-why">{{ k3_1w }}</span></span>
+          </dd>
+        </div>
+      </dl>
+    </li>
+    <li class="atd-panel" data-fault style="--k:2">
+      <p class="atd-stage"><span class="atd-n">03</span><span>{{ s3 }}</span><span class="atd-mark" aria-hidden="true"></span></p>
+      <p class="atd-sub">{{ s3_sub }}</p>
+      <p class="atd-query">{{ t_query }}</p>
+      <div class="atd-swap">
+        <div data-show="before">
+          <p class="atd-when">{{ t_before }}</p>
+          <p class="atd-count">{{ t_count0 }}</p>
+          <p class="atd-empty">{{ t_empty }}</p>
+        </div>
+        <div data-show="after">
+          <p class="atd-when">{{ t_after }}</p>
+          <p class="atd-count">{{ t_count1 }}</p>
+          <p class="atd-card"><strong>{{ t_card }}</strong><span>{{ t_card_meta }}</span></p>
+        </div>
+      </div>
+    </li>
+    <li class="atd-panel" data-fault style="--k:3">
+      <p class="atd-stage"><span class="atd-n">04</span><span>{{ s4 }}</span><span class="atd-mark" aria-hidden="true"></span></p>
+      <p class="atd-sub">{{ s4_sub }}</p>
+      <p class="atd-who">{{ t_who }}</p>
+      <div class="atd-swap atd-swap--answer">
+        <div class="atd-bubble" data-show="before">
+          <p class="atd-when">{{ t_before }}</p>
+          <p class="atd-answer">{{ t_ans0 }}</p>
+          <p class="atd-verdict atd-verdict--bad">{{ t_ver0 }}</p>
+        </div>
+        <div class="atd-bubble" data-show="after">
+          <p class="atd-when">{{ t_after }}</p>
+          <p class="atd-answer">{{ t_ans1 }} <a class="atd-cite" href="{{ page.url }}#atd-record">[1]<span class="sr-only"> {{ t_cite }}</span></a></p>
+          <p class="atd-verdict atd-verdict--good">{{ t_ver1 }}</p>
+        </div>
+        <span class="atd-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+    </li>
+  </ol>
+  <p class="atd-status sr-only" aria-live="off" data-before="{{ t_say0 }}" data-after="{{ t_say1 }}"></p>
+  <figcaption class="atd-caption">{{ t_caption }}</figcaption>
+</figure>

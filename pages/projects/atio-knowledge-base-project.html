@@ -12,6 +12,8 @@ og_image_default: true
 og_url: https://andimsewon.github.io/atio-knowledge-base-project.html
 skip_id: project
 permalink: /atio-knowledge-base-project.html
+scripts:
+  - /js/atio-case.js
 json_ld: |
   {"@context":"https://schema.org","@type":"WebPage","name":"ATIO Knowledge Base at FAO | Sewon Kim","url":"https://andimsewon.github.io/atio-knowledge-base-project.html","description":"Sewon Kim leads ATIO Bot improvement planning at FAO and works on metadata QA, taxonomy evaluation and GA4 measurement.","inLanguage":"en","author":{"@id":"https://andimsewon.github.io/#sewon-kim"},"about":["Large Language Model Evaluation","Metadata Quality","Web Analytics","Taxonomy"]}
 ---
@@ -39,18 +41,7 @@ json_ld: |
                 <div><dt>As of 23 December 2026</dt><dd>Prompt revisions checked in staging · Bot design underway · Usage figures corrected</dd></div>
               </dl>
             </section>
-            <figure class="atio-flow">
-              <div class="architecture-flow architecture-flow--steps">
-                <div style="--i:0"><strong>Provider records</strong><span>Preserve original sources</span></div>
-                <span aria-hidden="true">→</span>
-                <div style="--i:1"><strong>Enrichment</strong><span>Apply taxonomy terms to records</span></div>
-                <span aria-hidden="true">→</span>
-                <div style="--i:2"><strong>Retrieval</strong><span>Match queries to records and facets</span></div>
-                <span aria-hidden="true">→</span>
-                <div style="--i:3"><strong>Presentation</strong><span>Link profiles to sources and separate AI synthesis</span></div>
-              </div>
-              <figcaption>Conceptual flow · Taxonomies guide tagging and search. QA feeds findings back into enrichment, retrieval and answer design. Checks include sampling and provider feedback.</figcaption>
-            </figure>
+            {% include atio-demo.html lang="en" %}
             <nav class="case-toc" aria-label="Case study sections"><ol>
               <li><a href="{{ page.url }}#w1">Metadata QA</a></li>
               <li><a href="{{ page.url }}#bot">ATIO Bot</a></li>
@@ -124,6 +115,9 @@ json_ld: |
               <h2 id="w2-title" class="workstream-title">What did GA4 actually measure?</h2>
               <div class="project-description">
                 <p>I used GA4 exports and Data API requests to isolate ATIO routes from the wider portal, including translated profiles. From June to November 2026, a second page-view signal counted most views twice. Each duplicate carried its own label, so I removed them directly instead of applying a scaling factor.</p>
+              </div>
+              {% include atio-dupes.html lang="en" %}
+              <div class="project-description">
                 <p>I queried distinct users for each group because the same person can visit several pages. The corrected figures below cover 16 March to 21 December 2026.</p>
               </div>
               <div class="case-table-wrap">

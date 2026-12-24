@@ -137,6 +137,7 @@
     '.tag-diet',
     '.verify-figure',
     '.architecture-flow',
+    '.atio-demo',
     '.denominator',
     '.principle-list li',
     '.heritage-pair',

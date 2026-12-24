@@ -1,0 +1,32 @@
+{%- comment -%}
+  ATIO case study, GA4 section: recorded page views split into real views and
+  duplicates from the second page-view signal (figures already shown in the table).
+  The markup is the final, corrected state. With JavaScript and motion allowed,
+  js/atio-case.js starts from the recorded total and splits the bar once in view.
+  Real views take --color-evidence because they are a measured result.
+  Param: lang ('en' | 'ko').
+{%- endcomment -%}
+{%- if include.lang == 'ko' -%}
+  {%- assign t_unit = '회' -%}
+  {%- assign t_armed = '기록된 페이지 조회' -%}
+  {%- assign t_split = '중복을 뺀 페이지 조회' -%}
+  {%- capture t_real -%}실제 조회 <strong>114,791회</strong>{%- endcapture -%}
+  {%- capture t_dup -%}두 번 집계된 조회 <strong>59,501회</strong> · 34%{%- endcapture -%}
+  {%- assign t_caption = 'ATIO Knowledge Base 페이지의 GA4 기록, 2026년 3월 16일–12월 21일. 기록된 조회는 모두 174,292회입니다.' -%}
+{%- else -%}
+  {%- assign t_unit = '' -%}
+  {%- assign t_armed = 'page views recorded' -%}
+  {%- assign t_split = 'page views after removing duplicates' -%}
+  {%- capture t_real -%}<strong>114,791</strong> real views{%- endcapture -%}
+  {%- capture t_dup -%}<strong>59,501</strong> counted twice · 34%{%- endcapture -%}
+  {%- assign t_caption = 'GA4 records for ATIO Knowledge Base pages, 16 March–21 December 2026. In total, 174,292 page views were recorded.' -%}
+{%- endif -%}
+<figure class="atio-dupes" data-atio-dupes>
+  <p class="adb-head" aria-hidden="true"><span class="adb-figure"><span class="adb-num" data-from="174292" data-to="114791">114,791</span>{{ t_unit }}</span><span class="adb-label"><span class="adb-label-armed">{{ t_armed }}</span><span class="adb-label-split">{{ t_split }}</span></span></p>
+  <div class="adb-bar" aria-hidden="true"><span class="adb-real"></span><span class="adb-dup"></span></div>
+  <ul class="adb-legend">
+    <li class="adb-key adb-key--real"><span class="adb-swatch" aria-hidden="true"></span><span>{{ t_real }}</span></li>
+    <li class="adb-key adb-key--dup"><span class="adb-swatch" aria-hidden="true"></span><span>{{ t_dup }}</span></li>
+  </ul>
+  <figcaption class="adb-caption">{{ t_caption }}</figcaption>
+</figure>
