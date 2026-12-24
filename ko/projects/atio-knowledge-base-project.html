@@ -31,12 +31,12 @@ json_ld: |
               <div>
                 <p class="case-kicker">FAO · Office of Innovation</p>
                 <h2>원문에서 신뢰할 수 있는 답변까지</h2>
-                <p>ATIO Knowledge Base는 여러 기관의 농식품 혁신 기록을 모읍니다. 국가 태그 하나가 틀리면 검색에서 기록이 빠지고, 올바른 기록을 찾아도 AI가 원문과 다르게 설명할 수 있습니다. 저는 두 오류를 구분해 조사합니다.</p>
+                <p>ATIO Knowledge Base는 여러 기관의 농식품 혁신 기록 6,000여 건을 모읍니다. 국가 태그 하나가 틀리면 검색에서 기록이 빠지고, 올바른 기록을 찾아도 AI가 원문과 다르게 설명할 수 있습니다. 저는 두 오류를 구분해 조사합니다.</p>
               </div>
               <dl class="case-facts">
                 <div><dt>직무</dt><dd>Innovation Accelerator Intern · Rome, Italy<br>June 2026–Present</dd></div>
                 <div><dt>담당 업무</dt><dd>메타데이터 QA, 분류 평가 준비, 사용자 분석, ATIO Bot 다음 단계 준비</dd></div>
-                <div><dt>2026년 12월 15일 기준</dt><dd>스테이징에서 프롬프트 점검 · 봇 설계 진행 중</dd></div>
+                <div><dt>2026년 12월 23일 기준</dt><dd>스테이징에서 프롬프트 점검 · 봇 설계 진행 중 · 사용 지표 보정 완료</dd></div>
               </dl>
             </section>
             <figure class="atio-flow">
@@ -88,7 +88,7 @@ json_ld: |
               </details>
             </section>
             <section class="workstream" id="bot" aria-labelledby="bot-title">
-              <p class="workstream-index">개선 업무 주도 · 설계 중</p>
+              <p class="workstream-index">개선 계획 · 설계 중</p>
               <h2 id="bot-title" class="workstream-title">ATIO Bot과 분류체계 기반 검색</h2>
               <div class="project-description">
                 <p>2026년 12월에 ATIO Bot 개선을 맡았습니다. 2027년 1월로 예정된 다음 구현 단계에 앞서 요구사항과 테스트를 준비합니다.</p>
@@ -120,17 +120,32 @@ json_ld: |
               </details>
             </section>
             <section class="workstream" id="w2" aria-labelledby="w2-title">
-              <p class="workstream-index">분석 완료 · 측정 요건 정리</p>
+              <p class="workstream-index">사용 현황 보고 · 2026년 12월</p>
               <h2 id="w2-title" class="workstream-title">GA4가 실제로 측정한 것은 무엇일까?</h2>
               <div class="project-description">
-                <p>GA4 내보내기와 Data API를 활용해 번역 페이지를 포함한 ATIO 경로를 구분했습니다. 중복 조회와 이상 트래픽을 조사해 지표 해석을 수정했습니다. 중복 방문을 고려해 그룹별 순사용자를 따로 조회했습니다.</p>
-                <p>주요 진입점인 프로필에서 검색과 원문 이동을 별도로 측정하도록 제안했습니다. 클릭만으로 실제 도입 여부를 판단할 수 없습니다.</p>
+                <p>GA4 내보내기와 Data API를 활용해 번역 페이지를 포함한 ATIO 경로를 구분했습니다. 2026년 6월부터 11월까지는 두 번째 페이지 조회 신호 때문에 대부분의 조회가 두 번 집계됐습니다. 중복 신호에는 별도 라벨이 있어 비율로 보정하지 않고 중복 조회만 직접 제거했습니다.</p>
+                <p>같은 사람이 여러 페이지를 방문할 수 있어 그룹별 순사용자를 따로 조회했습니다. 아래 보정 수치는 2026년 3월 16일부터 12월 21일까지입니다.</p>
+              </div>
+              <div class="case-table-wrap">
+                <table class="case-table case-table--stack">
+                  <thead><tr><th scope="col">지표</th><th scope="col">결과</th><th scope="col">해석</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">페이지 조회</th><td class="case-figure">114,791회</td><td data-label="해석">기록된 조회 174,292회에서 중복 59,501회를 제거한 값</td></tr>
+                    <tr><th scope="row">활성 사용자</th><td class="case-figure">95,795</td><td data-label="해석">사람이 아닌 브라우저·기기 기준입니다. 최근 방문 중 참여가 거의 없는 방문은 자동화로 보이지만, GA4만으로는 확인할 수 없어 합계에 남겼습니다.</td></tr>
+                    <tr><th scope="row">참여 시간</th><td class="case-figure">461시간</td><td data-label="해석">페이지가 화면 앞에 열려 있던 시간이며, 실제로 읽었다는 뜻은 아닙니다.</td></tr>
+                    <tr><th scope="row">국가·지역</th><td class="case-figure">133곳</td><td data-label="해석">참여 시간이 10분 이상인 곳</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="project-description">
+                <p>참여 시간의 68.8%는 검색엔진에서 왔고, ChatGPT와 Gemini 같은 AI 어시스턴트를 거친 세션도 1,754회였습니다. 혁신 프로필이 참여 시간의 81.1%를 차지했고, 방문자는 원문 링크를 4,385회 따라갔습니다. 검색 시작부터 원문 이동까지 단계별로 측정하도록 제안했습니다. 클릭만으로 실제 도입 여부를 판단할 수 없습니다.</p>
               </div>
               <details class="tech-detail">
                 <summary>분석에서 제품 요구사항으로</summary>
                 <ul>
                   <li>기본 보고서에서 누락된 검색어와 커피·차 검색 결과의 불일치를 조사했습니다.</li>
                   <li>지역별 방문과 분류를 연결하는 방법을 설계했습니다. 수요와 목록 구성을 비교하려면 추출 자료와 ID 대조가 필요합니다.</li>
+                  <li>World Food Forum 방문을 구분할 캠페인 태그가 없어 행사 효과를 측정할 수 없었습니다. 다음 행사부터 태그를 붙인 링크를 쓰도록 제안했습니다.</li>
                 </ul>
               </details>
             </section>

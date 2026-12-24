@@ -63,7 +63,9 @@ layout: null
     .slide-sub { color: var(--sub); margin: 4px 0 0; font-size: 16px; }
     .meta { color: var(--muted); font-size: 13px; }
     .pill { display: inline-block; padding: 6px 12px; margin: 5px 6px 0 0; background: var(--accent-bg); color: var(--accent); border-radius: 999px; font-size: 13px; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+    /* Long URLs wrap instead of widening the page on phones. */
+    .slide { overflow-wrap: anywhere; }
     .card { background: #f3f6fb; border-radius: 12px; padding: 14px 16px; }
     .kv { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
     .kv .k { color: var(--sub); font-size: 14px; }
@@ -93,8 +95,19 @@ layout: null
       .toolbar { display: none; }
       .deck { padding: 0; max-width: 100%; }
       .slides { gap: 0; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .slide { box-shadow: none; border-radius: 0; page-break-after: always; border: none; padding: 26mm; }
       .slide:last-child { page-break-after: auto; }
+    }
+
+    /* Phones: one column keeps text and images at a readable width. */
+    @media screen and (max-width: 640px) {
+      .deck { padding: 12px; }
+      .slide { padding: 22px 18px; }
+      .slide-header { flex-wrap: wrap; }
+      .slide-title { font-size: 24px; }
+      .two-col { grid-template-columns: 1fr; }
+      .toc { columns: 1; }
     }
   </style>
 </head>
@@ -213,7 +226,7 @@ layout: null
       <li><strong>Innovation Accelerator 인턴</strong>, FAO Office of Innovation, 이탈리아 로마 (2026.06–현재)
         <ul>
           <li>FAO에서 ATIO Bot 개선 계획을 맡아 원문과 메타데이터를 대조하고 분류체계를 활용한 검색 평가를 설계합니다.</li>
-          <li>AI 보강 규칙 수정 및 소규모 스테이징 점검, GA4 중복 집계 조사</li>
+          <li>AI 보강 규칙 수정 및 소규모 스테이징 점검, GA4 사용 지표에서 중복 조회 59,501회(기록의 34%) 제거</li>
           <li>분류 평가 준비와 단계별 동의를 반영한 KoboToolbox 양식 초안 설계 · <a href="ko/atio-knowledge-base-project.html" target="_blank">사례 보기</a></li>
         </ul>
       </li>

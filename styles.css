@@ -3175,6 +3175,8 @@ b, strong { font-weight: 600; }
 .case-table tbody th a:hover { background-size: 100% 1px; }
 .case-table tbody tr { transition: background-color 240ms ease; }
 .case-table tbody tr:hover { background: color-mix(in srgb, var(--code-bg) 55%, transparent); }
+/* Measured figures only: --color-evidence stays reserved for results like these. */
+.case-table .case-figure { color: var(--color-evidence); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .case-table--pairs td:first-child { width: 48%; color: var(--color-caption); }
 .case-table--pairs td:last-child { position: relative; padding-left: 26px; }
 .case-table--pairs td:last-child::before {

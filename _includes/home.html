@@ -147,7 +147,7 @@
               <li>{% if is_ko %}ATIO Bot 개선 계획을 맡아 누락·중복 결과와 답변의 출처 일치 여부를 점검할 기준을 설계합니다.{% else %}Lead ATIO Bot improvement planning, defining checks for missing records, duplicates and unsupported answers.{% endif %}</li>
               <li>{% if is_ko %}모델 로그를 검토하고 국가와 분류 태그의 근거 규칙을 수정해 소규모 스테이징 테스트를 진행했습니다.{% else %}Reviewed model logs, revised tagging rules and checked country roles and label scope in small staging runs.{% endif %}</li>
               <li>{% if is_ko %}팀의 기존 분류 실험을 재분석하고 독립 주석 및 검색 비교 절차를 작성했습니다.{% else %}Reanalysed the team’s Innovation Families pilot and drafted independent annotation and retrieval protocols.{% endif %}</li>
-              <li>{% if is_ko %}GA4 수집 범위와 중복 집계를 조사하고 검색 및 원문 접근 측정 요건을 정리했습니다.{% else %}Audited GA4 tracking and defined how to measure searches and visits to original sources.{% endif %}</li>
+              <li>{% if is_ko %}GA4 수집 범위를 점검해 사용 지표에서 중복 조회를 제거하고 검색 및 원문 접근 측정 요건을 정리했습니다.{% else %}Audited GA4 tracking, removed duplicate page views from usage figures and defined how to measure searches and visits to original sources.{% endif %}</li>
               <li>{% if is_ko %}동료들과 출처 정보를 검토하고 단계별 동의를 반영한 KoboToolbox 양식 초안을 작성했습니다.{% else %}Reviewed attribution with platform colleagues and drafted KoboToolbox forms with consent at each stage.{% endif %}</li>
             </ul>
             <p class="confidential-note">{% if is_ko %}내부 시스템, 비공개 데이터 및 제한된 구현 세부사항은 의도적으로 제외했습니다.{% else %}Internal systems, non-public data, and restricted implementation details are intentionally omitted.{% endif %}</p>
@@ -203,6 +203,7 @@
             <dl class="work-evidence">
               <div><dt>Metadata QA</dt><dd>{% if is_ko %}스테이징에서 필드별 규칙 점검{% else %}Field rules checked in small staging runs{% endif %}</dd></div>
               <div><dt>ATIO Bot</dt><dd>{% if is_ko %}검색 설계 및 평가 준비{% else %}Retrieval design and evaluation planning{% endif %}</dd></div>
+              <div><dt>GA4</dt><dd>{% if is_ko %}기록된 조회의 34%인 중복 59,501회를 사용 지표에서 제거{% else %}Removed 59,501 duplicate page views, 34% of those recorded{% endif %}</dd></div>
             </dl>
             <div class="work-links"><a href="{% if is_ko %}/ko/atio-knowledge-base-project.html{% else %}/atio-knowledge-base-project.html{% endif %}">{% if is_ko %}케이스 스터디 보기{% else %}Read case study{% endif %} <span aria-hidden="true">→</span></a><a href="https://github.com/andimsewon/metadata-qa-lab" target="_blank" rel="noopener noreferrer">Metadata QA Lab <span aria-hidden="true">↗</span></a></div>
           </div>

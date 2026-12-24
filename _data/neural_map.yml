@@ -58,12 +58,12 @@ nodes:
       label: "ATIO Knowledge Base"
       summary: "I lead ATIO Bot improvement planning at FAO, review metadata against source records and design tests for taxonomy-aware retrieval."
       role: "Metadata QA, classification evaluation and analytics; preparing the next ATIO Bot phase"
-      evidence: "Small staging checks · Evaluation protocols · GA4 audit"
+      evidence: "Small staging checks · Evaluation protocols · GA4 usage correction"
     ko:
       label: "ATIO Knowledge Base"
       summary: "FAO에서 ATIO Bot 개선 계획을 맡아 원문과 메타데이터를 대조하고 분류체계를 활용한 검색 평가를 설계합니다."
       role: "메타데이터 QA·분류 평가·분석, ATIO Bot 다음 단계 준비"
-      evidence: "소규모 스테이징 점검 · 평가 설계 · GA4 분석"
+      evidence: "소규모 스테이징 점검 · 평가 설계 · GA4 사용 지표 보정"
   - id: qalab
     layer: project
     years: "2026"

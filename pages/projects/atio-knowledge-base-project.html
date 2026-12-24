@@ -31,12 +31,12 @@ json_ld: |
               <div>
                 <p class="case-kicker">FAO · Office of Innovation</p>
                 <h2>From source records to reliable answers</h2>
-                <p>The Agrifood Systems Technologies and Innovations Outlook (ATIO) Knowledge Base brings together records from many providers. A misplaced country tag can hide a relevant innovation. Even when search finds the right record, an assistant can misstate what it says. I investigate both kinds of failure.</p>
+                <p>The Agrifood Systems Technologies and Innovations Outlook (ATIO) Knowledge Base brings together more than 6,000 innovation records from many providers. A misplaced country tag can hide a relevant innovation. Even when search finds the right record, an assistant can misstate what it says. I investigate both kinds of failure.</p>
               </div>
               <dl class="case-facts">
                 <div><dt>Appointment</dt><dd>Innovation Accelerator Intern · Rome, Italy<br>June 2026–Present</dd></div>
                 <div><dt>My role</dt><dd>I contribute to metadata QA, classification evaluation and analytics, and I’m preparing the next phase of ATIO Bot.</dd></div>
-                <div><dt>As of 15 December 2026</dt><dd>Prompt revisions checked in staging · Bot design underway</dd></div>
+                <div><dt>As of 23 December 2026</dt><dd>Prompt revisions checked in staging · Bot design underway · Usage figures corrected</dd></div>
               </dl>
             </section>
             <figure class="atio-flow">
@@ -88,7 +88,7 @@ json_ld: |
               </details>
             </section>
             <section class="workstream" id="bot" aria-labelledby="bot-title">
-              <p class="workstream-index">Workstream lead · Design in progress</p>
+              <p class="workstream-index">Improvement planning · Design in progress</p>
               <h2 id="bot-title" class="workstream-title">ATIO Bot and taxonomy-aware retrieval</h2>
               <div class="project-description">
                 <p>In December 2026 I took responsibility for improving ATIO Bot. I’m defining requirements and preparing tests for the next implementation phase planned for January 2027.</p>
@@ -120,17 +120,32 @@ json_ld: |
               </details>
             </section>
             <section class="workstream" id="w2" aria-labelledby="w2-title">
-              <p class="workstream-index">Analysis delivered · Measurement requirements</p>
+              <p class="workstream-index">Usage update · December 2026</p>
               <h2 id="w2-title" class="workstream-title">What did GA4 actually measure?</h2>
               <div class="project-description">
-                <p>I used GA4 exports and Data API requests to isolate ATIO routes from the wider portal, including translated profiles. I investigated duplicate views and anomalous traffic and revised how I interpreted the headline figures. I queried distinct users for each group because the same person can visit several pages.</p>
-                <p>Profiles were a major entry point. I recommended measuring the next steps separately, from opening search to following the original source. An outbound click alone cannot establish adoption.</p>
+                <p>I used GA4 exports and Data API requests to isolate ATIO routes from the wider portal, including translated profiles. From June to November 2026, a second page-view signal counted most views twice. Each duplicate carried its own label, so I removed them directly instead of applying a scaling factor.</p>
+                <p>I queried distinct users for each group because the same person can visit several pages. The corrected figures below cover 16 March to 21 December 2026.</p>
+              </div>
+              <div class="case-table-wrap">
+                <table class="case-table case-table--stack">
+                  <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">How to read it</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Page views</th><td class="case-figure">114,791</td><td data-label="How to read it">After removing 59,501 duplicates from 174,292 recorded views</td></tr>
+                    <tr><th scope="row">Active users</th><td class="case-figure">95,795</td><td data-label="How to read it">Browsers or devices, not people. Recent visits with almost no engagement are probably automated. GA4 alone cannot confirm this, so they stay in the total.</td></tr>
+                    <tr><th scope="row">Engagement</th><td class="case-figure">461 hours</td><td data-label="How to read it">Time a page was open in the foreground. It does not prove the page was read.</td></tr>
+                    <tr><th scope="row">Countries and territories</th><td class="case-figure">133</td><td data-label="How to read it">With at least 10 minutes of engagement</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="project-description">
+                <p>Search engines brought 68.8% of engagement, and AI assistants such as ChatGPT and Gemini led to 1,754 sessions. Innovation profiles drew 81.1% of engagement, and visitors followed links to original sources 4,385 times. I recommended measuring each step separately, from opening search to following the original source. An outbound click alone cannot establish adoption.</p>
               </div>
               <details class="tech-detail">
                 <summary>From analysis to product questions</summary>
                 <ul>
                   <li>I documented search terms missing from standard reports and investigated inconsistent coffee and tea discovery results.</li>
                   <li>I drafted a regional analysis joining profile visits to classifications. Extracts and record IDs still need reconciliation before comparing demand with catalogue coverage.</li>
+                  <li>No campaign tags marked visits from the World Food Forum, so its effect on use could not be measured. I recommended tagged links for future events.</li>
                 </ul>
               </details>
             </section>
