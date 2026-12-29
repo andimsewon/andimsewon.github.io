@@ -2458,6 +2458,10 @@ b, strong { font-weight: 600; }
   text-underline-offset: 4px;
 }
 
+/* inline-flex drops the space before an arrow span; the gap puts it back.
+   As a flex item the arrow also inherits the link underline. With
+   line-height 1 its box ends just under the glyph, so clipping at that
+   edge leaves only the label underlined. */
 .hero-social a,
 .work-links a,
 .research-links a,
@@ -2465,8 +2469,13 @@ b, strong { font-weight: 600; }
 .capability-grid a {
   display: inline-flex;
   align-items: center;
+  gap: 0.4em;
   min-height: 44px;
 }
+.work-links a > span[aria-hidden="true"],
+.research-links a > span[aria-hidden="true"],
+.section-more a > span[aria-hidden="true"],
+.capability-grid a > span[aria-hidden="true"] { line-height: 1; clip-path: inset(-0.5em -0.5em 0 -0.5em); }
 
 .hero-social a:hover,
 .work-links a:hover,
@@ -4894,7 +4903,8 @@ html[lang="ko"] .wk-line { word-break: keep-all; }
 .atio-bot .ab-eyes { transform-box: fill-box; transform-origin: center; }
 
 /* The site link reads as the tile's main action. */
-.atio-visit span[aria-hidden] { display: inline-block; margin-left: 6px; transition: transform var(--t-fast); }
+.atio-visit { gap: 0.4em; }
+.atio-visit span[aria-hidden] { display: inline-block; transition: transform var(--t-fast); }
 .atio-visit:hover span[aria-hidden] { transform: translate(2px, -2px); }
 .work-links .atio-visit,
 .work-links .atio-visit:hover { color: var(--color-on-primary); text-decoration: none; }
