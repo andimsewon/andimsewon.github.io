@@ -26,6 +26,7 @@
   {%- assign a_tech = '메타데이터 QA · LLM 평가 · GA4' -%}
   {%- assign a_s1 = '기록' -%}{%- assign a_s2 = '태그' -%}{%- assign a_s3 = '검수' -%}{%- assign a_s4 = '답변' -%}
   {%- assign a_svg = '그림: 기록 하나와 거기서 뽑은 태그 세 개, 원문과 대조해 고친 잘못된 태그 하나, 인용 표시가 다시 기록으로 이어지는 답변.' -%}
+  {%- assign a_visit = 'ATIO 바로가기' -%}
 
   {%- assign b_url = '/ko/metadata-qa-lab-project.html' -%}
   {%- assign b_kicker = '개인 프로젝트 · 2026년 12월' -%}
@@ -78,6 +79,7 @@
   {%- assign a_tech = 'Metadata QA · LLM evaluation · GA4' -%}
   {%- assign a_s1 = 'Record' -%}{%- assign a_s2 = 'Tags' -%}{%- assign a_s3 = 'Check' -%}{%- assign a_s4 = 'Answer' -%}
   {%- assign a_svg = 'Drawing: a record, three tags taken from it, one wrong tag corrected against the record, and an answer whose citation leads back to the record.' -%}
+  {%- assign a_visit = 'Visit ATIO' -%}
 
   {%- assign b_url = '/metadata-qa-lab-project.html' -%}
   {%- assign b_kicker = 'Independent · December 2026' -%}
@@ -116,9 +118,13 @@
 {%- endif -%}
 {%- capture toggle_attrs -%}type="button" class="wk-toggle" data-state="replay" data-play="{{ t_play }}" data-pause="{{ t_pause }}" data-replay="{{ t_replay }}" aria-label="{{ t_replay }}" hidden{%- endcapture -%}
 {%- capture chip -%}a4 4 0 0 1 4 4V{%- endcapture -%}
+{%- assign atio_site = 'https://sti-portal.fao.org/pages/atio-knowledge-base' -%}
 <div class="wk-grid">
 
-  <article class="wk-tile wk-tile--wide" aria-labelledby="wk-a-title">
+  <article class="wk-tile wk-tile--wide wk-tile--atio" aria-labelledby="wk-a-title">
+    <div class="atio-mark" role="img" lang="en" aria-label="ATIO, Agrifood Systems Technologies and Innovations Outlook">
+      {%- include atio-mark.html %}
+    </div>
     <div class="wk-visual" data-wk data-holds="1100,1300,1300,2300">
       <div class="wk-stage wk-s1 wk-s2 wk-s3 wk-s4">
         <span class="wk-badge" aria-hidden="true">{{ t_badge }}</span>
@@ -204,7 +210,7 @@
         <div class="wk-spec"><dt>{{ a_spec2 }}</dt><dd>6,000+</dd></div>
       </dl>
       <p class="wk-tech">{{ a_tech }}</p>
-      <div class="work-links"><a href="{{ a_url }}">{{ t_case }} <span aria-hidden="true">→</span></a></div>
+      <div class="work-links"><a class="action-primary atio-visit" href="{{ atio_site }}" target="_blank" rel="noopener noreferrer" data-atio-wave>{{ a_visit }} <span aria-hidden="true">↗</span><span class="sr-only">{{ t_newtab }}</span></a><a href="{{ a_url }}">{{ t_case }} <span aria-hidden="true">→</span></a></div>
     </div>
   </article>
 

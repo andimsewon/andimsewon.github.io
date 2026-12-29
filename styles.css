@@ -4860,3 +4860,152 @@ html[lang="ko"] .wk-line { word-break: keep-all; }
   .f1,
   .wk-foot { display: none; }
 }
+
+/* ==========================================================================
+   ATIO line mark: the wordmark and robot redrawn in line on the home tile
+   and the ATIO case study (_includes/atio-mark.html). Scoped to .atio-*,
+   .ab-* and .wk-tile--atio; palette colours only.
+   ========================================================================== */
+.atio-word { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.atio-letters { display: block; width: var(--atio-w, 150px); height: auto; overflow: visible; }
+.atio-letters path { fill: var(--bg); stroke: var(--text); stroke-width: var(--atio-sw, 1.8); stroke-linejoin: round; }
+.atio-full {
+  margin: var(--atio-gap, 7px) 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--atio-fs, 0.72rem);
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--muted);
+}
+.atio-full span { display: block; white-space: nowrap; }
+.atio-bot { display: block; flex: none; width: var(--atio-bot, 104px); height: auto; overflow: visible; }
+.atio-bot .ab-ln { fill: none; stroke: var(--text); stroke-width: var(--ab-sw, 2); stroke-linecap: round; stroke-linejoin: round; }
+.atio-bot .ab-mu { stroke: var(--muted); }
+.atio-bot .ab-body { fill: var(--bg); }
+.atio-bot .ab-screen,
+.atio-bot .ab-tongue { fill: var(--color-soft-blue); }
+.atio-bot .ab-ink { fill: var(--text); }
+.atio-bot .ab-dots { fill: var(--muted); }
+.atio-bot .ab-led { fill: var(--accent); }
+/* The raised arm turns at the shoulder, the bottom-right of its box. */
+.atio-bot .ab-arm,
+.atio-bot .ab-arm-in { transform-box: fill-box; transform-origin: 100% 96%; }
+.atio-bot .ab-face,
+.atio-bot .ab-eyes { transform-box: fill-box; transform-origin: center; }
+
+/* The site link reads as the tile's main action. */
+.atio-visit span[aria-hidden] { display: inline-block; margin-left: 6px; transition: transform var(--t-fast); }
+.atio-visit:hover span[aria-hidden] { transform: translate(2px, -2px); }
+.work-links .atio-visit,
+.work-links .atio-visit:hover { color: var(--color-on-primary); text-decoration: none; }
+.work-links .atio-visit:hover span[aria-hidden] { transform: translate(2px, -2px); }
+
+/* Home: the mark heads the tile. On wide screens it tops the text column
+   and the drawing spans both rows; stacked, it sits above the drawing. */
+.atio-mark { display: flex; align-items: center; gap: 16px; }
+.wk-tile--atio > .atio-mark { margin-bottom: 24px; }
+@media (min-width: 1024px) {
+  .wk-tile--atio { grid-template-rows: auto auto; align-content: center; }
+  .wk-tile--atio > .atio-mark { grid-column: 1; grid-row: 1; align-self: end; }
+  .wk-tile--atio .wk-visual { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .wk-tile--atio .wk-text { grid-row: 2; align-self: start; }
+}
+
+/* Case study: the line banner, the robot on a fading dot grid. */
+.atio-band {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  margin: 0 0 44px;
+  padding: clamp(28px, 4vw, 44px) clamp(22px, 5vw, 64px);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.atio-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--muted) 26%, transparent) 1px, transparent 1.5px);
+  background-position: 9px 9px;
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 36%, #000 80%);
+          mask-image: linear-gradient(90deg, transparent 36%, #000 80%);
+  pointer-events: none;
+}
+.atio-band-main {
+  --atio-w: clamp(220px, 26vw, 320px);
+  --atio-sw: 1.05;
+  --atio-fs: clamp(0.95rem, 1.35vw, 1.18rem);
+  --atio-gap: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  justify-self: center;
+  min-width: 0;
+}
+.atio-band-mark .atio-word { align-items: center; text-align: center; }
+.atio-band > .atio-bot { --atio-bot: clamp(170px, 20vw, 232px); --ab-sw: 1.05; justify-self: center; }
+
+@media (max-width: 1023px) {
+  .wk-tile--atio > .atio-mark { margin-bottom: 20px; }
+}
+@media (max-width: 700px) {
+  .atio-mark { --atio-w: 132px; --atio-bot: 90px; gap: 12px; }
+  .atio-band { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; padding: 24px 18px 28px; }
+  .atio-band::before {
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 58%);
+            mask-image: linear-gradient(180deg, #000, transparent 58%);
+  }
+  .atio-band > .atio-bot { --atio-bot: 150px; order: -1; }
+  .atio-band-main { --atio-w: 210px; --atio-fs: 0.92rem; gap: 20px; }
+}
+
+/* Motion: the strokes draw when the tile or banner is revealed, the face
+   arrives, and the raised arm waves once. Hovering or focusing the site link
+   waves again (js/site.js). */
+.motion-enabled .motion-reveal .atio-letters path,
+.motion-enabled .motion-reveal .atio-bot .ab-ln:not(.ab-late) {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+}
+.motion-enabled .motion-reveal .atio-letters path { transition: stroke-dashoffset 1200ms var(--ease) calc(240ms + var(--i, 0) * 140ms); }
+.motion-enabled .motion-reveal .atio-bot .ab-ln:not(.ab-late) { transition: stroke-dashoffset 760ms var(--ease) calc(380ms + var(--i, 0) * 120ms); }
+.motion-enabled .motion-reveal.is-revealed .atio-letters path,
+.motion-enabled .motion-reveal.is-revealed .atio-bot .ab-ln:not(.ab-late) { stroke-dashoffset: 0; }
+.motion-enabled .motion-reveal .atio-full,
+.motion-enabled .motion-reveal .atio-bot .ab-late { opacity: 0; transition: opacity 520ms ease 980ms; }
+.motion-enabled .motion-reveal .atio-full { transition-delay: 640ms; }
+.motion-enabled .motion-reveal.is-revealed .atio-full,
+.motion-enabled .motion-reveal.is-revealed .atio-bot .ab-late { opacity: 1; }
+.motion-enabled .motion-reveal .atio-bot .ab-face {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 260ms ease 1120ms, transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1) 1120ms;
+}
+.motion-enabled .motion-reveal.is-revealed .atio-bot .ab-face { opacity: 1; transform: none; }
+.motion-enabled .motion-reveal.is-revealed .atio-bot .ab-arm { animation: ab-wave 1400ms ease-in-out 1700ms 1; }
+.motion-enabled .motion-reveal.is-revealed .atio-bot .ab-eyes { animation: ab-blink 240ms ease-in-out 3400ms 1; }
+.atio-bot.is-waving .ab-arm-in { animation: ab-wave 1400ms ease-in-out 1; }
+@keyframes ab-wave {
+  0%, 100% { transform: rotate(0deg); }
+  18% { transform: rotate(14deg); }
+  38% { transform: rotate(-9deg); }
+  58% { transform: rotate(12deg); }
+  78% { transform: rotate(-4deg); }
+}
+@keyframes ab-blink {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atio-bot .ab-arm,
+  .atio-bot .ab-arm-in,
+  .atio-bot .ab-eyes { animation: none; }
+}

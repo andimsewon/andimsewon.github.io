@@ -142,7 +142,8 @@
     '.principle-list li',
     '.heritage-pair',
     '.heritage-figure--wide',
-    '.heritage-paths'
+    '.heritage-paths',
+    '.atio-band'
   ];
   var items = document.querySelectorAll(revealSelectors.join(','));
 
@@ -167,6 +168,31 @@
   }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
 
   for (var n = 0; n < items.length; n++) observer.observe(items[n]);
+})();
+
+// ATIO robot: one more wave when the robot or the ATIO site link is hovered,
+// or the link is focused. The wave plays to the end before it can repeat.
+(function () {
+  'use strict';
+
+  if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var bots = document.querySelectorAll('.atio-bot');
+
+  function bind(bot) {
+    var scope = bot.closest('.wk-tile, .atio-band') || bot.parentNode;
+    var links = scope.querySelectorAll('[data-atio-wave]');
+    var wave = function () { bot.classList.add('is-waving'); };
+    bot.addEventListener('mouseenter', wave);
+    for (var j = 0; j < links.length; j++) {
+      links[j].addEventListener('mouseenter', wave);
+      links[j].addEventListener('focus', wave);
+    }
+    bot.addEventListener('animationend', function (e) {
+      if (e.target.classList && e.target.classList.contains('ab-arm-in')) bot.classList.remove('is-waving');
+    });
+  }
+
+  for (var i = 0; i < bots.length; i++) bind(bots[i]);
 })();
 
 // Mobile nav toggle and Back-to-top
