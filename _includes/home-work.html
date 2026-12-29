@@ -1,0 +1,518 @@
+{%- comment -%}
+  Home "Selected Work": one tile per project, each with a line-drawn schematic
+  that plays in four steps once it scrolls into view (js/home.js).
+  Drawings are schematics, not measured output; the numbers beside them come
+  from the case studies. Measured results alone use the evidence colour.
+  Without JavaScript, or with reduced motion, every drawing shows its last step.
+  Scene markup: data-k="n" appears at step n, data-x="n" leaves at step n,
+  data-t="n" turns accent at step n, data-fire="n" starts a SMIL transient.
+  Param: lang ('en' | 'ko').
+{%- endcomment -%}
+{%- assign L = include.lang | default: 'en' -%}
+{%- if L == 'ko' -%}
+  {%- assign t_badge = '도식' -%}
+  {%- assign t_steps = '단계' -%}
+  {%- assign t_play = '그림 재생' -%}{%- assign t_pause = '그림 일시정지' -%}{%- assign t_replay = '그림 다시 보기' -%}
+  {%- assign t_case = '케이스 스터디 보기' -%}{%- assign t_newtab = ' (새 창)' -%}
+  {%- assign t_note = '그림은 각 시스템의 작동 방식을 나타낸 도식이며 측정 결과가 아닙니다.' -%}
+  {%- assign t_all = '모든 프로젝트 보기' -%}{%- assign t_all_url = '/ko/projects.html' -%}
+
+  {%- assign a_url = '/ko/atio-knowledge-base-project.html' -%}
+  {%- assign a_kicker = 'FAO · 2026–현재' -%}
+  {%- assign a_head = '태그가 맞아야 답도 맞습니다.' -%}
+  {%- assign a_line = '태그를 원문 기록과 대조하고 ATIO Bot 답변을 어떻게 검증할지 계획합니다.' -%}
+  {%- assign a_spec1 = '사용 지표에서 제거한 중복 조회, 기록된 조회의 34%' -%}
+  {%- assign a_spec2 = '지식 베이스에 담긴 혁신 기록' -%}
+  {%- assign a_tech = '메타데이터 QA · LLM 평가 · GA4' -%}
+  {%- assign a_s1 = '기록' -%}{%- assign a_s2 = '태그' -%}{%- assign a_s3 = '검수' -%}{%- assign a_s4 = '답변' -%}
+  {%- assign a_svg = '그림: 기록 하나와 거기서 뽑은 태그 세 개, 원문과 대조해 고친 잘못된 태그 하나, 인용 표시가 다시 기록으로 이어지는 답변.' -%}
+
+  {%- assign b_url = '/ko/metadata-qa-lab-project.html' -%}
+  {%- assign b_kicker = '개인 프로젝트 · 2026년 12월' -%}
+  {%- assign b_head = '실패한 출력도 분모에 남깁니다.' -%}
+  {%- assign b_line = 'AI 어시스턴트와 함께 만든 Python 평가기를 합성 기록 16건의 수기 출력으로 시험했습니다.' -%}
+  {%- assign b_cta = '평가 방법 보기' -%}
+  {%- assign b_s1 = '기록' -%}{%- assign b_s2 = '출력' -%}{%- assign b_s3 = '검사' -%}{%- assign b_s4 = '집계' -%}
+  {%- assign b_svg = '그림: 기록 16건과 그 출력(4건은 해석 실패), 출력마다 붙은 통과·실패 표시, 실패까지 모두 분모에 남긴 분수.' -%}
+
+  {%- assign c_url = '/ko/kg-rag-project.html' -%}
+  {%- assign c_kicker = '연구 · 2025–2026' -%}
+  {%- assign c_head = '단어가 아니라 관계를 따라갑니다.' -%}
+  {%- assign c_line = '근거 기반 질의응답을 위한 그래프 검색 파이프라인과 멀티홉 추론을 설계하고 구현했습니다.' -%}
+  {%- assign c_s1 = '질문' -%}{%- assign c_s2 = '1차 연결' -%}{%- assign c_s3 = '2차 연결' -%}{%- assign c_s4 = '답변' -%}
+  {%- assign c_svg = '그림: 질문이 지식그래프에 들어가 관계 두 개를 따라 노드를 건너고, 그 경로를 근거로 답에 닿습니다.' -%}
+
+  {%- assign d_url = '/ko/heritage-monitoring-project.html' -%}
+  {%- assign d_kicker = '컴퓨터 비전 · 2025' -%}
+  {%- assign d_head = '사진 속 손상을 정확한 부재에 연결합니다.' -%}
+  {%- assign d_line = 'Flutter 현장 앱, FastAPI 백엔드, PyTorch 탐지 파이프라인을 만들었습니다.' -%}
+  {%- assign d_spec1 = '공개 코드의 손상 클래스' -%}
+  {%- assign d_spec2 = '소프트웨어 저작권 등록' -%}
+  {%- assign d_s1 = '부재' -%}{%- assign d_s2 = '촬영' -%}{%- assign d_s3 = '후보' -%}{%- assign d_s4 = '기록' -%}
+  {%- assign d_svg = '그림: 목조 건물에서 보 하나를 고르고, 그 보를 가까이 찍은 사진의 갈램과 균열에 상자를 두른 뒤, 같은 핀으로 기록을 다시 그 보에 연결합니다.' -%}
+
+  {%- assign e_url = '/ko/waggle-net-project.html' -%}
+  {%- assign e_kicker = 'IoT 현장 연구 · 2025' -%}
+  {%- assign e_head = '벌통 안과 밖을 LoRa로 잇습니다.' -%}
+  {%- assign e_line = '국제 연구팀과 현장 시험과 데이터 수집을 맡았고, 프리프린트 저자 6명 중 제3저자입니다.' -%}
+  {%- assign e_v2 = '3.8초' -%}
+  {%- assign e_spec1 = '벌통 2개·노드 4개에서 60분 동안 받은 패킷' -%}
+  {%- assign e_spec2 = '기준 시험의 평균 지연' -%}
+  {%- assign e_src = 'arXiv 프리프린트에 보고된 팀 결과입니다.' -%}
+  {%- assign e_s1 = '측정' -%}{%- assign e_s2 = 'LoRa' -%}{%- assign e_s3 = 'MQTT' -%}{%- assign e_s4 = '앱' -%}
+  {%- assign e_svg = '그림: 안팎에 센서 노드가 달린 벌통 두 개, 게이트웨이로 가는 무선 패킷, 클라우드로 전달되는 메시지, 선 두 개가 그려지는 휴대폰 그래프.' -%}
+{%- else -%}
+  {%- assign t_badge = 'Schematic' -%}
+  {%- assign t_steps = 'Steps' -%}
+  {%- assign t_play = 'Play the drawing' -%}{%- assign t_pause = 'Pause the drawing' -%}{%- assign t_replay = 'Replay the drawing' -%}
+  {%- assign t_case = 'Read case study' -%}{%- assign t_newtab = ' (opens in a new tab)' -%}
+  {%- assign t_note = 'Drawings are schematics of how each system works, not measured output.' -%}
+  {%- assign t_all = 'View all projects' -%}{%- assign t_all_url = '/projects.html' -%}
+
+  {%- assign a_url = '/atio-knowledge-base-project.html' -%}
+  {%- assign a_kicker = 'FAO · 2026–present' -%}
+  {%- assign a_head = 'Fix the tag, fix the answer.' -%}
+  {%- assign a_line = 'I check tags against the source record and plan how ATIO Bot answers will be tested.' -%}
+  {%- assign a_spec1 = 'duplicate page views removed from usage figures, 34% of those recorded' -%}
+  {%- assign a_spec2 = 'innovation records in the knowledge base' -%}
+  {%- assign a_tech = 'Metadata QA · LLM evaluation · GA4' -%}
+  {%- assign a_s1 = 'Record' -%}{%- assign a_s2 = 'Tags' -%}{%- assign a_s3 = 'Check' -%}{%- assign a_s4 = 'Answer' -%}
+  {%- assign a_svg = 'Drawing: a record, three tags taken from it, one wrong tag corrected against the record, and an answer whose citation leads back to the record.' -%}
+
+  {%- assign b_url = '/metadata-qa-lab-project.html' -%}
+  {%- assign b_kicker = 'Independent · December 2026' -%}
+  {%- assign b_head = 'Failed outputs stay in the denominator.' -%}
+  {%- assign b_line = 'A Python evaluator I built with an AI assistant, tested on handwritten outputs for 16 synthetic records.' -%}
+  {%- assign b_cta = 'Explore the evaluator' -%}
+  {%- assign b_s1 = 'Records' -%}{%- assign b_s2 = 'Outputs' -%}{%- assign b_s3 = 'Checks' -%}{%- assign b_s4 = 'Count' -%}
+  {%- assign b_svg = 'Drawing: sixteen records, their outputs with four that fail to parse, a pass or fail mark on each, and a fraction whose denominator keeps every failure.' -%}
+
+  {%- assign c_url = '/kg-rag-project.html' -%}
+  {%- assign c_kicker = 'Research · 2025–2026' -%}
+  {%- assign c_head = 'Follow the relations, not just the words.' -%}
+  {%- assign c_line = 'I designed and built the graph retrieval pipeline and the multi-hop reasoning for grounded question answering.' -%}
+  {%- assign c_s1 = 'Question' -%}{%- assign c_s2 = 'Hop 1' -%}{%- assign c_s3 = 'Hop 2' -%}{%- assign c_s4 = 'Answer' -%}
+  {%- assign c_svg = 'Drawing: a question enters a knowledge graph, follows two relations from node to node, and reaches an answer backed by that path.' -%}
+
+  {%- assign d_url = '/heritage-monitoring-project.html' -%}
+  {%- assign d_kicker = 'Computer vision · 2025' -%}
+  {%- assign d_head = 'Damage, tied to the exact timber member.' -%}
+  {%- assign d_line = 'I built the Flutter field app, the FastAPI backend and the PyTorch detection pipeline.' -%}
+  {%- assign d_spec1 = 'damage classes in the public code' -%}
+  {%- assign d_spec2 = 'registered software copyright' -%}
+  {%- assign d_s1 = 'Member' -%}{%- assign d_s2 = 'Photo' -%}{%- assign d_s3 = 'Candidates' -%}{%- assign d_s4 = 'Record' -%}
+  {%- assign d_svg = 'Drawing: a tiled-roof timber hall with one beam selected, a close-up photo of that beam with boxes around a split and a crack, and matching pins that tie the record back to the beam.' -%}
+
+  {%- assign e_url = '/waggle-net-project.html' -%}
+  {%- assign e_kicker = 'IoT field research · 2025' -%}
+  {%- assign e_head = 'Inside and outside the hive, over LoRa.' -%}
+  {%- assign e_line = 'I ran field tests and collected data with an international team, and I am third of six authors on the preprint.' -%}
+  {%- assign e_v2 = '3.8 s' -%}
+  {%- assign e_spec1 = 'packets from four nodes on two hives in 60 minutes' -%}
+  {%- assign e_spec2 = 'mean latency in the baseline test' -%}
+  {%- assign e_src = 'Team-reported in the arXiv preprint.' -%}
+  {%- assign e_s1 = 'Sense' -%}{%- assign e_s2 = 'LoRa' -%}{%- assign e_s3 = 'MQTT' -%}{%- assign e_s4 = 'App' -%}
+  {%- assign e_svg = 'Drawing: two beehives with sensor nodes inside and outside, radio packets travelling to a gateway, messages passing to the cloud, and a phone chart drawing two lines.' -%}
+{%- endif -%}
+{%- capture toggle_attrs -%}type="button" class="wk-toggle" data-state="replay" data-play="{{ t_play }}" data-pause="{{ t_pause }}" data-replay="{{ t_replay }}" aria-label="{{ t_replay }}" hidden{%- endcapture -%}
+{%- capture chip -%}a4 4 0 0 1 4 4V{%- endcapture -%}
+<div class="wk-grid">
+
+  <article class="wk-tile wk-tile--wide" aria-labelledby="wk-a-title">
+    <div class="wk-visual" data-wk data-holds="1100,1300,1300,2300">
+      <div class="wk-stage wk-s1 wk-s2 wk-s3 wk-s4">
+        <span class="wk-badge" aria-hidden="true">{{ t_badge }}</span>
+        <svg class="wk-svg" viewBox="0 0 600 300" role="img" aria-label="{{ a_svg }}" focusable="false">
+          <path class="ln a-draw" data-k="1" pathLength="1" d="M44 60H186a4 4 0 0 1 4 4V236a4 4 0 0 1-4 4H44a4 4 0 0 1-4-4V64a4 4 0 0 1 4-4Z"/>
+          <path class="tx tx--strong a-draw" data-k="1" pathLength="1" style="--dl:240ms" d="M60 88H138"/>
+          <path class="tx a-draw" data-k="1" pathLength="1" style="--dl:320ms" d="M60 114H170"/>
+          <path class="tx a-draw" data-k="1" pathLength="1" style="--dl:380ms" d="M60 134H158"/>
+          <path class="tx a-draw" data-k="1" pathLength="1" style="--dl:440ms" d="M60 154H100"/>
+          <rect class="fl-a2 a-fade" data-k="3" style="--dl:520ms" x="105" y="145" width="58" height="18" rx="3"/>
+          <path class="tx a-draw" data-k="1" data-t="3" pathLength="1" style="--dl:480ms;--dlt:520ms" d="M112 154H156"/>
+          <path class="tx a-draw" data-k="1" pathLength="1" style="--dl:520ms" d="M164 154H170"/>
+          <path class="tx a-draw" data-k="1" pathLength="1" style="--dl:560ms" d="M60 174H146"/>
+          <path class="tx a-draw" data-k="1" pathLength="1" style="--dl:620ms" d="M60 194H164"/>
+          <path class="tx a-draw" data-k="1" pathLength="1" style="--dl:680ms" d="M60 214H124"/>
+
+          <path class="ln-m a-draw" data-k="2" pathLength="1" d="M190 96C214 96 226 92 250 92"/>
+          <path class="ln-m a-draw" data-k="2" pathLength="1" style="--dl:70ms" d="M190 150H250"/>
+          <path class="ln-m a-draw" data-k="2" pathLength="1" style="--dl:140ms" d="M190 204C214 204 226 208 250 208"/>
+          <g class="a-pop" data-k="2" data-x="3" style="--dl:240ms">
+            <path class="ln-m dash fl-bg" d="M254 77H354{{ chip }}103a4 4 0 0 1-4 4H254a4 4 0 0 1-4-4V81a4 4 0 0 1 4-4Z"/>
+            <path class="ln-m" d="M267 99C263.6 95.2 261.6 92 261.6 88.6a5.4 5.4 0 0 1 10.8 0C272.4 92 270.4 95.2 267 99Z"/>
+            <path class="tx" d="M282 92H310"/>
+            <path class="ln-m" d="M337.5 87.5l9 9m0-9-9 9"/>
+          </g>
+          <g class="a-pop" data-k="3" style="--dl:80ms">
+            <path class="ln-a fl-a" d="M254 77H354{{ chip }}103a4 4 0 0 1-4 4H254a4 4 0 0 1-4-4V81a4 4 0 0 1 4-4Z"/>
+            <path class="ln-a" d="M267 99C263.6 95.2 261.6 92 261.6 88.6a5.4 5.4 0 0 1 10.8 0C272.4 92 270.4 95.2 267 99Z"/>
+            <path class="tx tx--a" d="M282 92H322"/>
+            <path class="ln-a" d="M336 92.5l4.5 4.5 8-9"/>
+          </g>
+          <g class="a-pop" data-k="2" style="--dl:320ms">
+            <path class="ln fl-bg" d="M254 135H354{{ chip }}161a4 4 0 0 1-4 4H254a4 4 0 0 1-4-4V139a4 4 0 0 1 4-4Z"/>
+            <path class="ln" d="M267 143.5v13M261.4 146.8l11.2 6.4M261.4 153.2l11.2-6.4"/>
+            <path class="tx" d="M282 150H330"/>
+          </g>
+          <path class="ln-a a-pop" data-k="3" style="--dl:240ms" d="M336 150.5l4.5 4.5 8-9"/>
+          <g class="a-pop" data-k="2" style="--dl:400ms">
+            <path class="ln fl-bg" d="M254 193H354{{ chip }}219a4 4 0 0 1-4 4H254a4 4 0 0 1-4-4V197a4 4 0 0 1 4-4Z"/>
+            <path class="ln" d="M263.6 208a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M267 200.6v1.8m0 11.2v1.8m-7.4-7.4h1.8m11.2 0h1.8"/>
+            <path class="tx" d="M282 208H318"/>
+          </g>
+          <path class="ln-a a-pop" data-k="3" style="--dl:320ms" d="M336 208.5l4.5 4.5 8-9"/>
+          <path class="ln-a dash a-fade" data-k="3" style="--dl:380ms" d="M250 100C224 112 196 132 162 150"/>
+
+          <g class="a-pop" data-k="4">
+            <path class="ln fl-bg" d="M404 60H556a4 4 0 0 1 4 4V88a4 4 0 0 1-4 4H404a4 4 0 0 1-4-4V64a4 4 0 0 1 4-4Z"/>
+            <path class="ln-a" d="M411.5 75a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M421 79l4.5 4.5"/>
+            <path class="tx" d="M436 76H488M496 76H522"/>
+          </g>
+          <path class="ln-s dash a-fade" data-k="4" style="--dl:260ms" d="M400 84C384 86 372 90 358 92"/>
+          <circle class="wk-pkt" r="3.4" opacity="0">
+            <animateMotion data-fire="4" data-dl="260" dur="0.6s" begin="indefinite" fill="remove" path="M400 84C384 86 372 90 358 92"/>
+            <animate data-fire="4" data-dl="260" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="0.6s" begin="indefinite" fill="remove"/>
+          </circle>
+          <g class="a-pop" data-k="4" style="--dl:620ms">
+            <path class="ln fl-bg" d="M404 118H556a4 4 0 0 1 4 4V214a4 4 0 0 1-4 4H436L421 233L422 218H404a4 4 0 0 1-4-4V122a4 4 0 0 1 4-4Z"/>
+            <path class="tx" d="M418 142H540M418 162H546M418 182H492"/>
+            <path class="ln-a fl-a" d="M507 173H529a3 3 0 0 1 3 3V188a3 3 0 0 1-3 3H507a3 3 0 0 1-3-3V176a3 3 0 0 1 3-3Z"/>
+            <path class="ln-a" d="M515.6 179l3.4-2.2V187"/>
+          </g>
+          <path class="ln-a a-draw" data-k="4" pathLength="1" style="--dl:980ms;--dd:1100ms" d="M518 191C518 272 115 286 115 241"/>
+          <path class="ln-a glow a-fade" data-k="4" style="--dl:1900ms" d="M44 60H186a4 4 0 0 1 4 4V236a4 4 0 0 1-4 4H44a4 4 0 0 1-4-4V64a4 4 0 0 1 4-4Z"/>
+        </svg>
+      </div>
+      <div class="wk-foot">
+        <ol class="wk-steps" aria-label="{{ t_steps }}">
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">01</span><span class="wk-step-t">{{ a_s1 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">02</span><span class="wk-step-t">{{ a_s2 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">03</span><span class="wk-step-t">{{ a_s3 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">04</span><span class="wk-step-t">{{ a_s4 }}</span></li>
+        </ol>
+        <button {{ toggle_attrs }} aria-describedby="wk-a-title"></button>
+      </div>
+    </div>
+    <div class="wk-text">
+      <p class="wk-kicker">{{ a_kicker }}</p>
+      <h3 id="wk-a-title" class="wk-name">ATIO Knowledge Base</h3>
+      <p class="wk-head">{{ a_head }}</p>
+      <p class="wk-line">{{ a_line }}</p>
+      <dl class="wk-specs">
+        <div class="wk-spec wk-spec--measured"><dt>{{ a_spec1 }}</dt><dd>59,501</dd></div>
+        <div class="wk-spec"><dt>{{ a_spec2 }}</dt><dd>6,000+</dd></div>
+      </dl>
+      <p class="wk-tech">{{ a_tech }}</p>
+      <div class="work-links"><a href="{{ a_url }}">{{ t_case }} <span aria-hidden="true">→</span></a></div>
+    </div>
+  </article>
+
+  <article class="wk-tile" aria-labelledby="wk-b-title">
+    <div class="wk-visual" data-wk data-holds="1100,1300,1200,2000">
+      <div class="wk-stage wk-s1 wk-s2 wk-s3 wk-s4">
+        <span class="wk-badge" aria-hidden="true">{{ t_badge }}</span>
+        <svg class="wk-svg" viewBox="0 0 600 300" role="img" aria-label="{{ b_svg }}" focusable="false">
+          <defs>
+            <linearGradient id="wk-scan-grad" class="wk-scan-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-opacity="0"/><stop offset="1" stop-opacity="0.3"/></linearGradient>
+          </defs>
+          {%- assign fails = '2,4,11,13' | split: ',' -%}
+          {%- assign wrong = '6,15' | split: ',' -%}
+          {%- for r in (0..3) -%}{%- for c in (0..3) -%}
+          {%- assign x = c | times: 38 | plus: 44 -%}{%- assign y = r | times: 38 | plus: 72 -%}
+          {%- assign i = r | times: 4 | plus: c -%}{%- assign si = i | append: '' -%}
+          {%- assign dl1 = i | times: 32 -%}{%- assign dl2 = i | times: 38 | plus: 120 -%}{%- assign dl3 = i | times: 34 -%}
+          <g>
+            <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:{{ dl1 }}ms;--dd:600ms" d="M{{ x | plus: 3 }} {{ y }}H{{ x | plus: 27 }}a3 3 0 0 1 3 3V{{ y | plus: 27 }}a3 3 0 0 1-3 3H{{ x | plus: 3 }}a3 3 0 0 1-3-3V{{ y | plus: 3 }}a3 3 0 0 1 3-3Z"/>
+            <path class="tx tx--thin a-draw" data-k="1" data-x="3" pathLength="1" style="--dl:{{ dl1 | plus: 200 }}ms;--dd:500ms" d="M{{ x | plus: 7 }} {{ y | plus: 11 }}H{{ x | plus: 23 }}M{{ x | plus: 7 }} {{ y | plus: 19 }}H{{ x | plus: 18 }}"/>
+            {%- if fails contains si %}
+            <path class="ln-m dash fl-bg a-fade" data-k="2" style="--dl:{{ dl2 }}ms" d="M{{ x | plus: 3 }} {{ y }}H{{ x | plus: 27 }}a3 3 0 0 1 3 3V{{ y | plus: 27 }}a3 3 0 0 1-3 3H{{ x | plus: 3 }}a3 3 0 0 1-3-3V{{ y | plus: 3 }}a3 3 0 0 1 3-3Z"/>
+            <path class="ln-m a-pop" data-k="3" style="--dl:{{ dl3 }}ms" d="M{{ x | plus: 10 }} {{ y | plus: 10 }}l10 10m0-10-10 10"/>
+            {%- else %}
+            <rect class="fl-s a-fade" data-k="2" style="--dl:{{ dl2 }}ms" x="{{ x | plus: 1 }}" y="{{ y | plus: 1 }}" width="28" height="28" rx="2.5"/>
+            {%- if wrong contains si %}
+            <path class="ln-m a-pop" data-k="3" style="--dl:{{ dl3 }}ms" d="M{{ x | plus: 10 }} {{ y | plus: 10 }}l10 10m0-10-10 10"/>
+            {%- else %}
+            <path class="ln-a a-pop" data-k="3" style="--dl:{{ dl3 }}ms" d="M{{ x | plus: 8.5 }} {{ y | plus: 15.5 }}l4.5 4.5 8.5-9"/>
+            {%- endif %}
+            {%- endif %}
+          </g>
+          {%- endfor -%}{%- endfor %}
+          <g class="wk-scan" opacity="0">
+            <rect x="-46" y="62" width="46" height="166" fill="url(#wk-scan-grad)"/>
+            <rect class="wk-scan-line" x="-1" y="62" width="1.6" height="166"/>
+            <animateTransform data-fire="2" attributeName="transform" type="translate" from="34 0" to="206 0" dur="1.05s" begin="indefinite" fill="remove"/>
+            <animate data-fire="2" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.05s" begin="indefinite" fill="remove"/>
+          </g>
+
+          <path class="ln-m a-draw" data-k="4" pathLength="1" style="--dd:600ms" d="M206 150H276M269 143.5l7 6.5-7 6.5"/>
+          <path class="ln a-draw" data-k="4" pathLength="1" style="--dl:420ms;--dd:700ms" d="M298 150H566"/>
+          {%- for j in (0..15) -%}
+          {%- assign sx = j | times: 16 | plus: 304 -%}{%- assign sdl = j | times: 40 | plus: 200 -%}
+          {%- if j < 10 %}
+          <rect class="ln-a fl-a2 a-pop" data-k="4" style="--dl:{{ sdl }}ms" x="{{ sx }}" y="166" width="12" height="24" rx="2"/>
+          {%- elsif j < 12 %}
+          <rect class="ln-m a-pop" data-k="4" style="--dl:{{ sdl }}ms" x="{{ sx }}" y="166" width="12" height="24" rx="2"/>
+          {%- else %}
+          <rect class="ln-m dash a-pop" data-k="4" style="--dl:{{ sdl }}ms" x="{{ sx }}" y="166" width="12" height="24" rx="2"/>
+          {%- endif -%}
+          {%- endfor -%}
+          {%- for j in (0..9) -%}
+          {%- assign sx = j | times: 16 | plus: 304 -%}{%- assign sdl = j | times: 40 | plus: 940 -%}
+          <rect class="ln-a fl-a2 a-pop" data-k="4" style="--dl:{{ sdl }}ms" x="{{ sx }}" y="110" width="12" height="24" rx="2"/>
+          {%- endfor %}
+        </svg>
+      </div>
+      <div class="wk-foot">
+        <ol class="wk-steps" aria-label="{{ t_steps }}">
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">01</span><span class="wk-step-t">{{ b_s1 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">02</span><span class="wk-step-t">{{ b_s2 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">03</span><span class="wk-step-t">{{ b_s3 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">04</span><span class="wk-step-t">{{ b_s4 }}</span></li>
+        </ol>
+        <button {{ toggle_attrs }} aria-describedby="wk-b-title"></button>
+      </div>
+    </div>
+    <div class="wk-text">
+      <p class="wk-kicker">{{ b_kicker }}</p>
+      <h3 id="wk-b-title" class="wk-name">Metadata QA Lab</h3>
+      <p class="wk-head">{{ b_head }}</p>
+      <p class="wk-line">{{ b_line }}</p>
+      <p class="wk-tech">Python · JSON Schema</p>
+      <div class="work-links"><a href="{{ b_url }}">{{ b_cta }} <span aria-hidden="true">→</span></a><a href="https://github.com/andimsewon/metadata-qa-lab" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">{{ t_newtab }}</span></a></div>
+    </div>
+  </article>
+
+  <article class="wk-tile" aria-labelledby="wk-c-title">
+    <div class="wk-visual" data-wk data-holds="1100,1500,1100,1900">
+      <div class="wk-stage wk-s1 wk-s2 wk-s3 wk-s4">
+        <span class="wk-badge" aria-hidden="true">{{ t_badge }}</span>
+        <svg class="wk-svg" viewBox="0 0 600 300" role="img" aria-label="{{ c_svg }}" focusable="false">
+          <g class="wk-dim">
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dd:600ms" d="M60 150L170 80"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:40ms;--dd:600ms" d="M60 150L180 152"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:80ms;--dd:600ms" d="M60 150L166 224"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:160ms;--dd:600ms" d="M170 80L296 58M170 80L304 130"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:200ms;--dd:600ms" d="M180 152L304 130M180 152L292 214"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:240ms;--dd:600ms" d="M166 224L292 214"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:320ms;--dd:600ms" d="M296 58L420 92M304 130L420 92"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:360ms;--dd:600ms" d="M304 130L430 180M292 214L430 180"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:400ms;--dd:600ms" d="M292 214L406 252M406 252L430 180"/>
+            <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:480ms;--dd:600ms" d="M420 92L540 150M430 180L540 150"/>
+            <circle class="wk-node a-pop" data-k="1" style="--dl:200ms" cx="170" cy="80" r="8"/>
+            <circle class="wk-node a-pop" data-k="1" style="--dl:260ms" cx="166" cy="224" r="8"/>
+            <circle class="wk-node a-pop" data-k="1" style="--dl:340ms" cx="296" cy="58" r="8"/>
+            <circle class="wk-node a-pop" data-k="1" style="--dl:400ms" cx="292" cy="214" r="8"/>
+            <circle class="wk-node a-pop" data-k="1" style="--dl:480ms" cx="420" cy="92" r="8"/>
+            <circle class="wk-node a-pop" data-k="1" style="--dl:540ms" cx="406" cy="252" r="8"/>
+          </g>
+          <path class="ln-a a-draw" data-k="2" pathLength="1" style="--dd:520ms" d="M60 150L180 152"/>
+          <path class="ln-a a-draw" data-k="2" pathLength="1" style="--dl:560ms;--dd:560ms" d="M180 152L304 130"/>
+          <path class="ln-a a-draw" data-k="3" pathLength="1" style="--dd:600ms" d="M304 130L430 180"/>
+          <path class="ln-a a-draw" data-k="4" pathLength="1" style="--dd:560ms" d="M430 180L540 150"/>
+          <circle class="wk-node a-pop" data-k="1" data-t="2" style="--dl:300ms;--dlt:470ms" cx="180" cy="152" r="8"/>
+          <circle class="wk-node a-pop" data-k="1" data-t="2" style="--dl:440ms;--dlt:1080ms" cx="304" cy="130" r="8"/>
+          <circle class="wk-node a-pop" data-k="1" data-t="3" style="--dl:520ms;--dlt:560ms" cx="430" cy="180" r="8"/>
+          <circle class="wk-pkt" r="3.6" opacity="0">
+            <animateMotion data-fire="2" dur="1.1s" begin="indefinite" fill="remove" path="M60 150L180 152L304 130"/>
+            <animate data-fire="2" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="1.1s" begin="indefinite" fill="remove"/>
+          </circle>
+          <circle class="wk-pkt" r="3.6" opacity="0">
+            <animateMotion data-fire="3" dur="0.6s" begin="indefinite" fill="remove" path="M304 130L430 180"/>
+            <animate data-fire="3" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="0.6s" begin="indefinite" fill="remove"/>
+          </circle>
+          <circle class="wk-pkt" r="3.6" opacity="0">
+            <animateMotion data-fire="4" dur="0.55s" begin="indefinite" fill="remove" path="M430 180L540 150"/>
+            <animate data-fire="4" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="0.55s" begin="indefinite" fill="remove"/>
+          </circle>
+          <g class="a-pop" data-k="1">
+            <circle class="wk-node wk-node--q" cx="60" cy="150" r="18"/>
+            <text class="wk-glyph" x="60" y="151" text-anchor="middle" dominant-baseline="central">?</text>
+          </g>
+          <g class="a-pop" data-k="4" style="--dl:460ms">
+            <circle class="wk-node wk-node--a" cx="540" cy="150" r="18"/>
+            <path class="ln-a" d="M531.5 150.5l6 6 11-12"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wk-foot">
+        <ol class="wk-steps" aria-label="{{ t_steps }}">
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">01</span><span class="wk-step-t">{{ c_s1 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">02</span><span class="wk-step-t">{{ c_s2 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">03</span><span class="wk-step-t">{{ c_s3 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">04</span><span class="wk-step-t">{{ c_s4 }}</span></li>
+        </ol>
+        <button {{ toggle_attrs }} aria-describedby="wk-c-title"></button>
+      </div>
+    </div>
+    <div class="wk-text">
+      <p class="wk-kicker">{{ c_kicker }}</p>
+      <h3 id="wk-c-title" class="wk-name">KG-RAG</h3>
+      <p class="wk-head">{{ c_head }}</p>
+      <p class="wk-line">{{ c_line }}</p>
+      <p class="wk-tech">PyTorch · LangChain</p>
+      <div class="work-links"><a href="{{ c_url }}">{{ t_case }} <span aria-hidden="true">→</span></a></div>
+    </div>
+  </article>
+
+  <article class="wk-tile" aria-labelledby="wk-d-title">
+    <div class="wk-visual" data-wk data-holds="1800,1300,1300,1900">
+      <div class="wk-stage wk-s1 wk-s2 wk-s3 wk-s4">
+        <span class="wk-badge" aria-hidden="true">{{ t_badge }}</span>
+        <svg class="wk-svg" viewBox="0 0 600 300" role="img" aria-label="{{ d_svg }}" focusable="false">
+          {%- comment -%} A three-bay timber hall, built from the stone platform up: columns, beam, bracket band, then the hip-and-gable tiled roof. {%- endcomment %}
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dd:700ms" d="M54 222H276V238H54ZM138 238V246H192V238"/>
+          <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:100ms;--dd:600ms" d="M54 230H276"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:160ms;--dd:500ms" d="M73 222L75 218.5H85L87 222M130 222L132 218.5H142L144 222M186 222L188 218.5H198L200 222M243 222L245 218.5H255L257 222"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:220ms;--dd:700ms" d="M77 138H83V219H77ZM134 138H140V219H134ZM190 138H196V219H190ZM247 138H253V219H247Z"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:380ms;--dd:700ms" d="M62 126H268V138H62Z"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:460ms;--dd:700ms" d="M58 118H272V126H58Z"/>
+          <path class="ln-m a-fade" data-k="1" style="--dl:620ms" d="M63 118V126M75 118V126M87 118V126M99 118V126M111 118V126M123 118V126M135 118V126M147 118V126M159 118V126M171 118V126M183 118V126M195 118V126M207 118V126M219 118V126M231 118V126M243 118V126M255 118V126M267 118V126"/>
+          <path class="fl-s a-fade" data-k="1" style="--dl:600ms" d="M124 56H206L212 68C224 84 248 95 290 98C230 112 100 112 40 98C82 95 106 84 118 68Z"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:540ms;--dd:800ms" d="M124 56L118 68C106 84 82 95 40 98Q35.5 98.4 32 94M206 56L212 68C224 84 248 95 290 98Q294.5 98.4 298 94M118 68H212"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:660ms;--dd:700ms" d="M40 98C100 112 230 112 290 98"/>
+          <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dl:720ms;--dd:700ms" d="M46 103.5C104 117 226 117 284 103.5"/>
+          <path class="ln-m a-fade" data-k="1" style="--dl:920ms" d="M61 100.4V95.4M69 101.6V96.6M77 102.5V97.5M85 103.4V98.4M93 104.1V99.1M101 104.8V99.8M109 105.3V100.3M117 105.8V100.8M125 106.2V101.2M133 106.5V101.5M141 106.7V101.7M149 106.9V101.9M157 107V102M165 107V102M173 107V102M181 106.9V101.9M189 106.7V101.7M197 106.5V101.5M205 106.2V101.2M213 105.8V100.8M221 105.3V100.3M229 104.8V99.8M237 104.1V99.1M245 103.4V98.4M253 102.5V97.5M261 101.6V96.6M269 100.4V95.4"/>
+          <path class="ln ln--bold a-draw" data-k="1" pathLength="1" style="--dl:820ms;--dd:520ms" d="M114 51.5C118 54.5 121 56 128 56H202C209 56 212 54.5 216 51.5"/>
+          <path class="ln-m a-fade" data-k="1" style="--dl:960ms" d="M146 146H184V219M146 146V219M165 146V219M146 160H184M146 205H184M96 152H120V176H96ZM104 152V176M112 152V176M210 152H234V176H210ZM218 152V176M226 152V176"/>
+          <rect class="ln-a fl-a2 a-fade" data-k="1" style="--dl:1300ms" x="140" y="126" width="50" height="12"/>
+
+          <path class="ln-s a-fade" data-k="2" d="M132 128V119H141M189 119H198V128M198 136V145H189M141 145H132V136"/>
+          <g class="a-zoom" data-k="2" style="--dl:240ms">
+            <path class="ln fl-bg" d="M336 62H564a4 4 0 0 1 4 4V234a4 4 0 0 1-4 4H336a4 4 0 0 1-4-4V66a4 4 0 0 1 4-4Z"/>
+            <rect class="fl-s" x="348" y="112" width="208" height="76"/>
+            <path class="ln" d="M348 112H556V188H348Z"/>
+            <path class="ln-m" d="M348 126C400 122 460 130 556 125M348 146C380 149 412 150 432 148M456 147C484 145 520 148 556 147M348 168C396 164 470 172 556 167M432 148a12 5.5 0 1 0 24 0a12 5.5 0 1 0-24 0"/>
+          </g>
+          <path class="ln ln--bold a-draw" data-k="3" pathLength="1" style="--dd:700ms" d="M366 136L392 134.6L420 137L452 134.2L484 136.6L506 135"/>
+          <path class="ln a-draw" data-k="3" pathLength="1" style="--dl:160ms;--dd:600ms" d="M524 120L530 134L523 147L531 161L525 176"/>
+          <rect class="wk-box a-pop" data-k="3" style="--dl:520ms" x="358" y="126" width="156" height="20" rx="2"/>
+          <rect class="wk-box a-pop" data-k="3" style="--dl:660ms" x="514" y="114" width="24" height="68" rx="2"/>
+          <rect class="wk-box wk-box--low a-pop" data-k="3" data-x="4" style="--dl:800ms" x="418" y="158" width="46" height="20" rx="2"/>
+
+          <g class="a-drop" data-k="4" style="--dl:260ms">
+            <path class="ln-a fl-bg" d="M165 125C161 120 158.5 116.5 158.5 112.5a6.5 6.5 0 0 1 13 0C171.5 116.5 169 120 165 125Z"/>
+            <circle class="wk-dot" cx="165" cy="112.5" r="2.1"/>
+          </g>
+          <g class="a-drop" data-k="4" style="--dl:620ms">
+            <path class="ln-a fl-bg" d="M348 84C344.4 79.6 342.4 76.4 342.4 72.8a5.6 5.6 0 0 1 11.2 0C353.6 76.4 351.6 79.6 348 84Z"/>
+            <circle class="wk-dot" cx="348" cy="72.8" r="1.9"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wk-foot">
+        <ol class="wk-steps" aria-label="{{ t_steps }}">
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">01</span><span class="wk-step-t">{{ d_s1 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">02</span><span class="wk-step-t">{{ d_s2 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">03</span><span class="wk-step-t">{{ d_s3 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">04</span><span class="wk-step-t">{{ d_s4 }}</span></li>
+        </ol>
+        <button {{ toggle_attrs }} aria-describedby="wk-d-title"></button>
+      </div>
+    </div>
+    <div class="wk-text">
+      <p class="wk-kicker">{{ d_kicker }}</p>
+      <h3 id="wk-d-title" class="wk-name">Heritage Damage Detection</h3>
+      <p class="wk-head">{{ d_head }}</p>
+      <p class="wk-line">{{ d_line }}</p>
+      <dl class="wk-specs">
+        <div class="wk-spec"><dt>{{ d_spec1 }}</dt><dd>4</dd></div>
+        <div class="wk-spec"><dt>{{ d_spec2 }}</dt><dd>©</dd></div>
+      </dl>
+      <p class="wk-tech">Flutter · FastAPI · PyTorch · Firebase</p>
+      <div class="work-links"><a href="{{ d_url }}">{{ t_case }} <span aria-hidden="true">→</span></a><a href="https://github.com/andimsewon/heritage_services_app" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">{{ t_newtab }}</span></a></div>
+    </div>
+  </article>
+
+  <article class="wk-tile" aria-labelledby="wk-e-title">
+    <div class="wk-visual" data-wk data-holds="1200,1500,1200,1900">
+      <div class="wk-stage wk-s1 wk-s2 wk-s3 wk-s4">
+        <span class="wk-badge" aria-hidden="true">{{ t_badge }}</span>
+        <svg class="wk-svg" viewBox="0 0 600 300" role="img" aria-label="{{ e_svg }}" focusable="false">
+          <path class="ln-m a-draw" data-k="1" pathLength="1" style="--dd:700ms" d="M24 222H220"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:80ms" d="M30 122H98V131H30ZM34 131H94V205H34ZM34 168H94M54 199H74M40 205V222M88 205V222"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:180ms" d="M120 122H188V131H120ZM124 131H184V205H124ZM124 168H184M144 199H164M130 205V222M178 205V222"/>
+          <path class="ln a-draw" data-k="1" pathLength="1" style="--dl:300ms;--dd:600ms" d="M108 222V180M108 168V160M198 222V180M198 168V160"/>
+          <rect class="ln-a fl-a2 a-pop" data-k="1" style="--dl:620ms" x="58" y="142" width="12" height="12" rx="2"/>
+          <rect class="ln-a fl-a2 a-pop" data-k="1" style="--dl:700ms" x="102" y="168" width="12" height="12" rx="2"/>
+          <rect class="ln-a fl-a2 a-pop" data-k="1" style="--dl:780ms" x="148" y="142" width="12" height="12" rx="2"/>
+          <rect class="ln-a fl-a2 a-pop" data-k="1" style="--dl:860ms" x="192" y="168" width="12" height="12" rx="2"/>
+
+          <g class="a-pop" data-k="2">
+            <path class="ln" d="M300 222V168M286 140H314V168H286ZM300 140V124"/>
+            <path class="ln-m" d="M293 118.5a9.5 9.5 0 0 1 14 0M288.5 112a16 16 0 0 1 23 0"/>
+          </g>
+          <path class="ln-m dash a-fade" data-k="2" style="--dl:120ms" d="M64 140C84 66 236 60 296 124"/>
+          <path class="ln-m dash a-fade" data-k="2" style="--dl:180ms" d="M108 158C136 88 240 84 296 126"/>
+          <path class="ln-m dash a-fade" data-k="2" style="--dl:240ms" d="M154 140C176 84 258 82 297 125"/>
+          <path class="ln-m dash a-fade" data-k="2" style="--dl:300ms" d="M198 158C218 108 264 102 298 128"/>
+          <circle class="wk-pkt" r="3.4" opacity="0">
+            <animateMotion data-fire="2" data-dl="200" dur="0.9s" begin="indefinite" fill="remove" path="M64 140C84 66 236 60 296 124"/>
+            <animate data-fire="2" data-dl="200" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="0.9s" begin="indefinite" fill="remove"/>
+          </circle>
+          <circle class="wk-pkt" r="3.4" opacity="0">
+            <animateMotion data-fire="2" data-dl="380" dur="0.85s" begin="indefinite" fill="remove" path="M108 158C136 88 240 84 296 126"/>
+            <animate data-fire="2" data-dl="380" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="0.85s" begin="indefinite" fill="remove"/>
+          </circle>
+          <circle class="wk-pkt" r="3.4" opacity="0">
+            <animateMotion data-fire="2" data-dl="560" dur="0.75s" begin="indefinite" fill="remove" path="M154 140C176 84 258 82 297 125"/>
+            <animate data-fire="2" data-dl="560" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="0.75s" begin="indefinite" fill="remove"/>
+          </circle>
+          <circle class="wk-pkt" r="3.4" opacity="0">
+            <animateMotion data-fire="2" data-dl="740" dur="0.65s" begin="indefinite" fill="remove" path="M198 158C218 108 264 102 298 128"/>
+            <animate data-fire="2" data-dl="740" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="0.65s" begin="indefinite" fill="remove"/>
+          </circle>
+
+          <path class="ln a-pop" data-k="3" d="M400 120a12 12 0 0 1 3-23.6a17 17 0 0 1 32.6-5.6a13 13 0 0 1 14.4 15.2a9.4 9.4 0 0 1-2 14H400Z"/>
+          <path class="ln-m dash a-fade" data-k="3" style="--dl:200ms" d="M314 154C352 154 372 140 402 121"/>
+          <circle class="wk-pkt" r="3.4" opacity="0">
+            <animateMotion data-fire="3" data-dl="260" dur="0.6s" begin="indefinite" fill="remove" path="M314 154C352 154 372 140 402 121"/>
+            <animate data-fire="3" data-dl="260" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="0.6s" begin="indefinite" fill="remove"/>
+          </circle>
+          <circle class="wk-pkt" r="3.4" opacity="0">
+            <animateMotion data-fire="3" data-dl="560" dur="0.6s" begin="indefinite" fill="remove" path="M314 154C352 154 372 140 402 121"/>
+            <animate data-fire="3" data-dl="560" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="0.6s" begin="indefinite" fill="remove"/>
+          </circle>
+
+          <g class="a-pop" data-k="4">
+            <path class="ln fl-bg" d="M488 128H540a6 6 0 0 1 6 6V236a6 6 0 0 1-6 6H488a6 6 0 0 1-6-6V134a6 6 0 0 1 6-6Z"/>
+            <path class="ln-m" d="M505 136H523M490 222H538"/>
+          </g>
+          <path class="ln-m dash a-fade" data-k="4" style="--dl:120ms" d="M450 118C470 118 486 122 500 128"/>
+          <circle class="wk-pkt" r="3.4" opacity="0">
+            <animateMotion data-fire="4" data-dl="160" dur="0.5s" begin="indefinite" fill="remove" path="M450 118C470 118 486 122 500 128"/>
+            <animate data-fire="4" data-dl="160" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="0.5s" begin="indefinite" fill="remove"/>
+          </circle>
+          <path class="ln-a a-draw" data-k="4" pathLength="1" style="--dl:520ms;--dd:900ms" d="M490 200L498 192L506 196L514 182L522 186L534 172"/>
+          <path class="ln-s a-draw" data-k="4" pathLength="1" style="--dl:700ms;--dd:900ms" d="M490 212L498 208L506 212L514 204L522 207L534 200"/>
+        </svg>
+      </div>
+      <div class="wk-foot">
+        <ol class="wk-steps" aria-label="{{ t_steps }}">
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">01</span><span class="wk-step-t">{{ e_s1 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">02</span><span class="wk-step-t">{{ e_s2 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">03</span><span class="wk-step-t">{{ e_s3 }}</span></li>
+          <li class="wk-step is-done"><span class="wk-bar" aria-hidden="true"></span><span class="wk-step-n" aria-hidden="true">04</span><span class="wk-step-t">{{ e_s4 }}</span></li>
+        </ol>
+        <button {{ toggle_attrs }} aria-describedby="wk-e-title"></button>
+      </div>
+    </div>
+    <div class="wk-text">
+      <p class="wk-kicker">{{ e_kicker }}</p>
+      <h3 id="wk-e-title" class="wk-name">WaggleNet</h3>
+      <p class="wk-head">{{ e_head }}</p>
+      <p class="wk-line">{{ e_line }}</p>
+      <dl class="wk-specs">
+        <div class="wk-spec wk-spec--measured"><dt>{{ e_spec1 }}</dt><dd>80/80</dd></div>
+        <div class="wk-spec wk-spec--measured"><dt>{{ e_spec2 }}</dt><dd>{{ e_v2 }}</dd></div>
+      </dl>
+      <p class="wk-src">{{ e_src }}</p>
+      <p class="wk-tech">ESP32 · LoRa · MQTT · Flutter</p>
+      <div class="work-links"><a href="{{ e_url }}">{{ t_case }} <span aria-hidden="true">→</span></a><a href="https://arxiv.org/abs/2512.07408" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span><span class="sr-only">{{ t_newtab }}</span></a></div>
+    </div>
+  </article>
+</div>
+<div class="wk-after">
+  <p class="wk-note">{{ t_note }}</p>
+  <p class="section-more"><a href="{{ t_all_url }}">{{ t_all }} <span aria-hidden="true">→</span></a></p>
+</div>

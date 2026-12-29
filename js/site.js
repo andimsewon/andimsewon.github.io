@@ -121,7 +121,7 @@
     '.section-intro',
     '.career-item',
     '.capability-grid article',
-    '.featured-work',
+    '.wk-tile',
     '.research-item',
     '.education-grid article',
     '.project-card',

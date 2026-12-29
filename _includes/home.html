@@ -37,8 +37,8 @@
         <div class="hero-identity">
           <p class="hero-eyebrow">{% if is_ko %}응용 AI · 지식 시스템{% else %}APPLIED AI · KNOWLEDGE SYSTEMS{% endif %}</p>
           <h1 id="hero-title" class="hero-name">{% if is_ko %}김세원{% else %}Sewon Kim{% endif %}</h1>
-          <p class="hero-identity-line">{% if is_ko %}신뢰할 수 있는 지식 시스템을 만드는 AI 엔지니어입니다.{% else %}AI engineer working on reliable knowledge systems.{% endif %}</p>
-          <p class="hero-tagline">{% if is_ko %}국가유산 조사부터 농업 현장, 지식 검색까지 연구실 밖에서 쓰일 AI를 설계하고 구현합니다. 가장 중요하게 여기는 것은 AI의 답이 어디에서 왔는지 사람이 직접 확인할 수 있느냐입니다.{% else %}I build AI that has to work outside the lab, from heritage surveys to farm fields and knowledge search. What I care about most is whether people can see where an answer came from.{% endif %}</p>
+          <p class="hero-identity-line">{% if is_ko %}신뢰할 수 있는 지식 시스템을 만드는 AI 엔지니어입니다.{% else %}AI engineer focused on reliable knowledge systems.{% endif %}</p>
+          <p class="hero-tagline">{% if is_ko %}국가유산 조사부터 농업 현장, 지식 검색까지 연구실 밖에서 쓰일 AI를 설계하고 구현합니다. 가장 중요하게 여기는 것은 AI의 답이 어디에서 왔는지 사람이 직접 확인할 수 있느냐입니다.{% else %}I build AI that works outside the lab, from heritage sites to farm fields. Above&nbsp;all, I want people to see where each answer comes from.{% endif %}</p>
           <p class="hero-now">
             <span class="hero-now-label">{% if is_ko %}지금{% else %}Now{% endif %}</span>
             <span class="hero-now-text" data-ticker="{% if is_ko %}모델 로그부터 읽고 프롬프트 고치기|빈 필드도 정답으로 채점하기|분류체계 기반 검색 설계하기|실패한 출력도 분모에 남기기{% else %}reading model logs before rewriting prompts|scoring an empty field as a valid answer|planning taxonomy-aware retrieval|keeping failed outputs in the denominator{% endif %}">{% if is_ko %}모델 로그부터 읽고 프롬프트 고치기{% else %}reading model logs before rewriting prompts{% endif %}</span><span class="hero-now-caret" aria-hidden="true"></span>
@@ -82,6 +82,22 @@
         </aside>
       </div>
 
+      {%- comment -%} Easter egg: a line-drawn F1 car parked on the hero's blue line. js/home.js reveals it and runs the start lights and a lap. {%- endcomment %}
+      <div class="f1" data-f1 hidden>
+        <span class="f1-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="f1-car" aria-label="{% if is_ko %}F1 자동차 출발시키기{% else %}Start the F1 car{% endif %}">
+          <svg viewBox="0 0 64 21" aria-hidden="true" focusable="false">
+            <g class="f1-streaks"><path d="M-13 8.6H-3.5M-17 12.8H-5.5M-11 17H-2.5"/></g>
+            <path d="M2.8 3.2H12.2M3.2 5.6H11.6M3.8 3.2V10.6M9.8 5.6 11.4 9.8"/>
+            <path d="M6.6 12.2 12.2 10 19.6 9.2 22.2 5.4H26.6L29.2 8.2H36.6L56.4 13.5C58.8 14.1 60.4 14.8 60.8 15.8V16.4H55"/>
+            <path d="M29.8 8.2C31.6 5.3 34.9 5.2 36.8 7.8"/>
+            <path d="M6.6 12.2 7.8 17H10M46.8 18.4H20.2"/>
+            <path d="M54.6 19.6H63.4V16.4"/>
+            <path class="f1-wheel" d="M15 11a5 5 0 1 1 0 10a5 5 0 1 1 0-10Z"/>
+            <path class="f1-wheel" d="M50.6 12.2a4.4 4.4 0 1 1 0 8.8a4.4 4.4 0 1 1 0-8.8Z"/>
+          </svg>
+        </button>
+      </div>
       <div class="evidence-strip" aria-label="{% if is_ko %}주요 성과{% else %}Available evidence{% endif %}">
         <a class="evidence-item" href="{% if is_ko %}/ko/heritage-monitoring-project.html{% else %}/heritage-monitoring-project.html{% endif %}">
           <span class="evidence-label">{% if is_ko %}지식재산{% else %}Intellectual Property{% endif %}</span>
@@ -100,10 +116,23 @@
     </div>
   </section>
 
+  <section id="selected-work" class="home-section" aria-labelledby="selected-work-title">
+    <div class="home-shell">
+      <div class="section-intro">
+        <p class="section-kicker"><span class="section-kicker-index">[01]</span> {% if is_ko %}프로젝트{% else %}Work{% endif %}</p>
+        <div>
+          <h2 id="selected-work-title" class="home-section-title">{% if is_ko %}주요 프로젝트{% else %}Selected Work{% endif %}</h2>
+          <p>{% if is_ko %}각 그림은 시스템이 하는 일을 보여 줍니다. 근거는 케이스 스터디에 정리했습니다.{% else %}Each drawing shows what the system does. The case studies hold the evidence.{% endif %}</p>
+        </div>
+      </div>
+      {% include home-work.html lang=include.lang %}
+    </div>
+  </section>
+
   <section id="map" class="home-section nmap-section" aria-labelledby="map-title">
     <div class="home-shell">
       <div class="section-intro">
-        <p class="section-kicker"><span class="section-kicker-index">[00]</span> {% if is_ko %}한눈에{% else %}At a glance{% endif %}</p>
+        <p class="section-kicker"><span class="section-kicker-index">[02]</span> {% if is_ko %}한눈에{% else %}At a glance{% endif %}</p>
         <div>
           <h2 id="map-title" class="home-section-title">{% if is_ko %}모든 것은 연결되어 있습니다.{% else %}How it all connects.{% endif %}</h2>
           <p>{% if is_ko %}역량, 프로젝트, 경력을 아무 데서나 눌러 보세요. 무엇과 이어지는지 바로 보이고, 자세한 기술 문서는 한 번 더 누르면 나옵니다.{% else %}Tap any skill, project or place to see what it connects to. The technical detail is one more click away.{% endif %}</p>
@@ -116,7 +145,7 @@
   <section id="experience" class="home-section" aria-labelledby="experience-title">
     <div class="home-shell">
       <div class="section-intro">
-        <p class="section-kicker"><span class="section-kicker-index">[01]</span> {% if is_ko %}경력{% else %}Experience{% endif %}</p>
+        <p class="section-kicker"><span class="section-kicker-index">[03]</span> {% if is_ko %}경력{% else %}Experience{% endif %}</p>
         <div><h2 id="experience-title" class="home-section-title">{% if is_ko %}경력{% else %}Experience{% endif %}</h2><p>{% if is_ko %}개인 기여와 팀 성과를 구분해 정리한 경력입니다.{% else %}Roles and research work, with my contribution separated from team outcomes.{% endif %}</p></div>
       </div>
       <div class="career-list">
@@ -167,128 +196,21 @@
 
   <section id="capabilities" class="home-section" aria-labelledby="capabilities-title">
     <div class="home-shell">
-      <div class="section-intro"><p class="section-kicker"><span class="section-kicker-index">[02]</span> {% if is_ko %}역량{% else %}Capabilities{% endif %}</p><div><h2 id="capabilities-title" class="home-section-title">{% if is_ko %}기술 역량{% else %}Technical Capabilities{% endif %}</h2><p>{% if is_ko %}프로젝트와 연구에서 사용한 엔지니어링 영역입니다.{% else %}Engineering areas used across my projects and research.{% endif %}</p></div></div>
+      <div class="section-intro"><p class="section-kicker"><span class="section-kicker-index">[04]</span> {% if is_ko %}역량{% else %}Capabilities{% endif %}</p><div><h2 id="capabilities-title" class="home-section-title">{% if is_ko %}기술 역량{% else %}Technical Capabilities{% endif %}</h2><p>{% if is_ko %}프로젝트와 연구에서 사용한 엔지니어링 영역입니다.{% else %}Engineering areas used across my projects and research.{% endif %}</p></div></div>
       <div class="capability-grid">
-        <article><h3>{% if is_ko %}검색 및 지식 시스템{% else %}Retrieval &amp; Knowledge Systems{% endif %}</h3><p>{% if is_ko %}지식그래프 검색, 멀티홉 추론, 임베딩 통합, RAG grounding{% else %}Knowledge-graph retrieval, multi-hop reasoning, embedding integration, RAG grounding{% endif %}</p><a href="{% if is_ko %}/ko/kg-rag-project.html{% else %}/kg-rag-project.html{% endif %}">KG-RAG <span aria-hidden="true">→</span></a></article>
-        <article><h3>{% if is_ko %}머신러닝 및 컴퓨터 비전{% else %}Machine Learning &amp; Computer Vision{% endif %}</h3><p>{% if is_ko %}객체 탐지, 이미지 파이프라인, 모델 추론 API, 손상 분류{% else %}Object detection, image pipelines, model inference APIs, damage classification{% endif %}</p><a href="{% if is_ko %}/ko/heritage-monitoring-project.html{% else %}/heritage-monitoring-project.html{% endif %}">Heritage Damage Detection <span aria-hidden="true">→</span></a></article>
-        <article><h3>{% if is_ko %}데이터 및 IoT 파이프라인{% else %}Data &amp; IoT Pipelines{% endif %}</h3><p>{% if is_ko %}센서 수집, LoRa 전송, MQTT pub/sub, 시계열 저장 및 모바일 시각화{% else %}Sensor collection, LoRa transport, MQTT pub/sub, time-series storage, mobile visualization{% endif %}</p><a href="{% if is_ko %}/ko/waggle-net-project.html{% else %}/waggle-net-project.html{% endif %}">WaggleNet <span aria-hidden="true">→</span></a></article>
-        <article><h3>{% if is_ko %}소프트웨어 엔지니어링{% else %}Software Engineering{% endif %}</h3><p>{% if is_ko %}Python API, Flutter 크로스플랫폼 앱, 실시간 데이터 동기화, REST 통합{% else %}Python APIs, cross-platform Flutter apps, real-time data sync, REST integration{% endif %}</p><a href="{% if is_ko %}/ko/projects.html{% else %}/projects.html{% endif %}">{% if is_ko %}프로젝트 증거{% else %}Project evidence{% endif %} <span aria-hidden="true">→</span></a></article>
-        <article><h3>{% if is_ko %}연구 및 평가{% else %}Research &amp; Evaluation{% endif %}</h3><p>{% if is_ko %}LLM 출력 평가, 라벨링 설계, 메타데이터 품질 검증(QA), 구성요소 제거·변경 실험(ablation study), 현장 시험, 기술 문서화{% else %}LLM output evaluation, annotation design, metadata QA, ablation studies, field trials, technical documentation{% endif %}</p><a href="{% if is_ko %}/ko/research.html{% else %}/research.html{% endif %}">{% if is_ko %}연구 활동{% else %}Research record{% endif %} <span aria-hidden="true">→</span></a></article>
-        <article><h3>{% if is_ko %}인프라 및 배포{% else %}Infrastructure &amp; Deployment{% endif %}</h3><p>{% if is_ko %}FastAPI 모델 서빙, Firebase 실시간 동기화, 다중 클라이언트 애플리케이션 흐름{% else %}FastAPI model serving, Firebase real-time synchronization, multi-client application workflows{% endif %}</p><a href="{% if is_ko %}/ko/heritage-monitoring-project.html{% else %}/heritage-monitoring-project.html{% endif %}">{% if is_ko %}개발 사례{% else %}Application case{% endif %} <span aria-hidden="true">→</span></a></article>
+        <article><svg class="cap-icon cap-icon--graph" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="ci-m" pathLength="1" style="--ci:0" d="M11 11.2 19 8.3M9.3 14.5 12.7 24.5M20.4 9.9 14.7 24.6"/><path pathLength="1" style="--ci:1" d="M5.9 12a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M18.9 7.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M10.9 27a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0"/><g class="ci-move"><path pathLength="1" style="--ci:2" d="M19.6 24a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0M30.6 28.6 35 33"/></g></svg><h3>{% if is_ko %}검색 및 지식 시스템{% else %}Retrieval &amp; Knowledge Systems{% endif %}</h3><p>{% if is_ko %}지식그래프 검색, 멀티홉 추론, 임베딩 통합, RAG grounding{% else %}Knowledge-graph retrieval, multi-hop reasoning, embedding integration, RAG grounding{% endif %}</p><a href="{% if is_ko %}/ko/kg-rag-project.html{% else %}/kg-rag-project.html{% endif %}">KG-RAG <span aria-hidden="true">→</span></a></article>
+        <article><svg class="cap-icon cap-icon--vision" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="ci-m" pathLength="1" style="--ci:0" d="M6 13V8a2 2 0 0 1 2-2h5M27 6h5a2 2 0 0 1 2 2v5M34 27v5a2 2 0 0 1-2 2h-5M13 34H8a2 2 0 0 1-2-2v-5"/><path pathLength="1" style="--ci:1" d="M16 12.5 20 18.6 17.2 22.6 21.4 28.4"/><g class="ci-move"><path pathLength="1" style="--ci:2" d="M12.5 10.5h11.5v20H12.5Z"/><path pathLength="1" style="--ci:3" d="M12.5 10.5V7.4h6.4"/></g></svg><h3>{% if is_ko %}머신러닝 및 컴퓨터 비전{% else %}Machine Learning &amp; Computer Vision{% endif %}</h3><p>{% if is_ko %}객체 탐지, 이미지 파이프라인, 모델 추론 API, 손상 분류{% else %}Object detection, image pipelines, model inference APIs, damage classification{% endif %}</p><a href="{% if is_ko %}/ko/heritage-monitoring-project.html{% else %}/heritage-monitoring-project.html{% endif %}">Heritage Damage Detection <span aria-hidden="true">→</span></a></article>
+        <article><svg class="cap-icon cap-icon--radio" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path pathLength="1" style="--ci:0" d="M14 25h12v9H14Z"/><path pathLength="1" style="--ci:1" d="M20 25V16.5M17.5 29.5h.01M21 29.5h2"/><g class="ci-wave"><path pathLength="1" style="--ci:2" d="M15.8 11.8a6 6 0 0 1 8.4 0"/><path class="ci-m" pathLength="1" style="--ci:3" d="M12.2 8.2a11 11 0 0 1 15.6 0"/></g></svg><h3>{% if is_ko %}데이터 및 IoT 파이프라인{% else %}Data &amp; IoT Pipelines{% endif %}</h3><p>{% if is_ko %}센서 수집, LoRa 전송, MQTT pub/sub, 시계열 저장 및 모바일 시각화{% else %}Sensor collection, LoRa transport, MQTT pub/sub, time-series storage, mobile visualization{% endif %}</p><a href="{% if is_ko %}/ko/waggle-net-project.html{% else %}/waggle-net-project.html{% endif %}">WaggleNet <span aria-hidden="true">→</span></a></article>
+        <article><svg class="cap-icon cap-icon--code" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="ci-m" pathLength="1" style="--ci:0" d="M6 8h28a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z"/><path class="ci-m" pathLength="1" style="--ci:1" d="M4 13.5h32"/><g class="ci-l"><path pathLength="1" style="--ci:2" d="M15.5 18.5 12 22l3.5 3.5"/></g><g class="ci-r"><path pathLength="1" style="--ci:2" d="M24.5 18.5 28 22l-3.5 3.5"/></g><path pathLength="1" style="--ci:3" d="M21.6 17.8 18.4 26.2"/></svg><h3>{% if is_ko %}소프트웨어 엔지니어링{% else %}Software Engineering{% endif %}</h3><p>{% if is_ko %}Python API, Flutter 크로스플랫폼 앱, 실시간 데이터 동기화, REST 통합{% else %}Python APIs, cross-platform Flutter apps, real-time data sync, REST integration{% endif %}</p><a href="{% if is_ko %}/ko/projects.html{% else %}/projects.html{% endif %}">{% if is_ko %}프로젝트 증거{% else %}Project evidence{% endif %} <span aria-hidden="true">→</span></a></article>
+        <article><svg class="cap-icon cap-icon--chart" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="ci-m" pathLength="1" style="--ci:0" d="M7 6v27h27"/><g class="ci-bars"><path class="ci-bold" pathLength="1" style="--ci:1" d="M13 32.2V25M19.5 32.2V19M26 32.2v-11"/></g><path pathLength="1" style="--ci:2" d="M22.5 10.6 25.6 13.7 32 6.8"/></svg><h3>{% if is_ko %}연구 및 평가{% else %}Research &amp; Evaluation{% endif %}</h3><p>{% if is_ko %}LLM 출력 평가, 라벨링 설계, 메타데이터 품질 검증(QA), 구성요소 제거·변경 실험(ablation study), 현장 시험, 기술 문서화{% else %}LLM output evaluation, annotation design, metadata QA, ablation studies, field trials, technical documentation{% endif %}</p><a href="{% if is_ko %}/ko/research.html{% else %}/research.html{% endif %}">{% if is_ko %}연구 활동{% else %}Research record{% endif %} <span aria-hidden="true">→</span></a></article>
+        <article><svg class="cap-icon cap-icon--deploy" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="ci-m" pathLength="1" style="--ci:0" d="M7.5 8h16a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-16A1.5 1.5 0 0 1 6 13.5v-4A1.5 1.5 0 0 1 7.5 8Z"/><path class="ci-m" pathLength="1" style="--ci:1" d="M7.5 17.5h16a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-16A1.5 1.5 0 0 1 6 23v-4a1.5 1.5 0 0 1 1.5-1.5Z"/><path class="ci-m" pathLength="1" style="--ci:2" d="M7.5 27h16a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-16A1.5 1.5 0 0 1 6 32.5v-4A1.5 1.5 0 0 1 7.5 27Z"/><path pathLength="1" style="--ci:3" d="M10 11.5h.01M10 21h.01M10 30.5h.01M14 11.5h6M14 21h4M14 30.5h7"/><g class="ci-up"><path pathLength="1" style="--ci:4" d="M32 33V11.5M28.6 15 32 11.5l3.4 3.5"/></g></svg><h3>{% if is_ko %}인프라 및 배포{% else %}Infrastructure &amp; Deployment{% endif %}</h3><p>{% if is_ko %}FastAPI 모델 서빙, Firebase 실시간 동기화, 다중 클라이언트 애플리케이션 흐름{% else %}FastAPI model serving, Firebase real-time synchronization, multi-client application workflows{% endif %}</p><a href="{% if is_ko %}/ko/heritage-monitoring-project.html{% else %}/heritage-monitoring-project.html{% endif %}">{% if is_ko %}개발 사례{% else %}Application case{% endif %} <span aria-hidden="true">→</span></a></article>
       </div>
-    </div>
-  </section>
-
-  <section id="selected-work" class="home-section" aria-labelledby="selected-work-title">
-    <div class="home-shell">
-      <div class="section-intro">
-        <p class="section-kicker"><span class="section-kicker-index">[03]</span> {% if is_ko %}프로젝트{% else %}Work{% endif %}</p>
-        <div>
-          <h2 id="selected-work-title" class="home-section-title">{% if is_ko %}주요 프로젝트{% else %}Selected Work{% endif %}</h2>
-          <p>{% if is_ko %}연구, 응용 시스템 개발, 현장 IoT 프로젝트의 기여 내용과 관련 자료를 소개합니다.{% else %}Research, application development, and field IoT projects, with contribution summaries and links to available evidence.{% endif %}</p>
-        </div>
-      </div>
-      <div class="featured-work-list">
-        <article class="featured-work">
-          <div class="featured-work-index" aria-hidden="true">01</div>
-          <div class="featured-work-body">
-            <div class="featured-work-heading">
-              <div>
-                <p class="work-status">{% if is_ko %}AI 품질 · 메타데이터 · 분석{% else %}AI quality · Metadata · Analytics{% endif %}</p>
-                <h3>ATIO Knowledge Base</h3>
-              </div>
-              <time class="work-date" datetime="2026">{% if is_ko %}2026–현재{% else %}2026–present{% endif %}</time>
-            </div>
-            <p class="work-problem">{% if is_ko %}FAO에서 ATIO Bot 개선 계획을 맡아 원문과 메타데이터를 대조하고 분류체계를 활용한 검색 평가를 설계합니다.{% else %}I lead ATIO Bot improvement planning at FAO, review metadata against source records and design tests for taxonomy-aware retrieval.{% endif %}</p>
-            <dl class="work-evidence">
-              <div><dt>Metadata QA</dt><dd>{% if is_ko %}스테이징에서 필드별 규칙 점검{% else %}Field rules checked in small staging runs{% endif %}</dd></div>
-              <div><dt>ATIO Bot</dt><dd>{% if is_ko %}검색 설계 및 평가 준비{% else %}Retrieval design and evaluation planning{% endif %}</dd></div>
-              <div><dt>GA4</dt><dd>{% if is_ko %}기록된 조회의 34%인 중복 59,501회를 사용 지표에서 제거{% else %}Removed 59,501 duplicate page views, 34% of those recorded{% endif %}</dd></div>
-            </dl>
-            <div class="work-links"><a href="{% if is_ko %}/ko/atio-knowledge-base-project.html{% else %}/atio-knowledge-base-project.html{% endif %}">{% if is_ko %}케이스 스터디 보기{% else %}Read case study{% endif %} <span aria-hidden="true">→</span></a><a href="https://github.com/andimsewon/metadata-qa-lab" target="_blank" rel="noopener noreferrer">Metadata QA Lab <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
-
-        <article class="featured-work">
-          <div class="featured-work-index" aria-hidden="true">02</div>
-          <div class="featured-work-body">
-            <p class="work-status">{% if is_ko %}독립 프로젝트 · 합성 데이터 데모{% else %}Independent project · Fixture demonstration{% endif %}</p>
-            <h3>Metadata QA Lab</h3>
-            <p class="work-problem">{% if is_ko %}합성 기록 16건과 수기로 작성한 출력으로 Python 평가기가 국가 역할 오류와 잘못된 JSON을 어떻게 처리하는지 보여 줍니다.{% else %}I built a Python evaluator with AI assistance. Handwritten outputs for 16 synthetic records show how it handles invalid JSON and countries assigned the wrong role.{% endif %}</p>
-            <div class="work-links"><a href="{% if is_ko %}/ko/{% else %}/{% endif %}metadata-qa-lab-project.html">{% if is_ko %}평가 방법 보기{% else %}Explore the evaluator{% endif %} →</a></div>
-          </div>
-        </article>
-
-        <article class="featured-work">
-          <div class="featured-work-index" aria-hidden="true">03</div>
-          <div class="featured-work-body">
-            <div class="featured-work-heading">
-              <div>
-                <p class="work-status">{% if is_ko %}검색 · 지식그래프 · 연구{% else %}Retrieval · Knowledge Graphs · Research{% endif %}</p>
-                <h3>KG-RAG</h3>
-              </div>
-              <time class="work-date" datetime="2025/2026">2025–2026</time>
-            </div>
-            <p class="work-problem">{% if is_ko %}평면 텍스트 유사도 검색의 한계를 보완하기 위해 구조화된 관계 정보를 활용하는 멀티홉 질의응답 검색 파이프라인을 설계했습니다.{% else %}Designed a multi-hop question-answering retrieval pipeline that uses structured relations beyond flat text similarity.{% endif %}</p>
-            <dl class="work-evidence">
-              <div><dt>{% if is_ko %}나의 역할{% else %}My role{% endif %}</dt><dd>{% if is_ko %}지식그래프 검색 파이프라인과 멀티홉 추론 메커니즘 설계·구현{% else %}Designed and implemented the knowledge-graph retrieval pipeline and multi-hop reasoning mechanism{% endif %}</dd></div>
-              <div><dt>{% if is_ko %}시스템{% else %}System{% endif %}</dt><dd>{% if is_ko %}그래프 검색 · 신경 임베딩 통합 · PyTorch · LangChain{% else %}Graph retrieval · Neural embedding integration · PyTorch · LangChain{% endif %}</dd></div>
-              <div><dt>{% if is_ko %}엔지니어링 증거{% else %}Engineering evidence{% endif %}</dt><dd>{% if is_ko %}임베딩 통합 방식의 정확도·연산 효율 트레이드오프를 구성요소 제거·변경 실험(ablation study)로 평가{% else %}Ablation studies evaluated accuracy and computational-efficiency trade-offs across embedding-integration approaches{% endif %}</dd></div>
-              <div><dt>{% if is_ko %}맥락 및 산출물{% else %}Context &amp; output{% endif %}</dt><dd>{% if is_ko %}근거 기반 멀티홉 질의응답 연구 · Natural Language Learning Lab 미공개 원고{% else %}Grounded multi-hop question-answering research · Unpublished lab manuscript{% endif %}</dd></div>
-            </dl>
-            <div class="work-links"><a href="{% if is_ko %}/ko/kg-rag-project.html{% else %}/kg-rag-project.html{% endif %}">{% if is_ko %}케이스 스터디 보기{% else %}Read case study{% endif %} <span aria-hidden="true">→</span></a></div>
-          </div>
-        </article>
-
-        <article class="featured-work">
-          <div class="featured-work-index" aria-hidden="true">04</div>
-          <div class="featured-work-body">
-            <div class="featured-work-heading">
-              <div>
-                <p class="work-status">{% if is_ko %}컴퓨터 비전 · 응용 시스템 개발{% else %}Computer Vision · Application Development{% endif %}</p>
-                <h3>Heritage Damage Detection</h3>
-              </div>
-              <div class="work-heading-meta"><time class="work-date" datetime="2025">2025</time></div>
-            </div>
-            <p class="work-problem">{% if is_ko %}목재 사진에서 찾은 손상 후보를 다음 조사자가 다시 확인할 수 있도록 부재 위치와 연결하는 현장 조사 앱을 만들었습니다.{% else %}I built a field survey app that links detected damage on timber to the exact component an inspector needs to revisit.{% endif %}</p>
-            <dl class="work-evidence">
-              <div><dt>{% if is_ko %}나의 역할{% else %}My role{% endif %}</dt><dd>{% if is_ko %}Flutter 현장 앱, FastAPI 백엔드 및 PyTorch 기반 객체 탐지 파이프라인 설계·구현{% else %}Designed and implemented the Flutter field app, FastAPI backend, and PyTorch-based object-detection pipeline{% endif %}</dd></div>
-              <div><dt>{% if is_ko %}시스템{% else %}System{% endif %}</dt><dd>PyTorch · FastAPI · Flutter · Firebase</dd></div>
-              <div><dt>{% if is_ko %}엔지니어링 증거{% else %}Engineering evidence{% endif %}</dt><dd>{% if is_ko %}공개 애플리케이션 코드 · 4개 탐지 클래스 · 소프트웨어 저작권 등록{% else %}Public application code · Four detection classes · Registered software copyright{% endif %}</dd></div>
-              <div><dt>{% if is_ko %}맥락 및 산출물{% else %}Context &amp; output{% endif %}</dt><dd>{% if is_ko %}공동 조사 워크플로 · 소프트웨어 저작권 등록증 공개{% else %}Collaborative inspection workflow · Software copyright certificate available{% endif %}</dd></div>
-            </dl>
-            <div class="work-links"><a href="{% if is_ko %}/ko/heritage-monitoring-project.html{% else %}/heritage-monitoring-project.html{% endif %}">{% if is_ko %}케이스 스터디 보기{% else %}Read case study{% endif %} <span aria-hidden="true">→</span></a><a href="https://github.com/andimsewon/heritage_services_app" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
-
-        <article class="featured-work">
-          <div class="featured-work-index" aria-hidden="true">05</div>
-          <div class="featured-work-body">
-            <div class="featured-work-heading">
-              <div>
-                <p class="work-status">IoT · {% if is_ko %}데이터 파이프라인 · 프리프린트{% else %}Data Pipeline · Preprint{% endif %}</p>
-                <h3>WaggleNet</h3>
-              </div>
-              <div class="work-heading-meta"><time class="work-date" datetime="2025">2025</time></div>
-            </div>
-            <p class="work-problem">{% if is_ko %}벌통 내·외부 환경을 저비용으로 함께 관측할 수 있도록 LoRa–MQTT 센서 네트워크와 모바일 모니터링 흐름을 검증한 프로젝트입니다.{% else %}The project validated a low-cost LoRa–MQTT sensor network and mobile monitoring flow for simultaneous conditions inside and outside beehives.{% endif %}</p>
-            <dl class="work-evidence">
-              <div><dt>{% if is_ko %}나의 역할{% else %}My role{% endif %}</dt><dd>{% if is_ko %}국제 팀의 데이터 수집·현장 연구에 기여하고 6인 논문의 제3저자로 참여{% else %}Contributed to data collection and field research in an international team; third author of six{% endif %}</dd></div>
-              <div><dt>{% if is_ko %}시스템{% else %}System{% endif %}</dt><dd>ESP32 · LoRa · MQTT · SQLite · Flutter</dd></div>
-              <div><dt>{% if is_ko %}엔지니어링 증거{% else %}Engineering evidence{% endif %}</dt><dd>{% if is_ko %}프리프린트 기준 실험: 3–5m에서 90/90 패킷 수신, 평균 지연 3.8초·최대 6.5초{% else %}Preprint baseline: 90/90 packets received at 3–5 m; mean latency 3.8 s, maximum 6.5 s{% endif %}</dd></div>
-              <div><dt>{% if is_ko %}맥락 및 산출물{% else %}Context &amp; output{% endif %}</dt><dd>{% if is_ko %}국제 공동 연구 · arXiv 프리프린트 제3저자{% else %}International collaboration · Third author of the arXiv preprint{% endif %}</dd></div>
-            </dl>
-            <div class="work-links"><a href="{% if is_ko %}/ko/waggle-net-project.html{% else %}/waggle-net-project.html{% endif %}">{% if is_ko %}케이스 스터디 보기{% else %}Read case study{% endif %} <span aria-hidden="true">→</span></a><a href="https://arxiv.org/abs/2512.07408" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
-      </div>
-      <p class="section-more"><a href="{% if is_ko %}/ko/projects.html{% else %}/projects.html{% endif %}">{% if is_ko %}모든 프로젝트 보기{% else %}View all projects{% endif %} <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
   <section id="research" class="home-section" aria-labelledby="research-title">
     <div class="home-shell">
-      <div class="section-intro"><p class="section-kicker"><span class="section-kicker-index">[04]</span> {% if is_ko %}연구{% else %}Research{% endif %}</p><div><h2 id="research-title" class="home-section-title">{% if is_ko %}연구 및 출판{% else %}Research &amp; Publications{% endif %}</h2><p>{% if is_ko %}진행 중인 평가 설계와 학부 연구 이력입니다.{% else %}Current evaluation work and earlier university research.{% endif %}</p></div></div>
+      <div class="section-intro"><p class="section-kicker"><span class="section-kicker-index">[05]</span> {% if is_ko %}연구{% else %}Research{% endif %}</p><div><h2 id="research-title" class="home-section-title">{% if is_ko %}연구 및 출판{% else %}Research &amp; Publications{% endif %}</h2><p>{% if is_ko %}진행 중인 평가 설계와 학부 연구 이력입니다.{% else %}Current evaluation work and earlier university research.{% endif %}</p></div></div>
       <div class="research-list">
         <article class="research-item"><div class="research-type">{% if is_ko %}평가 준비 · 진행 중{% else %}Evaluation preparation · Ongoing{% endif %}</div><div><h3><a href="{% if is_ko %}/ko/{% else %}/{% endif %}atio-knowledge-base-project.html#w3">ATIO Innovation Families</a></h3><p>{% if is_ko %}원문에 근거한 분류와 검색 관련성을 별도로 평가하는 절차를 설계하고 있습니다.{% else %}I’m preparing separate tests for source-supported facet labels and the relevance of records retrieved with those labels.{% endif %}</p></div></article>
         <article class="research-item"><div class="research-type">{% if is_ko %}프리프린트 · 2025{% else %}Preprint · 2025{% endif %}</div><div><h3>WaggleNet: A LoRa and MQTT-Based Monitoring System for Internal and External Beehive Conditions</h3><p class="citation">Minju Jeon, Jiyun Kim, <strong>Sewon Kim</strong>, Seongmin Park, Bo Zhang, Anthony H. Smith. arXiv:2512.07408 [cs.NI].</p><p class="research-links"><a href="https://arxiv.org/abs/2512.07408" target="_blank" rel="noopener noreferrer">{% if is_ko %}초록 및 PDF{% else %}Abstract &amp; PDF{% endif %} <span aria-hidden="true">↗</span></a><a href="{% if is_ko %}/ko/waggle-net-project.html{% else %}/waggle-net-project.html{% endif %}">{% if is_ko %}프로젝트 페이지{% else %}Project page{% endif %}</a></p></div></article>
@@ -300,7 +222,7 @@
 
   <section id="education" class="home-section" aria-labelledby="education-title">
     <div class="home-shell">
-      <div class="section-intro"><p class="section-kicker"><span class="section-kicker-index">[05]</span> {% if is_ko %}배경{% else %}Background{% endif %}</p><div><h2 id="education-title" class="home-section-title">{% if is_ko %}학력 및 주요 활동{% else %}Education &amp; Selected Activities{% endif %}</h2></div></div>
+      <div class="section-intro"><p class="section-kicker"><span class="section-kicker-index">[06]</span> {% if is_ko %}배경{% else %}Background{% endif %}</p><div><h2 id="education-title" class="home-section-title">{% if is_ko %}학력 및 주요 활동{% else %}Education &amp; Selected Activities{% endif %}</h2></div></div>
       <div class="education-grid">
         <article><p class="education-date">{% if is_ko %}2026년 8월 졸업{% else %}Completed August 2026{% endif %}</p><h3>{% if is_ko %}컴퓨터공학 학사{% else %}Bachelor of Engineering in Computer Science and Engineering{% endif %}</h3><p>Jeonbuk National University · GPA 4.09/4.5</p><p class="education-detail">{% if is_ko %}머신러닝, 데이터마이닝, 정보검색, 자연어처리, 데이터베이스{% else %}Machine Learning, Data Mining, Information Retrieval, NLP, Database Systems{% endif %}</p></article>
         <article><p class="education-date">2022–{% if is_ko %}현재{% else %}Present{% endif %}</p><h3>{% if is_ko %}학생대표{% else %}Student Representative{% endif %}</h3><p>Honors Residential College · Jeonbuk National University</p><p class="research-links"><a href="{% if is_ko %}/ko/activities.html{% else %}/activities.html{% endif %}">{% if is_ko %}활동 전체 보기{% else %}View activities{% endif %}</a><a href="{% if is_ko %}/ko/awards.html{% else %}/awards.html{% endif %}">{% if is_ko %}수상 내역{% else %}Honors &amp; awards{% endif %}</a></p></article>
@@ -312,7 +234,7 @@
 
   <section id="contact" class="contact-section" aria-labelledby="contact-title">
     <div class="home-shell contact-inner">
-      <p class="section-kicker"><span class="section-kicker-index">[06]</span> {% if is_ko %}연락{% else %}Contact{% endif %}</p>
+      <p class="section-kicker"><span class="section-kicker-index">[07]</span> {% if is_ko %}연락{% else %}Contact{% endif %}</p>
       <div><h2 id="contact-title">{% if is_ko %}연락하기{% else %}Get in touch.{% endif %}</h2><p>{% if is_ko %}AI 연구 엔지니어링, 머신러닝, 데이터 및 소프트웨어 엔지니어링 기회에 열려 있습니다.{% else %}I am open to roles in AI research engineering, machine learning, data, and software engineering.{% endif %}</p><div class="contact-links"><a class="action-primary" href="mailto:sewonkim1018@gmail.com">sewonkim1018@gmail.com</a><a href="https://github.com/andimsewon" target="_blank" rel="me noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/sewon-kim-742a492a6/" target="_blank" rel="me noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></div>
     </div>
   </section>
