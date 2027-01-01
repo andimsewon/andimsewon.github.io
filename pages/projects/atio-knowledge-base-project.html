@@ -2,12 +2,12 @@
 layout: default
 lang: en
 title: "ATIO Knowledge Base at FAO | Sewon Kim"
-description: "Sewon Kim leads ATIO Bot improvement planning at FAO and works on metadata QA, taxonomy evaluation and GA4 measurement."
+description: "Sewon Kim traces how metadata errors affect AI search at FAO, from country tags and taxonomy tests to human review and source-backed answers."
 canonical: https://andimsewon.github.io/atio-knowledge-base-project.html
 alternate_en: https://andimsewon.github.io/atio-knowledge-base-project.html
 alternate_ko: https://andimsewon.github.io/ko/atio-knowledge-base-project.html
 og_title: "ATIO Knowledge Base at FAO | Sewon Kim"
-og_description: "Sewon Kim leads ATIO Bot improvement planning at FAO and works on metadata QA, taxonomy evaluation and GA4 measurement."
+og_description: "Sewon Kim traces how metadata errors affect AI search at FAO, from country tags and taxonomy tests to human review and source-backed answers."
 og_image_default: true
 og_url: https://andimsewon.github.io/atio-knowledge-base-project.html
 skip_id: project
@@ -15,7 +15,7 @@ permalink: /atio-knowledge-base-project.html
 scripts:
   - /js/atio-case.js
 json_ld: |
-  {"@context":"https://schema.org","@type":"WebPage","name":"ATIO Knowledge Base at FAO | Sewon Kim","url":"https://andimsewon.github.io/atio-knowledge-base-project.html","description":"Sewon Kim leads ATIO Bot improvement planning at FAO and works on metadata QA, taxonomy evaluation and GA4 measurement.","inLanguage":"en","author":{"@id":"https://andimsewon.github.io/#sewon-kim"},"about":["Large Language Model Evaluation","Metadata Quality","Web Analytics","Taxonomy"]}
+  {"@context":"https://schema.org","@type":"WebPage","name":"ATIO Knowledge Base at FAO | Sewon Kim","url":"https://andimsewon.github.io/atio-knowledge-base-project.html","description":"Sewon Kim traces how metadata errors affect AI search at FAO, from country tags and taxonomy tests to human review and source-backed answers.","inLanguage":"en","author":{"@id":"https://andimsewon.github.io/#sewon-kim"},"about":["Large Language Model Evaluation","Metadata Quality","Human Review","Information Retrieval","Taxonomy","Web Analytics"]}
 ---
 
   <main id="project" class="page-section case-study">
@@ -23,7 +23,7 @@ json_ld: |
       <p class="back-link"><a href="projects.html" aria-label="Back to all projects">← Back to Projects</a></p>
       <div class="section-header">
         <h1 class="page-title">ATIO Knowledge Base at FAO</h1>
-        <div class="project-card-metrics" aria-label="Work areas"><span class="metric-badge">LLM Evaluation</span><span class="metric-badge">Metadata QA</span><span class="metric-badge">GA4 Analytics</span><span class="metric-badge">Taxonomy</span></div>
+        <div class="project-card-metrics" aria-label="Work areas"><span class="metric-badge">LLM Evaluation</span><span class="metric-badge">Metadata QA</span><span class="metric-badge">Human Review</span><span class="metric-badge">Retrieval</span><span class="metric-badge">Taxonomy</span><span class="metric-badge">GA4</span></div>
       </div>
       <div class="content-wrapper">
         <div class="project-item">
@@ -38,21 +38,27 @@ json_ld: |
               </div>
               {%- include atio-mark.html part="bot" %}
             </div>
-            <section class="case-overview">
+            <section class="case-overview case-overview--story">
               <div>
                 <p class="case-kicker">FAO · Office of Innovation</p>
                 <h2>From source records to reliable answers</h2>
-                <p>The Agrifood Systems Technologies and Innovations Outlook (ATIO) Knowledge Base brings together more than 6,000 innovation records from many providers. A misplaced country tag can hide a relevant innovation. Even when search finds the right record, an assistant can misstate what it says. I investigate both kinds of failure.</p>
+                <p class="case-story">A fish trader uses a cold room in Rwanda. A partner in Kenya maintains the equipment. If a system tags the record with Kenya alone, someone looking for cold storage in Rwanda may never find it. A chatbot can then give a confident answer based on an incomplete set of results.</p>
+                <p>This example is synthetic. It illustrates a question I work on at the Food and Agriculture Organization of the United Nations.</p>
+                <p class="case-question">What evidence should a system keep so that a reader can check its answer?</p>
+                <p>The Agrifood Systems Technologies and Innovations Outlook (ATIO) Knowledge Base brings together innovation records from multiple providers. I review how AI extracts and classifies information, study what people find through the platform and plan improvements to ATIO Bot. My next assignment connects those checks to the decisions people make before a record goes public.</p>
               </div>
               <dl class="case-facts">
-                <div><dt>Appointment</dt><dd>Innovation Accelerator Intern · Rome, Italy<br>June 2026–Present</dd></div>
-                <div><dt>My role</dt><dd>I contribute to metadata QA, classification evaluation and analytics, and I’m preparing the next phase of ATIO Bot.</dd></div>
-                <div><dt>As of 23 December 2026</dt><dd>Prompt revisions checked in staging · Bot design underway · Usage figures corrected</dd></div>
+                <div><dt>My role</dt><dd>Innovation Accelerator Intern, Office of Innovation</dd></div>
+                <div><dt>Based in</dt><dd>Rome, Italy · June 2026–Present</dd></div>
+                <div><dt>Work completed to date</dt><dd>Small staging checks, a pilot reanalysis, a corrected analytics report and draft field documentation</dd></div>
+                <div><dt>In progress</dt><dd>Prompt refinement and ATIO Bot evaluation design</dd></div>
+                <div><dt>Assigned next</dt><dd>Coordinate the QA concept note, write the AI section and document four review and publication procedures</dd></div>
               </dl>
             </section>
             {% include atio-demo.html lang="en" %}
             <nav class="case-toc" aria-label="Case study sections"><ol>
               <li><a href="{{ page.url }}#w1">Metadata QA</a></li>
+              <li><a href="{{ page.url }}#review">Review &amp; publication</a></li>
               <li><a href="{{ page.url }}#bot">ATIO Bot</a></li>
               <li><a href="{{ page.url }}#w3">Innovation Families</a></li>
               <li><a href="{{ page.url }}#w2">Analytics</a></li>
@@ -61,69 +67,139 @@ json_ld: |
             </ol></nav>
             <section class="workstream" id="w1" aria-labelledby="w1-title">
               <p class="workstream-index">Small staging runs · November 2026</p>
-              <h2 id="w1-title" class="workstream-title">Which errors can a prompt fix?</h2>
+              <h2 id="w1-title" class="workstream-title">What went wrong before search began?</h2>
               <div class="project-description">
-                <p>I compared logged model calls with their prompts and source text. With developers, I selected revisions in stages, checking output settings first, then field boundaries and label specificity. These small checks exposed failure modes without establishing an accuracy gain.</p>
+                <p>I compared model calls, prompt instructions and original records. I started by checking whether the response had finished. A missing country in truncated JSON calls for a different fix from a country inferred from the address of a funding partner.</p>
               </div>
               <div class="case-table-wrap">
-                <table class="case-table case-table--stack case-table--pairs">
-                  <thead><tr><th scope="col">What I found</th><th scope="col">What I changed</th></tr></thead>
+                <table class="case-table case-table--stack case-table--trace">
+                  <thead><tr><th scope="col">Failure I investigated</th><th scope="col">What I did with the team</th><th scope="col">What I would inspect on the next run</th></tr></thead>
                   <tbody>
-                    <tr><td data-label="Found">Some answers stopped before they were complete, because the model's reasoning used up the output limit</td><td data-label="Changed">Raised output limits and cleared custom temperature settings</td></tr>
-                    <tr><td data-label="Found">Too many tags, often broad parent terms</td><td data-label="Changed">Asked for narrow terms only, set a limit per field, and added a map of areas to terms</td></tr>
-                    <tr><td data-label="Found">Prompts did not say what a field excludes</td><td data-label="Changed">Added a one-line scope for each taxonomy</td></tr>
-                    <tr><td data-label="Found">Countries were inferred from regions, or taken from a partner's address</td><td data-label="Changed">Accepted only countries the text names as places of use</td></tr>
-                    <tr><td data-label="Found">Gaps were filled from general knowledge</td><td data-label="Changed">Required evidence in the text and made an empty field a valid answer</td></tr>
-                    <tr><td data-label="Found">Narratives invented model names and dates</td><td data-label="Changed">Removed those instructions from the prompts</td></tr>
+                    <tr><th scope="row">Responses ended partway through a record</th><td data-label="What I did">Checked output limits with developers and revised generation settings.</td><td data-label="Next run">Completion status, parseability and which fields were lost.</td></tr>
+                    <tr><th scope="row">Tags included broad parent categories</th><td data-label="What I did">Asked for the most specific supported terms and limited the number of labels per field.</td><td data-label="Next run">Compare generated IDs with stored IDs. The platform may add ancestors.</td></tr>
+                    <tr><th scope="row">The model mixed up purpose and method</th><td data-label="What I did">Added short definitions and exclusions for each field.</td><td data-label="Next run">Check whether the same phrase was assigned to incompatible roles.</td></tr>
+                    <tr><th scope="row">Country tags came from regions or partner addresses</th><td data-label="What I did">Required explicit evidence of use in the named country.</td><td data-label="Next run">Keep the exact phrase that links location to use.</td></tr>
+                    <tr><th scope="row">Missing information became a plausible fact</th><td data-label="What I did">Allowed empty answers and removed instructions that encouraged invented names or dates.</td><td data-label="Next run">Compare generated claims with the original input, including quantities and dates.</td></tr>
                   </tbody>
                 </table>
               </div>
-              <details class="tech-detail">
-                <summary>How I separated prompt and pipeline errors</summary>
-                <ul>
-                  <li>A missing value can be correct when the source is silent. I checked for truncation before changing the wording.</li>
-                  <li>I asked for narrow labels because the platform adds ancestors. I reported repeated parents after saving and skipped steps after failed calls to developers.</li>
-                  <li>A generated description can pass an unsupported fact into tagging. I proposed checks against the original record at each handoff.</li>
-                </ul>
-              </details>
+              <div class="project-description">
+                <p>I also reported cases where parent terms appeared repeatedly after saving and where later steps were skipped after a failed call. Checking the raw output alongside the saved record helped me decide which questions belonged with the developers.</p>
+                <p><strong>What I learned.</strong> A change to a prompt is only one possible intervention. I need to know whether the error first appeared in generation, transformation or storage. The small runs identified failure modes. They did not establish a general accuracy improvement.</p>
+              </div>
+              <p class="case-next"><a href="{{ page.url }}#review">Next: the review decisions these failures call for <span aria-hidden="true">↓</span></a></p>
+            </section>
+            <section class="workstream" id="review" aria-labelledby="review-title">
+              <p class="workstream-index">Assigned work · Quality assessment and operating procedures</p>
+              <h2 id="review-title" class="workstream-title">When is a record ready for publication?</h2>
+              <div class="project-description">
+                <p>I am responsible for coordinating a quality assessment concept note and writing its AI section. The team has drafted an initial framework. My part is to turn its principles into decisions a reviewer can make and tests an engineer can repeat. A colleague covers the quality of incoming sources. I focus on what happens after the system starts interpreting them.</p>
+                <p>A structured partner catalogue may come with an established review process. An article can mention several technologies without describing a single deployable innovation. The proposed approach allows sampling and source-level review where justified. An innovation extracted from a general article needs individual human review.</p>
+              </div>
+              <h3 class="case-subhead" id="review-decisions">Four decisions I am responsible for documenting</h3>
+              <ol class="review-steps" aria-labelledby="review-decisions">
+                <li class="review-step">
+                  <h4 class="review-step-title">Identify and extract</h4>
+                  <dl>
+                    <div><dt>Question</dt><dd>Does the input describe an innovation? If so, which passage identifies it?</dd></div>
+                    <div><dt>Proposed review output</dt><dd>An intermediate record linked to the source, or a documented reason for retaining or excluding the input.</dd></div>
+                  </dl>
+                  <p class="review-vis">Record unpublished</p>
+                </li>
+                <li class="review-step">
+                  <h4 class="review-step-title">Enrich and check</h4>
+                  <dl>
+                    <div><dt>Question</dt><dd>Which fields can the evidence support?</dd></div>
+                    <div><dt>Proposed review output</dt><dd>Field values, source references, automated check results and unresolved questions for a reviewer.</dd></div>
+                  </dl>
+                  <p class="review-vis">Record unpublished</p>
+                </li>
+                <li class="review-step">
+                  <h4 class="review-step-title">Curate and approve</h4>
+                  <dl>
+                    <div><dt>Question</dt><dd>Who can review this collection, request a revision or approve a record?</dd></div>
+                    <div><dt>Proposed review output</dt><dd>A review decision, responsible role and revision history. Collection approval keeps the record unpublished.</dd></div>
+                  </dl>
+                  <p class="review-vis">Approved, still unpublished</p>
+                </li>
+                <li class="review-step review-step--release">
+                  <h4 class="review-step-title">Publish</h4>
+                  <dl>
+                    <div><dt>Question</dt><dd>Who may release this version, under which terms and with what attribution?</dd></div>
+                    <div><dt>Proposed review output</dt><dd>A release decision covering visibility, licence, source credit and any required quality notice.</dd></div>
+                  </dl>
+                  <p class="review-vis">Released by decision</p>
+                </li>
+              </ol>
+              <div class="project-description">
+                <p><strong>The evidence I want to preserve.</strong> For an AI-generated field, I want a reviewer to be able to recover:</p>
+              </div>
+              <ul class="case-provenance" aria-label="Evidence to preserve for an AI-generated field">
+                <li>Original record version</li>
+                <li>Supporting passage</li>
+                <li>Model and prompt version</li>
+                <li>Time of generation</li>
+                <li>Review decision</li>
+              </ul>
+              <div class="project-description">
+                <p>When a provider updates the source, the reviewer should be able to see what changed before accepting the new value.</p>
+                <p><strong>A boundary worth making visible.</strong> A field can pass a format check while its content is wrong. A curator can approve a collection while it remains private. My aim is to make both distinctions explicit in the review procedure.</p>
+              </div>
+              <p class="case-disclaimer">These are responsibilities and proposed checks. The procedures still require review, and platform implementation belongs to the development team.</p>
             </section>
             <section class="workstream" id="bot" aria-labelledby="bot-title">
-              <p class="workstream-index">Improvement planning · Design in progress</p>
-              <h2 id="bot-title" class="workstream-title">ATIO Bot and taxonomy-aware retrieval</h2>
+              <p class="workstream-index">Improvement planning · Evaluation design in progress</p>
+              <h2 id="bot-title" class="workstream-title">Where did the answer go wrong?</h2>
               <div class="project-description">
-                <p>In December 2026 I took responsibility for improving ATIO Bot. I’m defining requirements and preparing tests for the next implementation phase planned for January 2027.</p>
-                <p>My design connects hierarchical taxonomy terms to retrieval-augmented generation (RAG) through knowledge-graph relationships. Query constraints select relevant facets. Stable record IDs help identify duplicates before results reach the reader.</p>
-                <p>I want result lists to preserve original descriptions and source links. The assistant can explain or compare the evidence separately and should acknowledge a missing match. Exact inventory counts require a structured query.</p>
+                <p>I took responsibility for planning improvements to ATIO Bot in December 2026. A question I use to structure the work is “Why did a relevant innovation disappear?” I break that question into checks that can be investigated independently.</p>
               </div>
+              <ol class="bot-checks" aria-label="Five checks for a missing or wrong answer">
+                <li><strong>Coverage</strong><span>Was the record in the catalogue and in the index used for this query?</span></li>
+                <li><strong>Filtering</strong><span>Did a country, use-case or taxonomy constraint exclude it? Did a narrow term map to its parent as intended?</span></li>
+                <li><strong>Ranking</strong><span>Did retrieval return the record below the visible results?</span></li>
+                <li><strong>Duplication</strong><span>Did several rows refer to the same record? Could two providers describe the same innovation under different IDs?</span></li>
+                <li><strong>Answer quality</strong><span>Does each claim follow from the cited passage? What information is missing?</span></li>
+              </ol>
+              <div class="project-description">
+                <p>My proposed design uses taxonomy relationships to interpret query constraints. Search results should retain the source description and link. A separate explanation can compare the returned records. For an exact count, I would query the structured catalogue and state the filters and unit counted. A short ranked list cannot establish the size of the full collection.</p>
+              </div>
+              <figure class="case-answer">
+                <p class="case-answer-label">Example response to a reader</p>
+                <blockquote><p>I found a record describing solar-powered cold storage for fish traders in Rwanda. It identifies a maintenance partner in Kenya. The record gives no measured change in spoilage.</p></blockquote>
+                <figcaption>Illustrative response written for this case study. The retrieval design is under evaluation planning.</figcaption>
+              </figure>
               <details class="tech-detail">
-                <summary>Proposed diagnostics for a missing answer</summary>
+                <summary>How I would keep each run comparable</summary>
                 <ul>
                   <li>Check corpus membership and index coverage first. Match dataset, index and configuration versions across runs.</li>
-                  <li>Trace facet exclusions, ranking and repeated IDs separately. Inspect near-duplicates across providers.</li>
+                  <li>Trace filter exclusions, ranking and repeated IDs separately. Inspect near-duplicates across providers.</li>
                   <li>For each generated claim, check the cited record and compare the wording with the source.</li>
                 </ul>
               </details>
             </section>
             <section class="workstream" id="w3" aria-labelledby="w3-title">
-              <p class="workstream-index">Evaluation preparation · Draft protocol</p>
-              <h2 id="w3-title" class="workstream-title">Do Innovation Families help people find evidence?</h2>
+              <p class="workstream-index">Historical pilot reanalysis completed · Follow-up protocol drafted</p>
+              <h2 id="w3-title" class="workstream-title">Can a better label improve search?</h2>
               <div class="project-description">
-                <p>The team’s framework separates what an innovation is (Form-Type), how it works (Method) and what it does (Use case). A registry can pass structural tests while a record carries the wrong label.</p>
-                <p>I reconciled counts of families, memberships and distinct records and reanalysed the team’s historical pilot. The pilot favoured difficult examples and lacked independent double annotation. Accuracy and macro-F1 favoured different methods, so I could not establish a winner or validate a later registry release.</p>
+                <p>The team’s Innovation Families framework separates what an innovation is, how it works and what it does. I reconciled three quantities that were easy to confuse in the pilot analysis. A family can contain many records, and one record can belong to several families. Counts of families, memberships and distinct innovations therefore answer different questions.</p>
+                <p>The historical pilot included a disproportionate number of difficult cases and lacked independent double annotation. Accuracy and macro-F1 favoured different methods. I could not establish a winner or use the pilot to validate a later vocabulary release.</p>
               </div>
               <details class="tech-detail">
-                <summary>Two comparisons I proposed</summary>
+                <summary>Two comparisons I drafted to address those limits</summary>
                 <ul>
-                  <li>Classification. Freeze vocabulary and inputs, keep duplicates together and reserve unseen cases. Two reviewers independently mark source spans before seeing predictions. Record agreement and adjudicate disagreements. Compare pattern rules with a definition-based model using per-class support, macro-F1 and confusion counts. Report abstentions and malformed outputs.</li>
-                  <li>Retrieval. Compare semantic and taxonomy-assisted search on the same snapshot with matched filters. Pool results for blind relevance judgments, then compare nDCG@10, Precision@10 and relevant records missed by either method.</li>
+                  <li><strong>Classification.</strong> Freeze the vocabulary and source snapshot. Keep duplicates together when splitting the data. Have two reviewers label unseen records independently and identify evidence before seeing predictions. Report disagreement, class support, macro-F1, abstentions and malformed outputs.</li>
+                  <li><strong>Retrieval.</strong> Compare semantic and taxonomy-assisted search with matched filters. Pool the candidates, hide which method retrieved them and obtain relevance judgments. Compare precision and ranking quality in the top ten results. Inspect relevant records missed by either approach.</li>
                 </ul>
               </details>
+              <div class="project-description">
+                <p>The research question I want to answer is whether more defensible labels help readers find evidence they would otherwise miss.</p>
+              </div>
             </section>
             <section class="workstream" id="w2" aria-labelledby="w2-title">
-              <p class="workstream-index">Usage update · December 2026</p>
-              <h2 id="w2-title" class="workstream-title">What did GA4 actually measure?</h2>
+              <p class="workstream-index">Historical GA4 analysis · 16 March–21 December 2026</p>
+              <h2 id="w2-title" class="workstream-title">How I corrected a misleading usage figure</h2>
               <div class="project-description">
-                <p>I used GA4 exports and Data API requests to isolate ATIO routes from the wider portal, including translated profiles. From June to November 2026, a second page-view signal counted most views twice. Each duplicate carried its own label, so I removed them directly instead of applying a scaling factor.</p>
+                <p>I used GA4 exports and Data API requests to isolate ATIO pages, including translated profiles, from the wider portal. From June through November, a second signal duplicated many page views. Its label let me remove the affected events directly and preserve the unaffected ones.</p>
               </div>
               {% include atio-dupes.html lang="en" %}
               <div class="project-description">
@@ -133,49 +209,63 @@ json_ld: |
                 <table class="case-table case-table--stack">
                   <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">How to read it</th></tr></thead>
                   <tbody>
-                    <tr><th scope="row">Page views</th><td class="case-figure">114,791</td><td data-label="How to read it">After removing 59,501 duplicates from 174,292 recorded views</td></tr>
-                    <tr><th scope="row">Active users</th><td class="case-figure">95,795</td><td data-label="How to read it">Browsers or devices, not people. Recent visits with almost no engagement are probably automated. GA4 alone cannot confirm this, so they stay in the total.</td></tr>
+                    <tr><th scope="row">Page views</th><td class="case-figure">114,791</td><td data-label="How to read it">After removing 59,501 duplicate events from 174,292 recorded page views</td></tr>
+                    <tr><th scope="row">Active users</th><td class="case-figure">95,795</td><td data-label="How to read it">Browsers or devices, not people</td></tr>
                     <tr><th scope="row">Engagement</th><td class="case-figure">461 hours</td><td data-label="How to read it">Time a page was open in the foreground. It does not prove the page was read.</td></tr>
                     <tr><th scope="row">Countries and territories</th><td class="case-figure">133</td><td data-label="How to read it">With at least 10 minutes of engagement</td></tr>
                   </tbody>
                 </table>
               </div>
-              <div class="project-description">
-                <p>Search engines brought 68.8% of engagement, and AI assistants such as ChatGPT and Gemini led to 1,754 sessions. Innovation profiles drew 81.1% of engagement, and visitors followed links to original sources 4,385 times. I recommended measuring each step separately, from opening search to following the original source. An outbound click alone cannot establish adoption.</p>
+              <div class="case-table-wrap">
+                <table class="case-table case-table--stack case-table--pairs">
+                  <thead><tr><th scope="col">Observation</th><th scope="col">What I could infer</th></tr></thead>
+                  <tbody>
+                    <tr><td data-label="Observation">Innovation profiles accounted for 81.1% of recorded engagement time.</td><td data-label="What I could infer">The profile is a useful place to examine how readers reach original evidence.</td></tr>
+                    <tr><td data-label="Observation">Visitors followed 4,385 links to original sources, counting repeat clicks.</td><td data-label="What I could infer">These are navigation events. They cannot establish adoption or the number of unique readers.</td></tr>
+                    <tr><td data-label="Observation">Some visits showed very little engagement.</td><td data-label="What I could infer">Automated traffic was plausible. I retained those visits because the available data could not confirm their origin.</td></tr>
+                  </tbody>
+                </table>
               </div>
-              <details class="tech-detail">
-                <summary>From analysis to product questions</summary>
-                <ul>
-                  <li>I documented search terms missing from standard reports and investigated inconsistent coffee and tea discovery results.</li>
-                  <li>I drafted a regional analysis joining profile visits to classifications. Extracts and record IDs still need reconciliation before comparing demand with catalogue coverage.</li>
-                  <li>No campaign tags marked visits from the World Food Forum, so its effect on use could not be measured. I recommended tagged links for future events.</li>
-                </ul>
-              </details>
+              <div class="project-description">
+                <p>I recommended measuring search, profile views and visits to original sources separately. I also investigated inconsistent discovery results for coffee and tea. Before drawing conclusions about regional demand, I would reconcile the record IDs and extraction dates across the catalogue and analytics data.</p>
+                <p><strong>What changed.</strong> I corrected the reporting dataset. Fixing how future events are collected is a separate engineering task.</p>
+              </div>
             </section>
             <section class="workstream" id="w4" aria-labelledby="w4-title">
-              <p class="workstream-index">Draft forms · Integration scoping</p>
-              <h2 id="w4-title" class="workstream-title">Preserving evidence and consent</h2>
+              <p class="workstream-index">Draft field materials · Integration planning</p>
+              <h2 id="w4-title" class="workstream-title">What travels with a record?</h2>
               <div class="project-description">
-                <p>I supported Python harvesting with data colleagues. We traced missing source links, author and licence gaps and cross-provider duplicates back to parsing, schema differences or the original records.</p>
-                <p>I drafted KoboToolbox T1/T2 materials linking discovery, documentation, quality review and publication preview by case ID. The design separates reported claims from observations, carries consent through each stage and allows corrections or withdrawal.</p>
-                <p>As the ATIO data and IT contact for Farmer Field Schools, I’m mapping tools, data ownership and export options. Both field workflows remain in planning.</p>
+                <p>I worked with data colleagues to trace missing source links, author and licence gaps, and possible duplicates across providers. Sometimes the information was missing in the original. In other cases, the parser or field mapping needed investigation.</p>
+                <p>For grassroots innovations, I drafted KoboToolbox materials connecting discovery, documentation, validation and a preview of the public record through a shared case ID. The design distinguishes what someone reports from what a fieldworker observes. It also carries consent decisions forward so contributors can request corrections or withdraw permission.</p>
+                <p>As a data and IT contact for Farmer Field Schools, I am mapping existing tools, data ownership and export options. The integration remains in planning.</p>
               </div>
             </section>
             <section class="workstream" id="w5" aria-labelledby="w5-title">
-              <p class="workstream-index">Prototype support · Architecture briefing</p>
-              <h2 id="w5-title" class="workstream-title">Mobile discovery and platform handover</h2>
+              <p class="workstream-index">Prototype feedback and technical briefing</p>
+              <h2 id="w5-title" class="workstream-title">How I worked with engineers and users</h2>
               <div class="project-description">
-                <p>Team Chi and the developers implemented the World Food Forum web prototype. It used API-backed records and AI-assisted search without a chatbot. I helped collect feedback, documented source access and comparison needs, and reviewed what a progressive web app could cache offline. Later release decisions remained separate.</p>
-                <p>On 14 December I explained ingestion, enrichment, classification and retrieval to programme and engineering colleagues during the JoinUp transition. I reviewed taxonomy dashboard options and clarified how classifications could inform the bot. Platform developers own implementation.</p>
+                <p>At the World Food Forum, I helped collect feedback on a web prototype built by Team Chi and the developers. I documented the need to compare innovations and open original sources, and explored which parts of a progressive web app could remain available offline. The prototype used AI-assisted search. It did not include a conversational bot.</p>
+                <p>During the JoinUp transition, I explained how ingestion, enrichment, classification and retrieval fit together to programme and engineering colleagues. I reviewed taxonomy dashboard options and discussed how the same classifications might help the bot interpret a query. Developers own the platform implementation.</p>
               </div>
             </section>
-            <h2 class="section-title">Public resources</h2>
-            <p>I also built Metadata QA Lab independently with AI assistance. It uses synthetic records and handwritten fixtures to demonstrate the checks.</p>
-            <div class="project-links">
-              <a href="https://sti-portal.fao.org/pages/atio-knowledge-base">FAO · ATIO Knowledge Base ↗</a>
-              <a href="/metadata-qa-lab-project.html">Metadata QA Lab →</a>
-              <a href="https://github.com/andimsewon/metadata-qa-lab">GitHub ↗</a>
-            </div>
+            <section class="workstream case-public" id="public" aria-labelledby="public-title">
+              <p class="workstream-index">Public evidence</p>
+              <h2 id="public-title" class="workstream-title">Try the evaluation method</h2>
+              <div class="project-description">
+                <p>I built an independent Python demonstration with AI assistance so readers can inspect the kinds of checks I use. It includes 16 synthetic records, two independently written prompt versions, reference labels and a small evaluator. The evaluator checks structured output, label choices, country roles, outcome descriptions and review flags.</p>
+                <p>The example outputs were written by hand to exercise the evaluator. The fixture comparison shows which errors the code detects. It provides no estimate of model performance or improvement at FAO. The examples were seen during development and the labels have not received a second independent review.</p>
+              </div>
+              <div class="project-links">
+                <a href="/metadata-qa-lab-project.html">Metadata QA Lab <span aria-hidden="true">→</span></a>
+                <a href="https://github.com/andimsewon/metadata-qa-lab/blob/main/docs/case-studies.md" target="_blank" rel="noopener noreferrer">Inspect a synthetic case <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+                <a href="https://github.com/andimsewon/metadata-qa-lab" target="_blank" rel="noopener noreferrer">View the repository <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+              </div>
+              <p class="case-closing">The result I care about is a record someone can find, a claim they can check and a clear account of what remains unknown.</p>
+              <div class="project-links">
+                <a href="https://sti-portal.fao.org/pages/atio-knowledge-base" target="_blank" rel="noopener noreferrer">Explore the public ATIO Knowledge Base <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+              </div>
+              <p class="case-disclaimer">Personal account of my contributions. All illustrative records and answers on this page are synthetic. Views are my own.</p>
+            </section>
           </div>
         </div>
       </div>

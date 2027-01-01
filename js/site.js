@@ -143,7 +143,9 @@
     '.heritage-pair',
     '.heritage-figure--wide',
     '.heritage-paths',
-    '.atio-band'
+    '.atio-band',
+    '.atd-harder',
+    '.review-steps'
   ];
   var items = document.querySelectorAll(revealSelectors.join(','));
 

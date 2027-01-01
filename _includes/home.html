@@ -35,13 +35,13 @@
     <div class="home-shell">
       <div class="hero-intro">
         <div class="hero-identity">
-          <p class="hero-eyebrow">{% if is_ko %}응용 AI · 지식 시스템{% else %}APPLIED AI · KNOWLEDGE SYSTEMS{% endif %}</p>
+          <p class="hero-eyebrow">{% if is_ko %}AI 평가 · 지식 시스템{% else %}AI EVALUATION · KNOWLEDGE SYSTEMS{% endif %}</p>
           <h1 id="hero-title" class="hero-name">{% if is_ko %}김세원{% else %}Sewon Kim{% endif %}</h1>
-          <p class="hero-identity-line">{% if is_ko %}신뢰할 수 있는 지식 시스템을 만드는 AI 엔지니어입니다.{% else %}AI engineer focused on reliable knowledge systems.{% endif %}</p>
-          <p class="hero-tagline">{% if is_ko %}국가유산 조사부터 농업 현장, 지식 검색까지 연구실 밖에서 쓰일 AI를 설계하고 구현합니다. 가장 중요하게 여기는 것은 AI의 답이 어디에서 왔는지 사람이 직접 확인할 수 있느냐입니다.{% else %}I build AI that works outside the lab, from heritage sites to farm fields. Above&nbsp;all, I want people to see where each answer comes from.{% endif %}</p>
+          <p class="hero-identity-line">{% if is_ko %}신뢰할 수 있는 AI를 만드는 AI 엔지니어입니다.{% else %}AI engineer focused on trustworthy AI.{% endif %}</p>
+          <p class="hero-tagline">{% if is_ko %}AI를 만들기는 쉬워졌지만, 믿고 쓰기는 여전히 어렵습니다. FAO에서는 잘못된 태그 하나, 근거 없는 주장 하나가 AI 답변까지 어떻게 이어지는지 추적하고, 이를 걸러낼 평가와 사람의 검토 절차를 만들고 있습니다.{% else %}AI is now easy to build and hard to trust. At FAO, I trace how a wrong tag or an unsupported claim reaches an AI answer, and I work on the evaluation and human review that catch&nbsp;it.{% endif %}</p>
           <p class="hero-now">
             <span class="hero-now-label">{% if is_ko %}지금{% else %}Now{% endif %}</span>
-            <span class="hero-now-text" data-ticker="{% if is_ko %}모델 로그부터 읽고 프롬프트 고치기|빈 필드도 정답으로 채점하기|분류체계 기반 검색 설계하기|실패한 출력도 분모에 남기기{% else %}reading model logs before rewriting prompts|scoring an empty field as a valid answer|planning taxonomy-aware retrieval|keeping failed outputs in the denominator{% endif %}">{% if is_ko %}모델 로그부터 읽고 프롬프트 고치기{% else %}reading model logs before rewriting prompts{% endif %}</span><span class="hero-now-caret" aria-hidden="true"></span>
+            <span class="hero-now-text" data-ticker="{% if is_ko %}관련 기록이 왜 사라졌는지 추적하기|AI 답변의 주장마다 원문과 대조하기|기록 공개 전 검토 단계 정리하기|실패한 출력도 분모에 남기기{% else %}tracing why a relevant record disappeared|checking each AI claim against its source|mapping the review steps before a record goes public|keeping failed outputs in the denominator{% endif %}">{% if is_ko %}관련 기록이 왜 사라졌는지 추적하기{% else %}tracing why a relevant record disappeared{% endif %}</span><span class="hero-now-caret" aria-hidden="true"></span>
           </p>
           <div class="hero-actions" aria-label="{% if is_ko %}주요 링크{% else %}Primary actions{% endif %}">
             <a class="action-primary" href="{{ page.url }}#selected-work">{% if is_ko %}주요 프로젝트 보기{% else %}View Selected Work{% endif %}</a>
@@ -159,6 +159,7 @@
             <section class="atio-project-focus" aria-labelledby="atio-project-title">
               <p class="atio-project-label">{% if is_ko %}주요 프로젝트 · FAO 공개 프로젝트{% else %}Main project · Public FAO project{% endif %}</p>
               <h4 id="atio-project-title">ATIO Knowledge Base</h4>
+              <p class="atio-project-summary">{% if is_ko %}원문 기록이나 분류 프롬프트, 검색 결과의 오류 하나가 농업 혁신에 관한 답을 어떻게 바꾸는지 조사합니다.{% else %}I investigate how an error in a source record, a classification prompt or a search result can change the answer someone gets about an agricultural innovation.{% endif %}</p>
               <a class="atio-project-cta" href="{% if is_ko %}/ko/atio-knowledge-base-project.html{% else %}/atio-knowledge-base-project.html{% endif %}">
                 {% if is_ko %}ATIO 기여 사례 보기{% else %}Read my ATIO case study{% endif %}
                 <span aria-hidden="true">↗</span>
@@ -166,18 +167,18 @@
               <ul class="atio-project-tags" aria-label="{% if is_ko %}ATIO 업무 영역{% else %}ATIO work areas{% endif %}">
                 <li>LLM Evaluation</li>
                 <li>Metadata QA</li>
-                <li>GA4 Analytics</li>
+                <li>Retrieval</li>
                 <li>Taxonomy</li>
+                <li>GA4</li>
                 <li>KoboToolbox</li>
               </ul>
             </section>
 
             <ul>
-              <li>{% if is_ko %}ATIO Bot 개선 계획을 맡아 누락·중복 결과와 답변의 출처 일치 여부를 점검할 기준을 설계합니다.{% else %}Lead ATIO Bot improvement planning, defining checks for missing records, duplicates and unsupported answers.{% endif %}</li>
-              <li>{% if is_ko %}모델 로그를 검토하고 국가와 분류 태그의 근거 규칙을 수정해 소규모 스테이징 테스트를 진행했습니다.{% else %}Reviewed model logs, revised tagging rules and checked country roles and label scope in small staging runs.{% endif %}</li>
-              <li>{% if is_ko %}팀의 기존 분류 실험을 재분석하고 독립 주석 및 검색 비교 절차를 작성했습니다.{% else %}Reanalysed the team’s Innovation Families pilot and drafted independent annotation and retrieval protocols.{% endif %}</li>
-              <li>{% if is_ko %}GA4 수집 범위를 점검해 사용 지표에서 중복 조회를 제거하고 검색 및 원문 접근 측정 요건을 정리했습니다.{% else %}Audited GA4 tracking, removed duplicate page views from usage figures and defined how to measure searches and visits to original sources.{% endif %}</li>
-              <li>{% if is_ko %}동료들과 출처 정보를 검토하고 단계별 동의를 반영한 KoboToolbox 양식 초안을 작성했습니다.{% else %}Reviewed attribution with platform colleagues and drafted KoboToolbox forms with consent at each stage.{% endif %}</li>
+              <li>{% if is_ko %}모델 출력을 원문과 대조하고, 개발진과 함께 수정한 국가·분류 규칙을 소규모 스테이징 실행으로 점검했습니다.{% else %}Reviewed model outputs against source text and tested revised country and classification rules with developers in small staging runs.{% endif %}</li>
+              <li class="is-wide-only">{% if is_ko %}Innovation Families 파일럿을 재분석하고 독립 주석과 검색 평가 절차를 작성했습니다.{% else %}Reanalysed an Innovation Families pilot and drafted a protocol for independent annotation and retrieval testing.{% endif %}</li>
+              <li>{% if is_ko %}과거 분석 보고서에서 중복 페이지 조회 이벤트 59,501건을 찾아 제거했습니다.{% else %}Identified and removed 59,501 duplicate page-view events from a historical analytics report.{% endif %}</li>
+              <li>{% if is_ko %}ATIO Bot 개선 계획을 이끌고, AI 보강과 사람의 검토를 다루는 품질 평가 노트의 조율을 맡고 있습니다.{% else %}Lead planning for ATIO Bot improvements and am responsible for coordinating a quality assessment note covering AI enrichment and human review.{% endif %}</li>
             </ul>
             <p class="confidential-note">{% if is_ko %}내부 시스템, 비공개 데이터 및 제한된 구현 세부사항은 의도적으로 제외했습니다.{% else %}Internal systems, non-public data, and restricted implementation details are intentionally omitted.{% endif %}</p>
           </div>

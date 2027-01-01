@@ -5019,3 +5019,140 @@ html[lang="ko"] .wk-line { word-break: keep-all; }
   .atio-bot .ab-arm-in,
   .atio-bot .ab-eyes { animation: none; }
 }
+
+/* ==========================================================================
+   ATIO case study: review and publication, the five bot checks and the
+   harder question below the demo. Scoped to the ATIO case page classes.
+   Nothing here is a measured result, so --color-evidence is not used.
+   ========================================================================== */
+.case-overview--story > div > p:not(.case-kicker) { margin: 0 0 14px; color: var(--muted); line-height: 1.7; }
+.case-overview--story > div > p:last-child { margin-bottom: 0; }
+.case-overview--story > div > p.case-story { color: var(--text); font-size: 1.04rem; }
+.case-overview--story > div > p.case-question {
+  margin: 20px 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.9vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--color-navy);
+}
+html[lang="ko"] .case-overview--story > div > p.case-question { font-family: var(--font-sans); font-weight: 600; word-break: keep-all; }
+
+/* Harder question: a second query against the same synthetic record. */
+.atd-harder {
+  --atd-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Ccircle cx='6' cy='6' r='4.2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Cpath d='M9.2 9.2 12.4 12.4' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  margin: -22px 0 46px;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.atd-harder-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 12px 24px; align-items: start; }
+.atd-harder-q { display: flex; gap: 10px; margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: var(--text); }
+.atd-harder-q::before { content: ''; flex: none; width: 15px; height: 15px; margin-top: 0.28em; background: var(--muted); -webkit-mask: var(--atd-search) center / contain no-repeat; mask: var(--atd-search) center / contain no-repeat; }
+.atd-harder-a { padding: 11px 13px; border: 1px solid var(--hairline); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--bg); font-size: 0.92rem; line-height: 1.55; }
+.atd-harder-why { max-width: 76ch; margin: 14px 0 0; font-size: 0.92rem; line-height: 1.6; color: var(--color-caption); }
+.atd-harder-why strong { color: var(--text); }
+.atd-harder-note { max-width: 76ch; margin: 8px 0 0; font-size: 0.84rem; font-style: italic; line-height: 1.55; color: var(--muted); }
+
+/* Metadata QA: failure, action, next inspection. */
+.case-table--trace tbody th { width: 30%; }
+.case-table--trace td:last-child { color: var(--color-caption); }
+.case-next { margin: 0; font-size: 0.94rem; }
+.case-next a { display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; color: var(--accent); font-weight: 500; text-decoration: none; }
+.case-next a > span { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.case-next a:hover > span { transform: translateY(3px); }
+
+/* Review and publication: four decisions in order. The strip at the foot of each
+   card says whether the record is public yet; only the last decision releases it. */
+.case-subhead { margin: 34px 0 14px; font-family: var(--font-sans); font-size: 1.08rem; font-weight: 600; line-height: 1.35; color: var(--text); }
+.review-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 34px; padding: 0; list-style: none; counter-reset: review; }
+.review-step {
+  counter-increment: review;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 16px 0;
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.review-step-title { margin: 0; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--color-navy); }
+.review-step-title::before { content: counter(review, decimal-leading-zero); display: block; margin-bottom: 6px; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.review-step dl { flex: 1; margin: 12px 0 14px; }
+.review-step dl > div + div { margin-top: 10px; }
+.review-step dt { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+html[lang="ko"] .review-step dt { font-family: var(--font-sans); font-size: 0.74rem; letter-spacing: 0; }
+.review-step dd { margin: 3px 0 0; font-size: 0.88rem; line-height: 1.55; color: var(--text); }
+.review-vis {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 9px 16px;
+  border-top: 1px dashed var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+html[lang="ko"] .review-vis { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0; }
+.review-vis::before { content: ''; flex: none; width: 7px; height: 7px; border: 1.5px dashed currentColor; border-radius: 50%; }
+.review-step--release .review-vis { border-top: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--accent); }
+.review-step--release .review-vis::before { border-style: solid; background: currentColor; }
+.motion-enabled .review-steps.motion-reveal .review-step { opacity: 0; transform: translateY(10px); transition: opacity 520ms ease, transform 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+.motion-enabled .review-steps.motion-reveal .review-step:nth-child(2) { transition-delay: 120ms; }
+.motion-enabled .review-steps.motion-reveal .review-step:nth-child(3) { transition-delay: 240ms; }
+.motion-enabled .review-steps.motion-reveal .review-step:nth-child(4) { transition-delay: 360ms; }
+.motion-enabled .review-steps.is-revealed .review-step { opacity: 1; transform: none; }
+
+/* What a reviewer should be able to recover for an AI-generated field. */
+.case-provenance { display: flex; flex-wrap: wrap; gap: 8px; max-width: 960px; margin: -18px 0 26px; padding: 0; list-style: none; }
+.case-provenance li { padding: 5px 11px; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--code-bg); font-size: 0.86rem; line-height: 1.4; color: var(--color-navy); }
+.case-disclaimer { max-width: 76ch; margin: 18px 0 0; font-size: 0.86rem; font-style: italic; line-height: 1.55; color: var(--muted); }
+
+/* ATIO Bot: five checks, taken in this order. */
+.bot-checks { max-width: 860px; margin: 0 0 30px; padding: 0; list-style: none; counter-reset: check; border-top: 2px solid var(--text); }
+.bot-checks li { counter-increment: check; display: grid; grid-template-columns: 2em minmax(8.5em, 0.3fr) minmax(0, 1fr); gap: 4px 14px; padding: 13px 0; border-bottom: 1px solid var(--hairline); font-size: 0.95rem; line-height: 1.55; }
+.bot-checks li::before { content: counter(check); padding-top: 0.15em; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--accent); }
+.bot-checks strong { font-weight: 600; color: var(--text); }
+.bot-checks span { color: var(--color-caption); }
+.case-answer { max-width: 720px; margin: 0 0 30px; padding: 15px 18px 14px; border: 1px solid var(--hairline); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.case-answer-label { margin: 0 0 6px; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+html[lang="ko"] .case-answer-label { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0; }
+.case-answer blockquote { margin: 0; }
+.case-answer blockquote p { margin: 0; font-size: 1rem; line-height: 1.65; color: var(--text); }
+.case-answer figcaption { margin-top: 10px; font-size: 0.84rem; font-style: italic; line-height: 1.5; color: var(--muted); }
+
+/* Public evidence and the closing line. */
+.case-public .project-links { margin-top: 8px; }
+.case-closing { max-width: 36ch; margin: 44px 0 0; font-family: var(--font-serif); font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 500; line-height: 1.38; color: var(--color-navy); }
+html[lang="ko"] .case-closing { font-family: var(--font-sans); font-weight: 600; word-break: keep-all; }
+.case-public .case-closing + .project-links { padding-top: 0; border-top: 0; margin-top: 18px; }
+html[lang="ko"] .case-disclaimer,
+html[lang="ko"] .atd-harder-note,
+html[lang="ko"] .case-answer figcaption { font-style: normal; }
+
+@media (max-width: 1023px) {
+  .review-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .atd-harder { padding: 16px; }
+  .atd-harder-grid { grid-template-columns: 1fr; }
+  .review-steps { grid-template-columns: 1fr; }
+  .bot-checks li { grid-template-columns: 1.6em minmax(0, 1fr); }
+  .bot-checks span { grid-column: 2; }
+  .case-table--trace tbody th { width: auto; }
+}
+
+/* Home FAO entry: one-sentence summary; the pilot bullet moves to the case study on phones. */
+.atio-project-summary { max-width: 62ch; margin: -4px 0 14px; font-size: 0.95rem; line-height: 1.6; color: var(--text); }
+@media (max-width: 640px) {
+  .career-body li.is-wide-only { display: none; }
+}
